@@ -1,8 +1,54 @@
 from sqlalchemy import Column, String, Float, DateTime, Text, Integer, Boolean
 from sqlalchemy.sql import func
+from sqlalchemy import UniqueConstraint
 from database import Base
 import uuid
+class ContextTrust(Base):
+    __tablename__ = "context_trust"
 
+    context_id = Column(
+        String,
+        primary_key=True,
+        default=lambda: str(uuid.uuid4())
+    )
+
+    agent_id = Column(
+        String,
+        nullable=False
+    )
+
+    fact_type = Column(
+        String,
+        nullable=False,
+        default="*"
+    )
+
+    extraction_type = Column(
+        String,
+        nullable=False,
+        default="*"
+    )
+
+    successes = Column(
+        Integer,
+        nullable=False,
+        default=0
+    )
+
+    failures = Column(
+        Integer,
+        nullable=False,
+        default=0
+    )
+
+    __table_args__ = (
+        UniqueConstraint(
+            "agent_id",
+            "fact_type",
+            "extraction_type",
+            name="uq_context_trust"
+        ),
+    )
 class Fact(Base):
     __tablename__ = "facts"
 
@@ -15,25 +61,21 @@ class Fact(Base):
     agent_id = Column(String, nullable=False)
     confidence = Column(Float, default=0.5)
     timestamp = Column(DateTime, server_default=func.now())
-
-    # active, superseded, contested
     status = Column(String, default="active")
-
-    # direct, inferred
     extraction_type = Column(String, default="direct")
-
     source_file = Column(String, nullable=True)
-
-    # Week 3 additions
-    # tracks how many independent agents confirmed this fact
     corroboration_count = Column(Integer, default=1)
-
-    # if superseded, which fact replaced it
     superseded_by = Column(String, nullable=True)
-
-    # if contested, which conflict caused it
     conflict_id = Column(String, nullable=True)
 
+    # Week 4 addition — role-based access
+    # Comma-separated list of agent_ids that can read this fact
+    # "all" means any agent can read it
+    readable_by = Column(String, default="all")
+    observed_at = Column(
+    DateTime(timezone=True),
+    nullable=True
+)
 
 class Agent(Base):
     __tablename__ = "agents"
