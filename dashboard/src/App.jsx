@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"
+import { useEffect, useMemo, useState } from "react"
 import "./App.css"
 import { memoryApi } from "./api"
 
@@ -7,6 +7,9 @@ import AgentTrustPanel from "./components/AgentTrustPanel"
 import ActionGateLog from "./components/ActionGateLog"
 import AuditLog from "./components/AuditLog"
 import SystemHealth from "./components/SystemHealth"
+
+import InputPanel from "./components/InputPanel"
+import ConfidenceTimeline from "./components/ConfidenceTimeline"
 
 const fallbackFacts = [
   {
@@ -82,6 +85,7 @@ function formatAgentName(agentId) {
   if (!agentId) return "Unknown Agent"
 
   const names = {
+    intake: "Intake Agent",
     intake_agent: "Intake Agent",
     delivery_agent: "Delivery Agent",
     billing_agent: "Billing Agent",
@@ -124,13 +128,16 @@ function App() {
   const [incidentFilter, setIncidentFilter] = useState("All")
   const [agentFilter, setAgentFilter] = useState("All")
   const [factTypeFilter, setFactTypeFilter] = useState("All")
+  const [statusFilter, setStatusFilter] = useState("All")
   const [searchText, setSearchText] = useState("")
+  const [factsPage, setFactsPage] = useState(1)
 
   const [showInput, setShowInput] = useState(false)
   const [message, setMessage] = useState("")
   const [history, setHistory] = useState([])
 
   const [liveFacts, setLiveFacts] = useState([])
+  const [recentActivities, setRecentActivities] = useState([])
   const [backendOnline, setBackendOnline] = useState(false)
   const [loading, setLoading] = useState(true)
   const [lastUpdated, setLastUpdated] =
@@ -150,6 +157,16 @@ function App() {
 
       const data = await memoryApi.getAllFacts()
       setLiveFacts(data.facts || [])
+
+      try {
+        const auditData = await memoryApi.getAuditLog({ limit: 6 })
+        setRecentActivities(
+          auditData.audit_logs || auditData.logs || auditData.audit || []
+        )
+      } catch (auditError) {
+        console.error("Recent activity fetch failed:", auditError)
+        setRecentActivities([])
+      }
 
       setLastUpdated(
         new Date().toLocaleTimeString([], {
@@ -178,7 +195,7 @@ function App() {
     loadBackendData()
   }, [])
 
-  const transformedLiveFacts = liveFacts.map(
+  const transformedLiveFacts = useMemo(() => liveFacts.map(
     (fact, index) => ({
       id: fact.fact_id || index,
       incident: fact.entity || "Unknown",
@@ -200,14 +217,14 @@ function App() {
 
       updated: formatTime(fact.timestamp),
     })
-  )
+  ), [liveFacts])
 
  const facts =
   backendOnline
     ? transformedLiveFacts
     : fallbackFacts
 
-  const filteredFacts = facts.filter((fact) => {
+  const filteredFacts = useMemo(() => facts.filter((fact) => {
     const incidentMatches =
       incidentFilter === "All" ||
       fact.incident === incidentFilter
@@ -219,6 +236,10 @@ function App() {
     const factTypeMatches =
       factTypeFilter === "All" ||
       fact.type === factTypeFilter
+
+    const statusMatches =
+      statusFilter === "All" ||
+      fact.status === statusFilter
 
     const searchMatches =
       !searchText.trim() ||
@@ -232,10 +253,24 @@ function App() {
       incidentMatches &&
       agentMatches &&
       factTypeMatches &&
+      statusMatches &&
       searchMatches
     )
-  })
+  }), [facts, incidentFilter, agentFilter, factTypeFilter, statusFilter, searchText])
 
+  const FACTS_PER_PAGE = 10
+  const totalFactsPages = Math.max(1, Math.ceil(filteredFacts.length / FACTS_PER_PAGE))
+  const currentFactsPage = Math.min(factsPage, totalFactsPages)
+  const paginatedFacts = filteredFacts.slice(
+    (currentFactsPage - 1) * FACTS_PER_PAGE,
+    currentFactsPage * FACTS_PER_PAGE
+  )
+
+  useEffect(() => {
+    setFactsPage(1)
+  }, [incidentFilter, agentFilter, factTypeFilter, statusFilter, searchText])
+
+  const summary = useMemo(() => {
   const totalFacts = facts.length
 
   const activeFacts = facts.filter(
@@ -283,6 +318,88 @@ function App() {
     ),
   ]
 
+  const statusOptions = [...new Set(facts.map((fact) => fact.status))]
+  return { totalFacts, activeFacts, contestedFacts, averageConfidence, incidentOptions, agentOptions, factTypeOptions, statusOptions }
+  }, [facts])
+  const { totalFacts, activeFacts, contestedFacts, averageConfidence, incidentOptions, agentOptions, factTypeOptions, statusOptions } = summary
+
+  const contributionColors = {
+    "Intake Agent": "#2f6fed",
+    "Delivery Agent": "#2bb3a3",
+    "Billing/Ops Agent": "#ef8a0c",
+    "Coordinator Agent": "#7b4ce2",
+  }
+
+  const agentContribution = useMemo(() => facts.reduce((result, fact) => {
+    const agent =
+      fact.agent === "Billing Agent" ? "Billing/Ops Agent" : fact.agent
+    result[agent] = (result[agent] || 0) + 1
+    return result
+  }, {}), [facts])
+
+  const agentContributionItems = Object.entries(agentContribution)
+    .map(([agent, count]) => ({
+      agent,
+      count,
+      percentage:
+        totalFacts > 0 ? Math.round((count / totalFacts) * 100) : 0,
+    }))
+    .sort((a, b) => b.count - a.count)
+
+  const donutGradient = (() => {
+    if (totalFacts === 0) {
+      return "conic-gradient(#e5e7eb 0deg 360deg)"
+    }
+
+    let currentAngle = 0
+    const segments = agentContributionItems.map((item) => {
+      const startAngle = currentAngle
+      currentAngle += (item.count / totalFacts) * 360
+      return `${
+        contributionColors[item.agent] || "#94a3b8"
+      } ${startAngle}deg ${currentAngle}deg`
+    })
+
+    return `conic-gradient(${segments.join(", ")})`
+  })()
+
+  const formatActivity = (activity) => {
+    const agent = formatAgentName(
+      activity.agent_id || activity.agent || activity.source_agent
+    )
+    const eventType =
+      activity.event_type || activity.action || activity.event || "activity"
+    const entity =
+      activity.entity || activity.incident_id || activity.incident || ""
+    const factType = activity.fact_type || activity.field || ""
+
+    const readableEvent = String(eventType)
+      .replaceAll("_", " ")
+      .replace(/\b\w/g, (character) => character.toUpperCase())
+
+    return {
+      text: [
+        agent,
+        readableEvent,
+        factType ? `(${factType})` : "",
+        entity ? `for ${entity}` : "",
+      ]
+        .filter(Boolean)
+        .join(" "),
+      time: formatTime(
+        activity.timestamp || activity.created_at || activity.event_time
+      ),
+    }
+  }
+
+  const activityItems =
+    backendOnline && recentActivities.length > 0
+      ? recentActivities.slice(0, 6).map(formatActivity)
+      : fallbackActivities.map((activity, index) => ({
+          text: activity,
+          time: `${10 + index}:2${index} AM`,
+        }))
+
   const sendMessage = () => {
     if (!message.trim()) return
 
@@ -306,7 +423,7 @@ function App() {
           </div>
 
           <div>
-            <h2>MAMS</h2>
+            <h2>MemSync</h2>
             <span>
               IT Incident System
             </span>
@@ -324,21 +441,23 @@ function App() {
               setActiveView("overview")
             }
           >
-            ▦ Overview
+            ▦ Memory State
           </button>
 
           <button
             className={`nav-item ${
-              activeView === "memory"
+              activeView === "timeline"
                 ? "active"
                 : ""
             }`}
             onClick={() =>
-              setActiveView("memory")
+              setActiveView("timeline")
             }
           >
-            ▤ Memory State
+            ↗ Confidence Timeline
           </button>
+
+
 
           <button
             className={`nav-item ${
@@ -405,12 +524,7 @@ function App() {
             ◇ System Health
           </button>
 
-          <button
-            className="nav-item"
-            title="Settings will be added in a later milestone"
-          >
-            ⚙ Settings
-          </button>
+
         </nav>
 
         <div className="profile">
@@ -429,7 +543,7 @@ function App() {
         <header className="topbar">
           <div>
             <h1>
-              Multi-Agent Shared Memory System
+              MemSync
             </h1>
 
             <p>
@@ -518,8 +632,11 @@ function App() {
             <SystemHealth />
           )}
 
-          {(activeView === "overview" ||
-            activeView === "memory") && (
+          {activeView === "timeline" && (
+            <ConfidenceTimeline refreshTrigger={refreshTrigger} />
+          )}
+
+          {activeView === "overview" && (
             <>
               <div className="stats-grid">
 
@@ -730,6 +847,27 @@ function App() {
                       </select>
                     </label>
 
+                    <label>
+                      Status
+
+                      <select
+                        value={statusFilter}
+                        onChange={(event) =>
+                          setStatusFilter(event.target.value)
+                        }
+                      >
+                        <option value="All">
+                          All Statuses
+                        </option>
+
+                        {statusOptions.map((status) => (
+                          <option key={status} value={status}>
+                            {status}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+
                   </section>
 
                   <section className="panel">
@@ -801,7 +939,7 @@ function App() {
                               </td>
                             </tr>
                           ) : (
-                            filteredFacts.map(
+                            paginatedFacts.map(
                               (
                                 fact
                               ) => (
@@ -894,6 +1032,17 @@ function App() {
                           )}
                         </tbody>
                       </table>
+                    </div>
+
+                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "12px", flexWrap: "wrap", padding: "14px 20px", borderTop: "1px solid #e5e7eb" }}>
+                      <span style={{ fontSize: "12px", color: "#6b7280" }}>
+                        Showing {filteredFacts.length === 0 ? 0 : (currentFactsPage - 1) * FACTS_PER_PAGE + 1}–{Math.min(currentFactsPage * FACTS_PER_PAGE, filteredFacts.length)} of {filteredFacts.length} facts · 10 rows per page
+                      </span>
+                      <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+                        <button type="button" disabled={currentFactsPage === 1} onClick={() => setFactsPage(currentFactsPage - 1)}>Previous</button>
+                        <span style={{ fontSize: "12px", color: "#6b7280" }}>Page {currentFactsPage} of {totalFactsPages}</span>
+                        <button type="button" disabled={currentFactsPage >= totalFactsPages} onClick={() => setFactsPage(currentFactsPage + 1)}>Next</button>
+                      </div>
                     </div>
 
                   </section>
@@ -989,41 +1138,21 @@ function App() {
 
                     <div className="activity-list">
 
-                      {fallbackActivities.map(
-                        (
-                          activity,
-                          index
-                        ) => (
-                          <div
-                            className="activity-item"
-                            key={
-                              activity
-                            }
-                          >
-                            <span
-                              className={`activity-dot dot-${index}`}
-                            />
+                      {activityItems.map((activity, index) => (
+                        <div
+                          className="activity-item"
+                          key={`${activity.text}-${index}`}
+                        >
+                          <span
+                            className={`activity-dot dot-${index % 4}`}
+                          />
 
-                            <div>
-                              <p>
-                                {
-                                  activity
-                                }
-                              </p>
-
-                              <small>
-                                {10 +
-                                  index}
-                                :2
-                                {
-                                  index
-                                }{" "}
-                                AM
-                              </small>
-                            </div>
+                          <div>
+                            <p>{activity.text}</p>
+                            <small>{activity.time}</small>
                           </div>
-                        )
-                      )}
+                        </div>
+                      ))}
 
                     </div>
 
@@ -1032,47 +1161,62 @@ function App() {
                   <section className="panel side-panel">
 
                     <h2>
-                      Agent Overview
+                      Fact Contribution by Agent
                     </h2>
+
+                    <p style={{
+                      margin: "4px 0 16px",
+                      fontSize: "12px",
+                      color: "#7c8799"
+                    }}>
+                      Share of stored facts written by each agent
+                    </p>
 
                     <div className="agent-overview">
 
-                      <div className="donut">
-
+                      <div
+                        className="donut"
+                        style={{ background: donutGradient }}
+                        title={agentContributionItems
+                          .map(
+                            (item) =>
+                              `${item.agent}: ${item.count} facts (${item.percentage}%)`
+                          )
+                          .join("\n")}
+                      >
                         <div>
-                          <strong>
-                            {
-                              totalFacts
-                            }
-                          </strong>
-
-                          <span>
-                            Total Facts
-                          </span>
+                          <strong>{totalFacts}</strong>
+                          <span>Total Facts</span>
                         </div>
-
                       </div>
 
-                      <ul>
-                        <li>
-                          <span className="legend blue-dot" />
-                          Intake Agent
-                        </li>
-
-                        <li>
-                          <span className="legend green-dot" />
-                          Delivery Agent
-                        </li>
-
-                        <li>
-                          <span className="legend orange-dot" />
-                          Billing/Ops
-                        </li>
-
-                        <li>
-                          <span className="legend purple-dot" />
-                          Coordinator
-                        </li>
+                      <ul style={{ flex: 1 }}>
+                        {agentContributionItems.map((item) => (
+                          <li
+                            key={item.agent}
+                            title={`${item.agent}: ${item.count} facts (${item.percentage}% of total)`}
+                            style={{
+                              display: "grid",
+                              gridTemplateColumns: "12px 1fr auto",
+                              alignItems: "center",
+                              columnGap: "7px"
+                            }}
+                          >
+                            <span
+                              style={{
+                                width: "9px",
+                                height: "9px",
+                                borderRadius: "50%",
+                                backgroundColor:
+                                  contributionColors[item.agent] || "#94a3b8"
+                              }}
+                            />
+                            <span>{item.agent}</span>
+                            <strong style={{ fontSize: "11px", whiteSpace: "nowrap" }}>
+                              {item.count} · {item.percentage}%
+                            </strong>
+                          </li>
+                        ))}
                       </ul>
 
                     </div>
@@ -1181,121 +1325,8 @@ function App() {
               </button>
 
             </div>
+            <InputPanel onInputSent={refreshAll} />
 
-            <label>
-              Processing agent
-
-              <select>
-                <option>
-                  Intake Agent
-                </option>
-
-                <option>
-                  Delivery Agent
-                </option>
-
-                <option>
-                  Billing/Ops Agent
-                </option>
-
-                <option>
-                  Coordinator Agent
-                </option>
-              </select>
-
-            </label>
-
-            <label>
-              Source
-
-              <select>
-                <option>
-                  manual_input
-                </option>
-
-                <option>
-                  ticket_intake.csv
-                </option>
-
-                <option>
-                  monitoring_logs.csv
-                </option>
-
-                <option>
-                  field_reports.csv
-                </option>
-              </select>
-
-            </label>
-
-            <label>
-              Incident update
-
-              <textarea
-                value={message}
-                onChange={(event) =>
-                  setMessage(
-                    event.target.value
-                  )
-                }
-                placeholder="Example: INC0000001 has priority 2-High"
-                rows="5"
-              />
-
-            </label>
-
-            <label className="upload-area">
-
-              <span>
-                Upload CSV file
-              </span>
-
-              <input
-                type="file"
-                accept=".csv"
-              />
-
-            </label>
-
-            <button
-              className="send-button"
-              onClick={sendMessage}
-            >
-              Send Input
-            </button>
-
-            <div className="input-history">
-
-              <h3>
-                Input History
-              </h3>
-
-              {history.length === 0 ? (
-                <p className="empty-history">
-                  No input sent yet.
-                </p>
-              ) : (
-                history.map(
-                  (item) => (
-                    <div
-                      className="history-message"
-                      key={
-                        item.id
-                      }
-                    >
-                      <small>
-                        Manual input
-                      </small>
-
-                      <p>
-                        {item.text}
-                      </p>
-                    </div>
-                  )
-                )
-              )}
-
-            </div>
 
           </aside>
 
