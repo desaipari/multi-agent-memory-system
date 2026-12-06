@@ -25,6 +25,51 @@ export default function AuditLog({ refreshTrigger = 0 }) {
   // Time range dropdown
   const [timeRange, setTimeRange] = useState("")
 
+  const formatDateForApi = (date) => {
+    const year = date.getFullYear()
+    const month = String(date.getMonth() + 1).padStart(2, "0")
+    const day = String(date.getDate()).padStart(2, "0")
+    return `${year}-${month}-${day}`
+  }
+
+  const handleTimeRangeChange = (value) => {
+    setTimeRange(value)
+
+    if (value === "") {
+      setDateFrom("")
+      setDateTo("")
+      return
+    }
+
+    if (value === "custom") {
+      return
+    }
+
+    const today = new Date()
+    const fromDate = new Date(today)
+
+    if (value === "7days") {
+      fromDate.setDate(fromDate.getDate() - 7)
+    } else if (value === "30days") {
+      fromDate.setDate(fromDate.getDate() - 30)
+    } else if (value === "1year") {
+      fromDate.setFullYear(fromDate.getFullYear() - 1)
+    }
+
+    setDateFrom(formatDateForApi(fromDate))
+    setDateTo(formatDateForApi(today))
+  }
+
+  const handleDateFromChange = (value) => {
+    setDateFrom(value)
+    setTimeRange("custom")
+  }
+
+  const handleDateToChange = (value) => {
+    setDateTo(value)
+    setTimeRange("custom")
+  }
+
   const fetchLogs = useCallback(async () => {
     try {
       setError(null)
@@ -202,7 +247,7 @@ export default function AuditLog({ refreshTrigger = 0 }) {
 
             <select
               value={timeRange}
-              onChange={(e) => setTimeRange(e.target.value)}
+              onChange={(e) => handleTimeRangeChange(e.target.value)}
               style={{
                 width: "100%",
                 padding: "8px 10px",
@@ -242,7 +287,7 @@ export default function AuditLog({ refreshTrigger = 0 }) {
             <input
               type="date"
               value={dateFrom}
-              onChange={(e) => setDateFrom(e.target.value)}
+              onChange={(e) => handleDateFromChange(e.target.value)}
               style={{
                 width: "100%",
                 padding: "8px 10px",
@@ -275,7 +320,7 @@ export default function AuditLog({ refreshTrigger = 0 }) {
             <input
               type="date"
               value={dateTo}
-              onChange={(e) => setDateTo(e.target.value)}
+              onChange={(e) => handleDateToChange(e.target.value)}
               style={{
                 width: "100%",
                 padding: "8px 10px",
@@ -307,7 +352,7 @@ export default function AuditLog({ refreshTrigger = 0 }) {
             color: "#6b7280",
           }}
         >
-          No audit events recorded yet.
+          No audit events found for the selected filters.
         </div>
       ) : (
         <div
@@ -367,7 +412,9 @@ export default function AuditLog({ refreshTrigger = 0 }) {
                 >
                   {log.timestamp
                     ? new Date(
-                        log.timestamp
+                        /(?:Z|[+-]\\d{2}:?\\d{2})$/.test(log.timestamp)
+                          ? log.timestamp
+                          : `${log.timestamp}Z`
                       ).toLocaleTimeString([], {
                         hour: "2-digit",
                         minute: "2-digit",

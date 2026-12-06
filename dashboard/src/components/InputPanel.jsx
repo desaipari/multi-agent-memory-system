@@ -1,12 +1,14 @@
+
 import { useState, useRef } from "react"
 import axios from "axios"
 
 const BASE_URL = "http://localhost:8000"
 
 const AGENTS = [
-  { id: "intake",      label: "Intake Agent",      color: "#7c3aed" },
-  { id: "billing",     label: "Billing/Ops Agent", color: "#dc2626" },
-  { id: "coordinator", label: "Coordinator Agent", color: "#059669" }
+  { id: "intake_agent",      label: "Intake Agent",      color: "#7c3aed" },
+  { id: "delivery_agent",    label: "Delivery Agent",    color: "#2563eb" },
+  { id: "billing_agent",     label: "Billing/Ops Agent", color: "#dc2626" },
+  { id: "coordinator_agent", label: "Coordinator Agent", color: "#059669" }
 ]
 
 const SOURCE_FILES = [
@@ -16,9 +18,74 @@ const SOURCE_FILES = [
   "manual_input"
 ]
 
+const COLUMN_TO_FACT_TYPE = {
+  priority: "priority",
+  incident_state: "state",
+  assignment_group: "assignment_group",
+  category: "category",
+  urgency: "urgency",
+  impact: "impact",
+  opened_at: "opened_date",
+  resolved_by: "resolved_by",
+  assigned_to: "resolved_by"
+}
+
+const AGENT_EXTRACTION_TYPE = {
+  intake_agent: "direct",
+  delivery_agent: "direct",
+  billing_agent: "inferred",
+  coordinator_agent: "direct"
+}
+
+const parseCsvLine = (line) => {
+  const values = []
+  let current = ""
+  let inQuotes = false
+
+  for (let i = 0; i < line.length; i += 1) {
+    const char = line[i]
+
+    if (char === '"') {
+      if (inQuotes && line[i + 1] === '"') {
+        current += '"'
+        i += 1
+      } else {
+        inQuotes = !inQuotes
+      }
+    } else if (char === "," && !inQuotes) {
+      values.push(current)
+      current = ""
+    } else {
+      current += char
+    }
+  }
+
+  values.push(current)
+  return values
+}
+
+const parseCsv = (csvText) => {
+  const lines = csvText
+    .replace(/^\uFEFF/, "")
+    .split(/\r?\n/)
+    .filter(line => line.trim() !== "")
+
+  if (lines.length < 2) return []
+
+  const headers = parseCsvLine(lines[0]).map(header => header.trim())
+
+  return lines.slice(1).map(line => {
+    const values = parseCsvLine(line)
+    return headers.reduce((row, header, index) => {
+      row[header] = (values[index] ?? "").trim()
+      return row
+    }, {})
+  })
+}
+
 export default function InputPanel({ onInputSent }) {
   const [text, setText] = useState("")
-  const [selectedAgent, setSelectedAgent] = useState("intake")
+  const [selectedAgent, setSelectedAgent] = useState("intake_agent")
   const [selectedSource, setSelectedSource] = useState("manual_input")
   const [chatHistory, setChatHistory] = useState([])
   const [isLoading, setIsLoading] = useState(false)
@@ -40,54 +107,55 @@ export default function InputPanel({ onInputSent }) {
   const handleSendText = async () => {
     if (!text.trim() || isLoading) return
 
-    const messageText = text
-    setText("")
-    addMessage("user", messageText, selectedAgent)
-    setIsLoading(true)
+    const messageText = text.trim()
+    // Manual input accepts one structured incident fact per message.
+    // Examples: INC0099001 priority is 1-Critical
+    //           INC0099001 has priority 2-High
+    const match = messageText.match(
+      /^(INC\d+)\s+(?:has\s+)?([a-zA-Z][a-zA-Z0-9_]*)\s+(?:is|as|=)\s+(.+)$/i
+    )
 
+    if (!match) {
+      addMessage(
+        "system",
+        "Use: INCIDENT_ID fact_type is value (e.g. INC0099001 priority is 1-Critical)."
+      )
+      return
+    }
+
+    const [, incidentId, rawFactType, rawValue] = match
+    const factType = rawFactType.toLowerCase()
+    const value = rawValue.trim()
+    if (!value) {
+      addMessage("system", "Please provide a value for the incident fact.")
+      return
+    }
+
+    setIsLoading(true)
     try {
-      const response = await axios.post(`${BASE_URL}/chat`, {
-        message: messageText,
-        agent_role: selectedAgent,
+      const response = await axios.post(`${BASE_URL}/memory/write`, {
+        entity: incidentId.toUpperCase(),
+        fact_type: factType,
+        value,
+        agent_id: selectedAgent,
+        extraction_type: AGENT_EXTRACTION_TYPE[selectedAgent] || "direct",
         source_file: selectedSource
       }, { timeout: 30000 })
 
-      const data = response.data
-      let responseText = ""
-
-      if (data.extracted_fact) {
-        const f = data.extracted_fact
-        responseText = (
-          `[${selectedAgent}_agent] Extracted: ` +
-          `${f.fact_type}=${f.value} ` +
-          `(confidence: ${(f.confidence * 100).toFixed(0)}%)`
-        )
-      } else if (data.conflicts_resolved !== undefined) {
-        responseText = (
-          `[coordinator_agent] Resolved ` +
-          `${data.conflicts_resolved} conflicts`
-        )
-      } else if (data.error) {
-        responseText = `[error] ${data.error}`
-      } else {
-        responseText = `[${selectedAgent}_agent] ${data.status || "processed"}`
+      setText("")
+      addMessage("user", messageText, selectedAgent)
+      let responseText = (
+        `[${currentAgent?.label || selectedAgent}] Saved: ` +
+        `${incidentId.toUpperCase()} ${factType}=${value}`
+      )
+      if (response.data?.contradiction_detected) {
+        responseText += " | ⚠ CONTRADICTION detected"
       }
-
-      if (data.contradiction_detected) {
-        const details = data.contradiction_details || {}
-        responseText += ` | ⚠ CONTRADICTION: ${details.resolution || "detected"}`
-      }
-
-      if (data.recommendation) {
-        responseText += ` | Recommendation generated`
-      }
-
       addMessage("agent", responseText, selectedAgent)
-      if (onInputSent) onInputSent()
-
+      if (onInputSent) await onInputSent()
     } catch (err) {
       const errorMsg = err.response?.data?.detail || err.message
-      addMessage("system", `Error: ${errorMsg}`)
+      addMessage("system", `Error: ${typeof errorMsg === "string" ? errorMsg : JSON.stringify(errorMsg)}`)
     } finally {
       setIsLoading(false)
     }
@@ -97,47 +165,129 @@ export default function InputPanel({ onInputSent }) {
     const file = e.target.files[0]
     if (!file) return
 
-    // Reset file input so same file can be re-uploaded
     if (fileInputRef.current) fileInputRef.current.value = ""
+
+    if (!file.name.toLowerCase().endsWith(".csv")) {
+      addMessage("system", "Upload failed: Please select a CSV file.")
+      return
+    }
 
     addMessage("system", `Uploading: ${file.name}...`)
     setUploadProgress(0)
-
-    const formData = new FormData()
-    formData.append("file", file)
-    formData.append("agent_role", selectedAgent)
+    setIsLoading(true)
 
     try {
-      const response = await axios.post(
-        `${BASE_URL}/upload`,
-        formData,
-        {
-          headers: { "Content-Type": "multipart/form-data" },
-          timeout: 180000,
-          onUploadProgress: (e) => {
-            const pct = Math.round((e.loaded * 100) / e.total)
-            setUploadProgress(pct)
-          }
-        }
+      const csvText = await file.text()
+      const rows = parseCsv(csvText)
+
+      if (rows.length === 0) {
+        throw new Error("CSV contains no data rows.")
+      }
+
+      const headers = Object.keys(rows[0])
+      const idColumn = ["number", "incident_id", "id"].find(column =>
+        headers.includes(column)
       )
 
-      const data = response.data
-      const processed = data.rows_processed || data.sentences_processed || 0
-      const contradictions = data.contradictions_found || 0
+      if (!idColumn) {
+        throw new Error(
+          `No incident ID column found. Expected one of: number, incident_id, id.`
+        )
+      }
+
+      const supportedColumns = Object.keys(COLUMN_TO_FACT_TYPE).filter(column =>
+        headers.includes(column)
+      )
+
+      if (supportedColumns.length === 0) {
+        throw new Error(
+          "No supported fact columns found in the CSV."
+        )
+      }
+
+      const extractionType =
+        AGENT_EXTRACTION_TYPE[selectedAgent] || "direct"
+
+      let written = 0
+      let contradictions = 0
+      let errors = 0
+      let attempted = 0
+
+      const totalFacts = rows.reduce((total, row) => {
+        const incidentId = String(row[idColumn] || "").trim()
+        if (!incidentId) return total
+
+        return total + supportedColumns.filter(column => {
+          const value = String(row[column] || "").trim()
+          return value && !["nan", "NaN", "None"].includes(value)
+        }).length
+      }, 0)
+
+      if (totalFacts === 0) {
+        throw new Error("No valid facts found in the CSV.")
+      }
+
+      for (const row of rows) {
+        const incidentId = String(row[idColumn] || "").trim()
+        if (!incidentId || incidentId === "nan") continue
+
+        for (const column of supportedColumns) {
+          const value = String(row[column] || "").trim()
+
+          if (!value || ["nan", "NaN", "None"].includes(value)) {
+            continue
+          }
+
+          attempted += 1
+
+          try {
+            const response = await axios.post(
+              `${BASE_URL}/memory/write`,
+              {
+                entity: incidentId,
+                fact_type: COLUMN_TO_FACT_TYPE[column],
+                value,
+                agent_id: selectedAgent,
+                extraction_type: extractionType,
+                source_file: file.name
+              },
+              { timeout: 30000 }
+            )
+
+            written += 1
+
+            if (response.data?.contradiction_detected) {
+              contradictions += 1
+            }
+          } catch (writeError) {
+            errors += 1
+            console.error(
+              `Failed to write ${incidentId}/${COLUMN_TO_FACT_TYPE[column]}:`,
+              writeError
+            )
+          }
+
+          setUploadProgress(
+            Math.round((attempted / totalFacts) * 100)
+          )
+        }
+      }
 
       addMessage(
         "agent",
-        `[${selectedAgent}_agent] Processed ${file.name}: ` +
-        `${processed} facts written, ` +
-        `${contradictions} contradictions found`
+        `[${currentAgent?.label || selectedAgent}] Processed ${file.name}: ` +
+        `${written} facts written, ${contradictions} contradictions found` +
+        (errors > 0 ? `, ${errors} errors` : ""),
+        selectedAgent
       )
-      if (onInputSent) onInputSent()
 
+      if (onInputSent) await onInputSent()
     } catch (err) {
       const errorMsg = err.response?.data?.detail || err.message
       addMessage("system", `Upload failed: ${errorMsg}`)
     } finally {
       setUploadProgress(null)
+      setIsLoading(false)
     }
   }
 
@@ -155,7 +305,7 @@ export default function InputPanel({ onInputSent }) {
       boxShadow: "0 1px 3px rgba(0,0,0,0.1)",
       display: "flex",
       flexDirection: "column",
-      height: "100%"
+      height: "auto"
     }}>
       {/* Header */}
       <div style={{ padding: "14px 16px", borderBottom: "1px solid #e5e7eb" }}>
@@ -215,14 +365,16 @@ export default function InputPanel({ onInputSent }) {
       </div>
 
       {/* Chat History */}
-      <div style={{
-        flex: 1,
-        overflowY: "auto",
-        padding: "10px",
-        display: "flex",
-        flexDirection: "column",
-        gap: "6px"
-      }}>
+<div style={{
+  flex: "0 1 auto",
+  minHeight: "100px",
+  maxHeight: "250px",
+  overflowY: "auto",
+  padding: "10px",
+  display: "flex",
+  flexDirection: "column",
+  gap: "6px"
+}}>
         {chatHistory.length === 0 && (
           <div style={{
             textAlign: "center",
@@ -315,9 +467,23 @@ export default function InputPanel({ onInputSent }) {
             opacity: isLoading ? 0.6 : 1
           }}
         />
-        <div style={{ display: "flex", gap: "6px", marginTop: "6px" }}>
+
+        {/* Buttons - equal width and height */}
+        <div style={{
+          display: "flex",
+          gap: "8px",
+          marginTop: "6px",
+          alignItems: "stretch"
+        }}>
           <label style={{
-            padding: "7px 12px",
+            flex: 1,
+            minWidth: 0,
+            height: "38px",
+            boxSizing: "border-box",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            padding: "0 8px",
             backgroundColor: "#f3f4f6",
             border: "1px solid #d1d5db",
             borderRadius: "4px",
@@ -330,27 +496,39 @@ export default function InputPanel({ onInputSent }) {
             <input
               ref={fileInputRef}
               type="file"
-              accept=".csv,.pdf"
+              accept=".csv"
               onChange={handleFileUpload}
               disabled={isLoading}
               style={{ display: "none" }}
             />
           </label>
+
           <button
             onClick={handleSendText}
             disabled={!text.trim() || isLoading}
             style={{
               flex: 1,
-              padding: "7px",
+              minWidth: 0,
+              height: "38px",
+              boxSizing: "border-box",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              padding: "0 8px",
               backgroundColor:
                 text.trim() && !isLoading
                   ? currentAgent?.color
                   : "#e5e7eb",
               color:
-                text.trim() && !isLoading ? "white" : "#9ca3af",
+                text.trim() && !isLoading
+                  ? "white"
+                  : "#9ca3af",
               border: "none",
               borderRadius: "4px",
-              cursor: text.trim() && !isLoading ? "pointer" : "not-allowed",
+              cursor:
+                text.trim() && !isLoading
+                  ? "pointer"
+                  : "not-allowed",
               fontSize: "12px",
               fontWeight: "600"
             }}
