@@ -7,6 +7,8 @@ from datetime import timezone
 from .config import (
     CONFIDENCE_WEIGHTS,
     PRIOR_STRENGTH,
+    MIN_WINNER_SCORE,
+    MIN_WINNER_MARGIN,
     STABLE_FACTS,
     VOLATILE_FACTS,
     STABLE_HORIZON_DAYS,
@@ -194,55 +196,53 @@ def log_odds_support(
     )
 
 
-def distinct_supporters(
-    observations
-):
-    by_agent = {}
+def distinct_supporters(observations):
+    """
+    Keep one representative observation per independent
+    evidence source.
+
+    If source_group is available, agents sharing the same
+    upstream source count as one supporter.
+
+    If source_group is missing, agent_id is used as the
+    fallback independence key.
+    """
+
+    by_source = {}
 
     for observation in observations:
-        current = by_agent.get(
-            observation.agent_id
+
+        source_key = (
+            observation.source_group
+            if observation.source_group
+            else observation.agent_id
         )
+
+        current = by_source.get(source_key)
 
         if current is None:
-            by_agent[
-                observation.agent_id
-            ] = observation
-
+            by_source[source_key] = observation
             continue
 
-        current_time = (
-            normalize_datetime(
-                current.observed_at
-            )
+        current_time = normalize_datetime(
+            current.observed_at
         )
 
-        new_time = (
-            normalize_datetime(
-                observation.observed_at
-            )
+        new_time = normalize_datetime(
+            observation.observed_at
         )
 
-        if (
-            current_time is None
-            and new_time is not None
-        ):
-            by_agent[
-                observation.agent_id
-            ] = observation
+        if current_time is None and new_time is not None:
+            by_source[source_key] = observation
 
         elif (
             current_time is not None
             and new_time is not None
             and new_time > current_time
         ):
-            by_agent[
-                observation.agent_id
-            ] = observation
+            by_source[source_key] = observation
 
-    return list(
-        by_agent.values()
-    )
+    return list(by_source.values())
 
 
 def score_candidate(
@@ -253,6 +253,33 @@ def score_candidate(
     corroboration_method="noisy_or",
     prior_strength=PRIOR_STRENGTH
 ):
+    """
+    Compute the confidence of one candidate value.
+
+    Source reliability:
+        Highest reliability among distinct supporters.
+
+    Corroboration:
+        Noisy-OR combination of additional independent
+        supporters.
+
+    Directness:
+        Reliability-weighted mean of extraction directness.
+
+    Temporal penalty:
+        Reliability-weighted mean of observation age penalty.
+
+    Final score:
+        source_weight * source_score
+        + corroboration_weight * corroboration_score
+        + directness_weight * directness_score
+        - time_weight * temporal_penalty
+
+    Note:
+        Noisy-OR assumes independent supporting evidence.
+        Source grouping reduces known upstream dependence,
+        but does not guarantee statistical independence.
+    """
     supporters = (
         distinct_supporters(
             observations
@@ -507,8 +534,8 @@ def score_candidate(
 def resolve(
     observations,
     provider,
-    min_winner_score=0.60,
-    min_margin=0.10,
+    min_winner_score=MIN_WINNER_SCORE,
+    min_margin=MIN_WINNER_MARGIN,
     corroboration_method="noisy_or",
     prior_strength=PRIOR_STRENGTH
 ):
