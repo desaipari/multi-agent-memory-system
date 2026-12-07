@@ -11,6 +11,7 @@ class Observation:
     value: str
     extraction_type: str
     observed_at: Optional[datetime]
+    source_group: Optional[str] = None
 
 
 @dataclass(frozen=True)

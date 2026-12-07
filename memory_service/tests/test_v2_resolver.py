@@ -536,3 +536,87 @@ def test_missing_observed_at_is_handled():
             ]
             == 0.50
         )
+
+
+def test_shared_upstream_source_counts_as_one_supporter():
+    from verimem_core.resolver import distinct_supporters
+
+    timestamp = datetime(
+        2026, 1, 1,
+        tzinfo=timezone.utc
+    )
+
+    observations = [
+        make_observation(
+            "1", "intake_agent", "priority",
+            "High", timestamp
+        ),
+        make_observation(
+            "2", "delivery_agent", "priority",
+            "High", timestamp
+        ),
+    ]
+
+    observations = [
+        Observation(
+            fact_id=o.fact_id,
+            agent_id=o.agent_id,
+            fact_type=o.fact_type,
+            value=o.value,
+            extraction_type=o.extraction_type,
+            observed_at=o.observed_at,
+            source_group="monitoring_database"
+        )
+        for o in observations
+    ]
+
+    supporters = distinct_supporters(observations)
+
+    assert len(supporters) == 1
+
+
+
+
+def test_missing_timestamp_uses_neutral_penalty():
+    from verimem_core.resolver import temporal_penalty
+
+    penalty = temporal_penalty(
+        observed_at=None,
+        reference_time=None,
+        fact_type="state"
+    )
+
+    assert penalty == 0.50
+
+
+def test_newer_observation_has_lower_age_penalty():
+    from verimem_core.resolver import temporal_penalty
+
+    reference = datetime(
+        2026, 1, 10,
+        tzinfo=timezone.utc
+    )
+
+    old = datetime(
+        2026, 1, 1,
+        tzinfo=timezone.utc
+    )
+
+    new = datetime(
+        2026, 1, 9,
+        tzinfo=timezone.utc
+    )
+
+    old_penalty = temporal_penalty(
+        old,
+        reference,
+        "state"
+    )
+
+    new_penalty = temporal_penalty(
+        new,
+        reference,
+        "state"
+    )
+
+    assert new_penalty < old_penalty
