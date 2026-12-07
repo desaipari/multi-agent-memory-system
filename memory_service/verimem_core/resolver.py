@@ -3,6 +3,7 @@ import re
 
 from collections import defaultdict
 from datetime import timezone
+from .temporal import validate_transition
 
 from .config import (
     CONFIDENCE_WEIGHTS,
@@ -484,8 +485,12 @@ def score_candidate(
         "time_penalty":
             time_penalty_score,
 
-        "distinct_agent_count":
-            len(evidence),
+        "distinct_agent_count": len({
+            item["observation"].agent_id
+            for item in evidence
+        }),
+
+"independent_supporter_count": len(evidence),
 
         "supporting_agents": [
             item[
@@ -531,12 +536,74 @@ def score_candidate(
     }
 
 
+def get_temporal_transition_diagnostics(
+    observations
+):
+    """
+    Compare the latest and previous observations.
+
+    This is diagnostic only. It does not change scores,
+    candidate ranking or the final resolution decision.
+    """
+
+    by_value_time = []
+
+    for observation in observations:
+
+        observed_at = normalize_datetime(
+            observation.observed_at
+        )
+
+        if observed_at is None:
+            continue
+
+        by_value_time.append((
+            observed_at,
+            observation
+        ))
+
+    by_value_time.sort(
+        key=lambda item: item[0]
+    )
+
+    if len(by_value_time) < 2:
+        return {
+            "checked": False,
+            "reason": "insufficient_timestamped_observations"
+        }
+
+    old_observation = by_value_time[-2][1]
+    new_observation = by_value_time[-1][1]
+
+    if normalize_value(old_observation.value) == normalize_value(new_observation.value):
+        return {
+            "checked": True,
+            "valid": True,
+            "reason": "same_value"
+        }
+
+    result = validate_transition(
+        fact_type=new_observation.fact_type,
+        old_value=old_observation.value,
+        new_value=new_observation.value
+    )
+
+    return {
+        "checked": result is not None,
+        "valid": result,
+        "old_value": old_observation.value,
+        "new_value": new_observation.value,
+        "old_fact_id": old_observation.fact_id,
+        "new_fact_id": new_observation.fact_id
+    }
+
 def resolve(
     observations,
     provider,
     min_winner_score=MIN_WINNER_SCORE,
     min_margin=MIN_WINNER_MARGIN,
     corroboration_method="noisy_or",
+    "temporal_transition": transition_diagnostics,
     prior_strength=PRIOR_STRENGTH
 ):
     if not observations:
@@ -545,6 +612,7 @@ def resolve(
             "winner": None,
             "candidates": [],
             "margin": None,
+            "temporal_transition": transition_diagnostics,
         }
 
     fact_types = {
@@ -576,6 +644,11 @@ def resolve(
 
     reference_time = (
         get_reference_time(
+            observations
+        )
+    )
+    transition_diagnostics = (
+        get_temporal_transition_diagnostics(
             observations
         )
     )
@@ -631,6 +704,7 @@ def resolve(
 
             "candidates":
                 candidates,
+                
         }
 
     runner_up = candidates[1]

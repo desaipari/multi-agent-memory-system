@@ -173,6 +173,11 @@ def fact_to_observation(fact: Fact) -> Observation:
         # ingestion timestamp when it is missing; V2 uses a neutral time
         # penalty for missing observation time.
         observed_at=fact.observed_at,
+        source_group=getattr(
+        fact,
+        "source_group",
+        None
+    ),
     )
 
 
