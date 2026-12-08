@@ -26,6 +26,11 @@ from vector_store import (
     ensure_collection_exists,
     store_embedding,
 )
+from security import (
+    Principal,
+    require_roles,
+    require_self_or_role,
+)
 
 # VeriMem V2 pure scoring core.
 # The dashboard and agent pipeline continue to use the same REST API;
@@ -63,11 +68,24 @@ app = FastAPI(
     lifespan=lifespan
 )
 
+# --------------------------------------------------
+# RESTRICTED CORS CONFIGURATION
+# --------------------------------------------------
+
+ALLOWED_ORIGINS = [
+    origin.strip()
+    for origin in os.getenv(
+        "VERIMEM_CORS_ORIGINS",
+        "http://localhost:3000,http://localhost:5173"
+    ).split(",")
+    if origin.strip()
+]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_origins=ALLOWED_ORIGINS,
+    allow_methods=["GET", "POST", "DELETE"],
+    allow_headers=["Content-Type", "X-API-Key"],
 )
 
 # ── Helper Functions ───────────────────────────────────────────
@@ -541,8 +559,16 @@ def health_check():
 @app.post("/memory/write")
 def write_memory(
     request: MemoryWriteRequest,
+    principal: Principal = Depends(
+        require_roles("agent", "admin")
+        ),
     db: Session = Depends(get_db)
-):
+    ):
+
+    require_self_or_role(
+        request.agent_id,
+        principal
+    )
     """
     Store a fact and score the current candidate set with VeriMem V2.
 
@@ -681,13 +707,26 @@ def write_memory(
 
 
 @app.get("/memory/read")
+@app.get("/memory/read")
 def read_memory(
     entity: str,
     fact_type: Optional[str] = None,
-    agent_id: Optional[str] = None,  # who is asking
+    agent_id: Optional[str] = None,
     confidence_threshold: Optional[float] = None,
+    principal: Principal = Depends(
+        require_roles("agent", "admin", "auditor")
+    ),
     db: Session = Depends(get_db)
 ):
+    if agent_id is None:
+        agent_id = principal.agent_id
+
+    require_self_or_role(
+        agent_id,
+        principal
+    )
+
+    # Keep the existing read_memory logic below.
     entity_hash = hash_value(entity)
 
     query = db.query(Fact).filter(
@@ -784,7 +823,12 @@ def read_memory(
     }
 
 @app.get("/memory/all")
-def get_all_facts(db: Session = Depends(get_db)):
+def get_all_facts(
+    principal: Principal = Depends(
+        require_roles("admin", "auditor")
+    ),
+    db: Session = Depends(get_db)
+):
     """
     All facts for dashboard memory state table.
     Optimized: single query for facts, single query for hash map,
@@ -834,7 +878,12 @@ def get_all_facts(db: Session = Depends(get_db)):
     return {"facts": results, "total": len(results)}
 
 @app.get("/memory/conflicts")
-def get_conflicts(db: Session = Depends(get_db)):
+def get_conflicts(
+    principal: Principal = Depends(
+        require_roles("admin", "auditor")
+    ),
+    db: Session = Depends(get_db)
+):
     """
     All conflicts for dashboard.
     Optimized: batch load all related facts and hash mappings.
@@ -919,6 +968,9 @@ def get_conflicts(db: Session = Depends(get_db)):
 @app.post("/memory/resolve")
 def resolve_conflict(
     request: ResolveRequest,
+    principal: Principal = Depends(
+        require_roles("human_resolver", "admin")
+    ),
     db: Session = Depends(get_db)
 ):
     """
@@ -929,6 +981,7 @@ def resolve_conflict(
     deliberately excluded from trust learning because they are not independent
     verification labels.
     """
+    request.resolved_by = principal.agent_id
     conflict = db.query(Conflict).filter(
         Conflict.conflict_id == request.conflict_id
     ).first()
@@ -1075,6 +1128,9 @@ def resolve_conflict(
 @app.post("/memory/check_action")
 def check_action_gate(
     request: ActionCheckRequest,
+    principal: Principal = Depends(
+        require_roles("agent", "admin")
+    ),
     db: Session = Depends(get_db)
 ):
     """
@@ -1084,6 +1140,10 @@ def check_action_gate(
     and AuditLog (full dashboard audit trail), so the frontend
     event_type=action_blocked filter returns these events.
     """
+    require_self_or_role(
+    request.agent_id,
+    principal
+    )
     entity_hash = hash_value(request.entity)
     fact_type = canonical_fact_type(request.fact_type)
 
@@ -1185,7 +1245,12 @@ def check_action_gate(
 
 
 @app.get("/memory/agents")
-def get_agents(db: Session = Depends(get_db)):
+def get_agents(
+    principal: Principal = Depends(
+        require_roles("admin", "auditor")
+    ),
+    db: Session = Depends(get_db)
+):
     """Agent trust scoreboard for dashboard."""
     agents = db.query(Agent).all()
     return {
@@ -1211,6 +1276,9 @@ def get_audit_log(
     date_from: Optional[date] = None,
     date_to: Optional[date] = None,
     limit: int = 100,
+    principal: Principal = Depends(
+        require_roles("admin", "auditor")
+    ),
     db: Session = Depends(get_db)
 ):
     """
@@ -1337,7 +1405,12 @@ def get_audit_log(
 
 
 @app.get("/memory/action_gate_log")
-def get_action_gate_log(db: Session = Depends(get_db)):
+def get_action_gate_log(
+    principal: Principal = Depends(
+        require_roles("admin", "auditor")
+    ),
+    db: Session = Depends(get_db)
+):
     """Action gate log for dashboard."""
     logs = db.query(ActionGateLog).order_by(
         ActionGateLog.timestamp.desc()
@@ -1362,6 +1435,9 @@ def get_action_gate_log(db: Session = Depends(get_db)):
 @app.get("/memory/resolution_feed")
 def get_resolution_feed(
     since_seconds: int = 300,
+    principal: Principal = Depends(
+        require_roles("admin", "auditor")
+    ),
     db: Session = Depends(get_db)
 ):
     """
@@ -1404,7 +1480,12 @@ def get_resolution_feed(
     }
 
 @app.delete("/memory/reset")
-def reset_memory(db: Session = Depends(get_db)):
+def reset_memory(
+    principal: Principal = Depends(
+        require_roles("admin")
+    ),
+    db: Session = Depends(get_db)
+):
     """
     Clear all data — used by evaluation script between test runs.
     Also clears Qdrant collection.
@@ -1433,3 +1514,6 @@ def reset_memory(db: Session = Depends(get_db)):
         print(f"Qdrant reset error: {e}")
 
     return {"message": "All memory cleared successfully"}
+
+@app.get("/memory/health")
+def health_check():

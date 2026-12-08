@@ -603,9 +603,13 @@ def resolve(
     min_winner_score=MIN_WINNER_SCORE,
     min_margin=MIN_WINNER_MARGIN,
     corroboration_method="noisy_or",
-    "temporal_transition": transition_diagnostics,
     prior_strength=PRIOR_STRENGTH
 ):
+    transition_diagnostics = (
+        get_temporal_transition_diagnostics(
+            observations
+        )
+    )
     if not observations:
         return {
             "decision": "no_evidence",
@@ -644,11 +648,6 @@ def resolve(
 
     reference_time = (
         get_reference_time(
-            observations
-        )
-    )
-    transition_diagnostics = (
-        get_temporal_transition_diagnostics(
             observations
         )
     )
@@ -704,6 +703,8 @@ def resolve(
 
             "candidates":
                 candidates,
+            
+            "temporal_transition": transition_diagnostics,
                 
         }
 
@@ -733,6 +734,8 @@ def resolve(
 
             "candidates":
                 candidates,
+            
+            "temporal_transition": transition_diagnostics,
         }
 
     if (
@@ -764,4 +767,6 @@ def resolve(
 
         "candidates":
             candidates,
+
+        "temporal_transition": transition_diagnostics,
     }
