@@ -64,6 +64,8 @@ class Fact(Base):
     status = Column(String, default="active")
     extraction_type = Column(String, default="direct")
     source_file = Column(String, nullable=True)
+    # Optional provenance group: agents sharing one upstream source count once.
+    source_group = Column(String, nullable=True, index=True)
     corroboration_count = Column(Integer, default=1)
     superseded_by = Column(String, nullable=True)
     conflict_id = Column(String, nullable=True)

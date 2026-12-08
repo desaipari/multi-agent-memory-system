@@ -7,23 +7,31 @@ import os
 import requests
 
 MEMORY_SERVICE_URL = os.getenv("MEMORY_SERVICE_URL", "http://127.0.0.1:8000")
+MEMORY_API_KEY = os.getenv("VERIMEM_API_KEY", "")
+
+
+def _headers() -> dict:
+    if not MEMORY_API_KEY:
+        raise RuntimeError("VERIMEM_API_KEY is not configured for this agent")
+    return {"X-API-Key": MEMORY_API_KEY}
 
 
 def write_memory(entity, fact_type, value, agent_id, extraction_type="direct",
-                  confidence=None, source_file=None) -> dict:
+                  confidence=None, source_file=None, source_group=None) -> dict:
     payload = {
         "entity": entity,
         "fact_type": fact_type,
         "value": value,
         "agent_id": agent_id,
         "extraction_type": extraction_type,
-        "source_file": source_file
+        "source_file": source_file,
+        "source_group": source_group or source_file
     }
     if confidence is not None:
         payload["confidence"] = confidence
 
     try:
-        response = requests.post(f"{MEMORY_SERVICE_URL}/memory/write", json=payload, timeout=10)
+        response = requests.post(f"{MEMORY_SERVICE_URL}/memory/write", json=payload, headers=_headers(), timeout=10)
         response.raise_for_status()
         return response.json()
     except requests.exceptions.RequestException as e:
@@ -36,7 +44,7 @@ def read_memory(entity: str, fact_type: str = None) -> list:
     if fact_type:
         params["fact_type"] = fact_type
     try:
-        response = requests.get(f"{MEMORY_SERVICE_URL}/memory/read", params=params, timeout=10)
+        response = requests.get(f"{MEMORY_SERVICE_URL}/memory/read", params=params, headers=_headers(), timeout=10)
         response.raise_for_status()
         return response.json().get("facts", [])
     except requests.exceptions.RequestException as e:
@@ -46,7 +54,7 @@ def read_memory(entity: str, fact_type: str = None) -> list:
 
 def get_conflicts() -> dict:
     try:
-        response = requests.get(f"{MEMORY_SERVICE_URL}/memory/conflicts", timeout=10)
+        response = requests.get(f"{MEMORY_SERVICE_URL}/memory/conflicts", headers=_headers(), timeout=10)
         response.raise_for_status()
         return response.json()
     except requests.exceptions.RequestException as e:
@@ -77,6 +85,7 @@ def resolve_conflict(
         response = requests.post(
             f"{MEMORY_SERVICE_URL}/memory/resolve",
             json=payload,
+            headers=_headers(),
             timeout=10
         )
         response.raise_for_status()

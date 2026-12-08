@@ -5,6 +5,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from fastapi import FastAPI, Depends, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.orm import Session
+from sqlalchemy import text, inspect
 from pydantic import BaseModel
 from typing import Optional
 import hashlib
@@ -30,6 +31,7 @@ from security import (
     Principal,
     require_roles,
     require_self_or_role,
+    hmac_pseudonym,
 )
 
 # VeriMem V2 pure scoring core.
@@ -48,6 +50,16 @@ V2_CORROBORATION_METHOD = "noisy_or"
 
 
 Base.metadata.create_all(bind=engine)
+
+# Lightweight additive migration for existing installations. This is safe to
+# run repeatedly and does not delete or rewrite existing facts.
+def ensure_source_group_column():
+    columns = {column["name"] for column in inspect(engine).get_columns("facts")}
+    if "source_group" not in columns:
+        with engine.begin() as connection:
+            connection.execute(text("ALTER TABLE facts ADD COLUMN source_group VARCHAR"))
+
+ensure_source_group_column()
 
 
 @asynccontextmanager
@@ -90,10 +102,24 @@ app.add_middleware(
 
 # ── Helper Functions ───────────────────────────────────────────
 
-def hash_value(text: str) -> str:
-    return hashlib.sha256(
-        text.strip().lower().encode()
-    ).hexdigest()
+def legacy_hash_value(value: str) -> str:
+    """SHA-256 hash used by older rows before HMAC keying was introduced."""
+    return hashlib.sha256((value or "").strip().lower().encode("utf-8")).hexdigest()
+
+
+def hash_value(value: str, namespace: str = "entity") -> str:
+    """Keyed, domain-separated pseudonym. Requires VERIMEM_HMAC_KEY."""
+    try:
+        return hmac_pseudonym(value, namespace=namespace)
+    except RuntimeError as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
+
+
+def entity_hash_candidates(value: str) -> list[str]:
+    """Support reads of legacy SHA-256 rows while new writes use HMAC."""
+    current = hash_value(value, namespace="entity")
+    legacy = legacy_hash_value(value)
+    return [current] if current == legacy else [current, legacy]
 
 
 def canonical_fact_type(fact_type: str) -> str:
@@ -191,11 +217,7 @@ def fact_to_observation(fact: Fact) -> Observation:
         # ingestion timestamp when it is missing; V2 uses a neutral time
         # penalty for missing observation time.
         observed_at=fact.observed_at,
-        source_group=getattr(
-        fact,
-        "source_group",
-        None
-    ),
+        source_group=fact.source_group,
     )
 
 
@@ -515,6 +537,7 @@ class MemoryWriteRequest(BaseModel):
     # V2 does not trust caller-supplied confidence as the governed score.
     confidence: Optional[float] = None
     source_file: Optional[str] = None
+    source_group: Optional[str] = None
     # Event/observation time. If omitted, V2 intentionally uses a neutral
     # temporal penalty rather than pretending ingestion time is observation time.
     observed_at: Optional[datetime] = None
@@ -544,7 +567,7 @@ def health_check():
         "service": "Multi-Agent Incident Memory Service",
         "version": "5.0.0",
         "features": [
-            "SHA-256 hashing",
+            "HMAC-SHA256 pseudonymisation",
             "Qdrant semantic search",
             "Confidence scoring",
             "Contradiction detection",
@@ -582,15 +605,16 @@ def write_memory(
     fact_type = canonical_fact_type(request.fact_type)
     ensure_agent_exists(db, request.agent_id)
 
-    entity_hash = hash_value(request.entity)
-    value_hash = hash_value(request.value)
+    entity_hash = hash_value(request.entity, namespace="entity")
+    entity_hashes = entity_hash_candidates(request.entity)
+    value_hash = hash_value(request.value, namespace="fact_value")
 
     store_hash_mapping(db, request.entity, entity_hash)
     store_hash_mapping(db, request.value, value_hash)
 
     # Was the same candidate already supported before this write?
     prior_same_value = db.query(Fact).filter(
-        Fact.entity_hash == entity_hash,
+        Fact.entity_hash.in_(entity_hashes),
         Fact.fact_type == fact_type,
         Fact.status.in_(["active", "contested"]),
     ).all()
@@ -612,6 +636,7 @@ def write_memory(
         status="active",
         extraction_type=request.extraction_type or "direct",
         source_file=request.source_file,
+        source_group=(request.source_group or request.source_file or "").strip() or None,
         corroboration_count=1,
         readable_by=get_default_access(fact_type),
         observed_at=request.observed_at,
@@ -636,7 +661,7 @@ def write_memory(
     )
 
     current_facts = db.query(Fact).filter(
-        Fact.entity_hash == entity_hash,
+        Fact.entity_hash.in_(entity_hashes),
         Fact.fact_type == fact_type,
         Fact.status.in_(["active", "contested"]),
     ).all()
@@ -727,10 +752,10 @@ def read_memory(
     )
 
     # Keep the existing read_memory logic below.
-    entity_hash = hash_value(entity)
+    entity_hashes = entity_hash_candidates(entity)
 
     query = db.query(Fact).filter(
-        Fact.entity_hash == entity_hash
+        Fact.entity_hash.in_(entity_hashes)
     )
     if fact_type:
         query = query.filter(
@@ -766,6 +791,7 @@ def read_memory(
             "status": fact.status,
             "extraction_type": fact.extraction_type,
             "source_file": fact.source_file,
+            "source_group": fact.source_group,
             "corroboration_count": fact.corroboration_count,
             "readable_by": fact.readable_by,
             "timestamp": fact.timestamp.isoformat(),
@@ -869,6 +895,7 @@ def get_all_facts(
             "status": fact.status,
             "extraction_type": fact.extraction_type,
             "source_file": fact.source_file,
+            "source_group": fact.source_group,
             "corroboration_count": fact.corroboration_count,
             "superseded_by": fact.superseded_by,
             "timestamp": fact.timestamp.isoformat(),
@@ -1144,11 +1171,11 @@ def check_action_gate(
     request.agent_id,
     principal
     )
-    entity_hash = hash_value(request.entity)
+    entity_hashes = entity_hash_candidates(request.entity)
     fact_type = canonical_fact_type(request.fact_type)
 
     fact = db.query(Fact).filter(
-        Fact.entity_hash == entity_hash,
+        Fact.entity_hash.in_(entity_hashes),
         Fact.fact_type == fact_type,
         Fact.status.in_(["active", "contested"])
     ).order_by(Fact.timestamp.desc()).first()
@@ -1323,11 +1350,11 @@ def get_audit_log(
 
     # AuditLog stores fact_id, not entity. Resolve the incident to its fact IDs.
     if entity:
-        entity_hash = hash_value(entity)
+        entity_hashes = entity_hash_candidates(entity)
         fact_ids = [
             fact.fact_id
             for fact in db.query(Fact).filter(
-                Fact.entity_hash == entity_hash
+                Fact.entity_hash.in_(entity_hashes)
             ).all()
         ]
 
@@ -1515,5 +1542,3 @@ def reset_memory(
 
     return {"message": "All memory cleared successfully"}
 
-@app.get("/memory/health")
-def health_check():
