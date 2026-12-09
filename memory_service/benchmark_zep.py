@@ -19,6 +19,9 @@ import uuid
 import statistics
 
 from pathlib import Path
+from dotenv import load_dotenv
+
+load_dotenv(Path(__file__).with_name(".env"))
 from datetime import (
     datetime,
     timezone,
@@ -36,11 +39,9 @@ except ImportError:
 
 ROOT = Path(__file__).resolve().parents[1]
 
-SCENARIOS_DIR = (
-    ROOT / "dataset" / "scenarios"
-)
+SCENARIOS_DIR = Path(os.getenv("BENCHMARK_SCENARIOS_DIR", str(ROOT / "dataset" / "scenarios"))).resolve()
 
-RESULTS_DIR = Path(__file__).with_name("benchmark_runs")
+RESULTS_DIR = Path(os.getenv("BENCHMARK_OUTPUT_DIR", str(Path(__file__).with_name("benchmark_runs")))).resolve()
 RESULTS_DIR.mkdir(exist_ok=True)
 
 
@@ -478,91 +479,43 @@ def load_benchmark_cases():
 # ZEP HELPERS
 # ---------------------------------------------------------
 
-def get_episode_uuid(
-    episode
-):
-
+def get_episode_uuid(result):
+    episode = getattr(result, "episode", None) or result
     return (
-        getattr(
-            episode,
-            "uuid_",
-            None
-        )
-        or getattr(
-            episode,
-            "uuid",
-            None
-        )
+        getattr(episode, "uuid_", None)
+        or getattr(episode, "uuid", None)
     )
 
 
-def wait_for_episode(
-    client,
-    episode_uuid
-):
-    """
-    Wait until Zep has processed the last
-    report in this scenario.
-    """
-
+def wait_for_episode(client, graph_uuid, episode_uuid):
+    """Wait until Zep has processed the last report in this scenario."""
     if not episode_uuid:
         return False
 
-    deadline = (
-        time.time()
-        + PROCESS_TIMEOUT
-    )
+    deadline = time.time() + PROCESS_TIMEOUT
 
     while time.time() < deadline:
+        episode = client.graph.episode.get(graph_uuid, episode_uuid)
 
-        episode = (
-            client.graph.episode.get(
-                uuid_=episode_uuid
-            )
-        )
-
-        if bool(
-            getattr(
-                episode,
-                "processed",
-                False
-            )
-        ):
+        if bool(getattr(episode, "processed", False)):
             return True
 
-        time.sleep(
-            POLL_INTERVAL
-        )
+        time.sleep(POLL_INTERVAL)
 
     return False
 
 
-def get_edges(
-    result
-):
+def get_edges(result):
+    items = getattr(result, "items", None)
+    if items is not None:
+        return list(items)
 
-    edges = getattr(
-        result,
-        "edges",
-        None
-    )
-
+    edges = getattr(result, "edges", None)
     if edges is not None:
-        return list(
-            edges
-        )
+        return list(edges)
 
-    if isinstance(
-        result,
-        dict
-    ):
-        return list(
-            result.get(
-                "edges",
-                []
-            )
-            or []
-        )
+    if isinstance(result, dict):
+        return list(result.get("items", result.get("edges", [])) or [])
 
     return []
 
@@ -920,13 +873,17 @@ def run_zep_benchmark():
             # This prevents graph contamination.
             # ---------------------------------------------
 
-            client.user.add(
+            zep_user = client.user.create(
                 user_id=user_id,
                 first_name="Benchmark",
-                last_name=(
-                    f"Scenario{index}"
-                )
+                last_name=f"Scenario{index}"
             )
+            graph_uuid = (
+                getattr(zep_user, "uuid_", None)
+                or getattr(zep_user, "uuid", None)
+            )
+            if not graph_uuid:
+                raise RuntimeError("Zep user creation did not return a UUID.")
 
 
             last_episode = None
@@ -1007,45 +964,18 @@ def run_zep_benchmark():
                 )
 
 
-                last_episode = (
-                    client.graph.add(
-                        user_id=user_id,
-
-                        type="json",
-
-                        data=json.dumps(
-                            record
-                        ),
-
-                        created_at=
-                            created_at,
-
-                        metadata={
-                            "benchmark":
-                                "verimem",
-
-                            "scenario_id":
-                                str(
-                                    case[
-                                        "scenario_id"
-                                    ]
-                                ),
-
-                            "fact_type":
-                                case[
-                                    "fact_type"
-                                ],
-
-                            "source_agent":
-                                agent
-                        },
-
-                        source_description=(
-                            "VeriMem IT "
-                            "incident benchmark "
-                            "report"
-                        )
-                    )
+                last_episode = client.graph.episode.add(
+                    graph_uuid=graph_uuid,
+                    type="json",
+                    data=json.dumps(record),
+                    reference_time=created_at,
+                    metadata={
+                        "benchmark": "verimem",
+                        "scenario_id": str(case["scenario_id"]),
+                        "fact_type": case["fact_type"],
+                        "source_agent": agent
+                    },
+                    source_description="VeriMem IT incident benchmark report"
                 )
 
 
@@ -1058,6 +988,7 @@ def run_zep_benchmark():
 
             if not wait_for_episode(
                 client,
+                graph_uuid,
                 last_episode_uuid
             ):
 
@@ -1085,19 +1016,11 @@ def run_zep_benchmark():
             )
 
 
-            search_result = (
-                client.graph.search(
-                    user_id=user_id,
-
-                    query=query,
-
-                    scope="edges",
-
-                    limit=5,
-
-                    reranker=
-                        "cross_encoder"
-                )
+            search_result = client.graph.search_edges(
+                graph_uuid=graph_uuid,
+                query=query,
+                page_size=5,
+                reranker="cross_encoder"
             )
 
 
@@ -1307,7 +1230,7 @@ def run_zep_benchmark():
 
                 try:
                     client.user.delete(
-                        user_id=user_id
+                        user_uuid=graph_uuid
                     )
                 except Exception:
                     pass

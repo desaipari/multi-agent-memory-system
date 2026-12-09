@@ -1,0 +1,3778 @@
+{
+  "summary": {
+    "system": "VeriMem V2",
+    "benchmark_protocol": "Same labelled contradiction cases used for Mem0 and Zep",
+    "configuration": {
+      "prior_strength": 5.0,
+      "corroboration_method": "noisy_or",
+      "minimum_winner_score": 0.35,
+      "minimum_winner_margin": 0.15,
+      "benchmark_trust_learning": false
+    },
+    "common_retrieval": {
+      "total_cases": 120,
+      "correct_top_ranked": 90,
+      "top_ranked_accuracy": 0.75
+    },
+    "newer_correct": {
+      "total": 55,
+      "top_ranked_correct": 25,
+      "top_ranked_accuracy": 0.45454545454545453,
+      "auto_resolved": 0,
+      "auto_resolution_coverage": 0.0,
+      "correct_auto_resolutions": 0,
+      "auto_resolution_accuracy": null,
+      "contested": 55,
+      "contested_rate": 1.0
+    },
+    "newer_wrong": {
+      "total": 65,
+      "top_ranked_correct": 65,
+      "top_ranked_accuracy": 1.0,
+      "auto_resolved": 15,
+      "auto_resolution_coverage": 0.23076923076923078,
+      "correct_auto_resolutions": 15,
+      "auto_resolution_accuracy": 1.0,
+      "contested": 50,
+      "contested_rate": 0.7692307692307693
+    },
+    "selective_resolution": {
+      "auto_resolved": 15,
+      "auto_resolution_coverage": 0.125,
+      "correct_auto_resolutions": 15,
+      "auto_resolution_accuracy": 1.0,
+      "contested": 105,
+      "contested_rate": 0.875
+    },
+    "ambiguous_cases": {
+      "total": 0,
+      "correctly_contested": 0,
+      "ambiguous_contest_rate": null
+    }
+  },
+  "scenario_ids": [
+    "A120_001",
+    "A120_002",
+    "A120_003",
+    "A120_004",
+    "A120_005",
+    "A120_006",
+    "A120_007",
+    "A120_008",
+    "A120_009",
+    "A120_010",
+    "A120_011",
+    "A120_012",
+    "A120_013",
+    "A120_014",
+    "A120_015",
+    "A120_016",
+    "A120_017",
+    "A120_018",
+    "A120_019",
+    "A120_020",
+    "A120_021",
+    "A120_022",
+    "A120_023",
+    "A120_024",
+    "A120_025",
+    "A120_026",
+    "A120_027",
+    "A120_028",
+    "A120_029",
+    "A120_030",
+    "F120_001",
+    "F120_002",
+    "F120_003",
+    "F120_004",
+    "F120_005",
+    "F120_006",
+    "F120_007",
+    "F120_008",
+    "F120_009",
+    "F120_010",
+    "F120_011",
+    "F120_012",
+    "F120_013",
+    "F120_014",
+    "F120_015",
+    "F120_016",
+    "F120_017",
+    "F120_018",
+    "F120_019",
+    "F120_020",
+    "F120_021",
+    "F120_022",
+    "F120_023",
+    "F120_024",
+    "F120_025",
+    "F120_026",
+    "F120_027",
+    "F120_028",
+    "F120_029",
+    "F120_030",
+    "G120_001",
+    "G120_002",
+    "G120_003",
+    "G120_004",
+    "G120_005",
+    "G120_006",
+    "G120_007",
+    "G120_008",
+    "G120_009",
+    "G120_010",
+    "G120_011",
+    "G120_012",
+    "G120_013",
+    "G120_014",
+    "G120_015",
+    "G120_016",
+    "G120_017",
+    "G120_018",
+    "G120_019",
+    "G120_020",
+    "G120_021",
+    "G120_022",
+    "G120_023",
+    "G120_024",
+    "G120_025",
+    "G120_026",
+    "G120_027",
+    "G120_028",
+    "G120_029",
+    "G120_030",
+    "H120_001",
+    "H120_002",
+    "H120_003",
+    "H120_004",
+    "H120_005",
+    "H120_006",
+    "H120_007",
+    "H120_008",
+    "H120_009",
+    "H120_010",
+    "H120_011",
+    "H120_012",
+    "H120_013",
+    "H120_014",
+    "H120_015",
+    "H120_016",
+    "H120_017",
+    "H120_018",
+    "H120_019",
+    "H120_020",
+    "H120_021",
+    "H120_022",
+    "H120_023",
+    "H120_024",
+    "H120_025",
+    "H120_026",
+    "H120_027",
+    "H120_028",
+    "H120_029",
+    "H120_030"
+  ],
+  "results": [
+    {
+      "scenario_id": "A120_001",
+      "entity": "SYNTH_INC000001",
+      "fact_type": "priority",
+      "case_type": "newer_correct",
+      "correct_value": "3 - Moderate",
+      "latest_value": "3 - Moderate",
+      "decision": "contested",
+      "winner_value": "2 - High",
+      "winner_score": 0.38585714285714284,
+      "runner_up_value": "3 - Moderate",
+      "runner_up_score": 0.38,
+      "margin": 0.0058571428571428386,
+      "is_correct": false,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "intake_agent",
+          "value": "2 - High",
+          "extraction_type": "direct",
+          "observed_at": "2025-01-07T08:53:00+00:00"
+        },
+        {
+          "agent_id": "delivery_agent",
+          "value": "3 - Moderate",
+          "extraction_type": "direct",
+          "observed_at": "2025-01-09T08:53:00+00:00"
+        }
+      ]
+    },
+    {
+      "scenario_id": "A120_002",
+      "entity": "SYNTH_INC000002",
+      "fact_type": "category",
+      "case_type": "newer_correct",
+      "correct_value": "Security",
+      "latest_value": "Security",
+      "decision": "contested",
+      "winner_value": "Network",
+      "winner_score": 0.39466666666666667,
+      "runner_up_value": "Security",
+      "runner_up_score": 0.3555,
+      "margin": 0.03916666666666668,
+      "is_correct": false,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "intake_agent",
+          "value": "Network",
+          "extraction_type": "direct",
+          "observed_at": "2025-01-10T08:28:00+00:00"
+        },
+        {
+          "agent_id": "delivery_agent",
+          "value": "Security",
+          "extraction_type": "direct",
+          "observed_at": "2025-01-12T08:28:00+00:00"
+        }
+      ]
+    },
+    {
+      "scenario_id": "A120_003",
+      "entity": "SYNTH_INC000003",
+      "fact_type": "assignment_group",
+      "case_type": "newer_correct",
+      "correct_value": "Database Team",
+      "latest_value": "Database Team",
+      "decision": "contested",
+      "winner_value": "Database Team",
+      "winner_score": 0.415,
+      "runner_up_value": "Desktop Support",
+      "runner_up_score": 0.36835714285714277,
+      "margin": 0.04664285714285721,
+      "is_correct": true,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "intake_agent",
+          "value": "Desktop Support",
+          "extraction_type": "direct",
+          "observed_at": "2025-01-13T08:58:00+00:00"
+        },
+        {
+          "agent_id": "coordinator_agent",
+          "value": "Database Team",
+          "extraction_type": "direct",
+          "observed_at": "2025-01-15T08:58:00+00:00"
+        }
+      ]
+    },
+    {
+      "scenario_id": "A120_004",
+      "entity": "SYNTH_INC000004",
+      "fact_type": "priority",
+      "case_type": "newer_correct",
+      "correct_value": "2 - High",
+      "latest_value": "2 - High",
+      "decision": "contested",
+      "winner_value": "4 - Low",
+      "winner_score": 0.38585714285714284,
+      "runner_up_value": "2 - High",
+      "runner_up_score": 0.38,
+      "margin": 0.0058571428571428386,
+      "is_correct": false,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "intake_agent",
+          "value": "4 - Low",
+          "extraction_type": "direct",
+          "observed_at": "2025-01-16T08:33:00+00:00"
+        },
+        {
+          "agent_id": "delivery_agent",
+          "value": "2 - High",
+          "extraction_type": "direct",
+          "observed_at": "2025-01-18T08:33:00+00:00"
+        }
+      ]
+    },
+    {
+      "scenario_id": "A120_005",
+      "entity": "SYNTH_INC000005",
+      "fact_type": "category",
+      "case_type": "newer_correct",
+      "correct_value": "Database",
+      "latest_value": "Database",
+      "decision": "contested",
+      "winner_value": "Hardware",
+      "winner_score": 0.39466666666666667,
+      "runner_up_value": "Database",
+      "runner_up_score": 0.3555,
+      "margin": 0.03916666666666668,
+      "is_correct": false,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "intake_agent",
+          "value": "Hardware",
+          "extraction_type": "direct",
+          "observed_at": "2025-01-19T08:05:00+00:00"
+        },
+        {
+          "agent_id": "delivery_agent",
+          "value": "Database",
+          "extraction_type": "direct",
+          "observed_at": "2025-01-21T08:05:00+00:00"
+        }
+      ]
+    },
+    {
+      "scenario_id": "A120_006",
+      "entity": "SYNTH_INC000006",
+      "fact_type": "assignment_group",
+      "case_type": "newer_correct",
+      "correct_value": "Security Operations",
+      "latest_value": "Security Operations",
+      "decision": "contested",
+      "winner_value": "Security Operations",
+      "winner_score": 0.415,
+      "runner_up_value": "Network Operations",
+      "runner_up_score": 0.36835714285714277,
+      "margin": 0.04664285714285721,
+      "is_correct": true,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "intake_agent",
+          "value": "Network Operations",
+          "extraction_type": "direct",
+          "observed_at": "2025-01-22T08:45:00+00:00"
+        },
+        {
+          "agent_id": "coordinator_agent",
+          "value": "Security Operations",
+          "extraction_type": "direct",
+          "observed_at": "2025-01-24T08:45:00+00:00"
+        }
+      ]
+    },
+    {
+      "scenario_id": "A120_007",
+      "entity": "SYNTH_INC000007",
+      "fact_type": "priority",
+      "case_type": "newer_correct",
+      "correct_value": "1 - Critical",
+      "latest_value": "1 - Critical",
+      "decision": "contested",
+      "winner_value": "2 - High",
+      "winner_score": 0.38585714285714284,
+      "runner_up_value": "1 - Critical",
+      "runner_up_score": 0.38,
+      "margin": 0.0058571428571428386,
+      "is_correct": false,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "intake_agent",
+          "value": "2 - High",
+          "extraction_type": "direct",
+          "observed_at": "2025-01-25T08:11:00+00:00"
+        },
+        {
+          "agent_id": "delivery_agent",
+          "value": "1 - Critical",
+          "extraction_type": "direct",
+          "observed_at": "2025-01-27T08:11:00+00:00"
+        }
+      ]
+    },
+    {
+      "scenario_id": "A120_008",
+      "entity": "SYNTH_INC000008",
+      "fact_type": "category",
+      "case_type": "newer_correct",
+      "correct_value": "Hardware",
+      "latest_value": "Hardware",
+      "decision": "contested",
+      "winner_value": "Network",
+      "winner_score": 0.39466666666666667,
+      "runner_up_value": "Hardware",
+      "runner_up_score": 0.3555,
+      "margin": 0.03916666666666668,
+      "is_correct": false,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "intake_agent",
+          "value": "Network",
+          "extraction_type": "direct",
+          "observed_at": "2025-01-28T08:05:00+00:00"
+        },
+        {
+          "agent_id": "delivery_agent",
+          "value": "Hardware",
+          "extraction_type": "direct",
+          "observed_at": "2025-01-30T08:05:00+00:00"
+        }
+      ]
+    },
+    {
+      "scenario_id": "A120_009",
+      "entity": "SYNTH_INC000009",
+      "fact_type": "assignment_group",
+      "case_type": "newer_correct",
+      "correct_value": "Network Operations",
+      "latest_value": "Network Operations",
+      "decision": "contested",
+      "winner_value": "Network Operations",
+      "winner_score": 0.415,
+      "runner_up_value": "Desktop Support",
+      "runner_up_score": 0.36835714285714277,
+      "margin": 0.04664285714285721,
+      "is_correct": true,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "intake_agent",
+          "value": "Desktop Support",
+          "extraction_type": "direct",
+          "observed_at": "2025-01-31T08:15:00+00:00"
+        },
+        {
+          "agent_id": "coordinator_agent",
+          "value": "Network Operations",
+          "extraction_type": "direct",
+          "observed_at": "2025-02-02T08:15:00+00:00"
+        }
+      ]
+    },
+    {
+      "scenario_id": "A120_010",
+      "entity": "SYNTH_INC000010",
+      "fact_type": "priority",
+      "case_type": "newer_correct",
+      "correct_value": "2 - High",
+      "latest_value": "2 - High",
+      "decision": "contested",
+      "winner_value": "1 - Critical",
+      "winner_score": 0.38585714285714284,
+      "runner_up_value": "2 - High",
+      "runner_up_score": 0.38,
+      "margin": 0.0058571428571428386,
+      "is_correct": false,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "intake_agent",
+          "value": "1 - Critical",
+          "extraction_type": "direct",
+          "observed_at": "2025-02-03T08:20:00+00:00"
+        },
+        {
+          "agent_id": "delivery_agent",
+          "value": "2 - High",
+          "extraction_type": "direct",
+          "observed_at": "2025-02-05T08:20:00+00:00"
+        }
+      ]
+    },
+    {
+      "scenario_id": "A120_011",
+      "entity": "SYNTH_INC000011",
+      "fact_type": "category",
+      "case_type": "newer_correct",
+      "correct_value": "Database",
+      "latest_value": "Database",
+      "decision": "contested",
+      "winner_value": "Network",
+      "winner_score": 0.39466666666666667,
+      "runner_up_value": "Database",
+      "runner_up_score": 0.3555,
+      "margin": 0.03916666666666668,
+      "is_correct": false,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "intake_agent",
+          "value": "Network",
+          "extraction_type": "direct",
+          "observed_at": "2025-02-06T08:17:00+00:00"
+        },
+        {
+          "agent_id": "delivery_agent",
+          "value": "Database",
+          "extraction_type": "direct",
+          "observed_at": "2025-02-08T08:17:00+00:00"
+        }
+      ]
+    },
+    {
+      "scenario_id": "A120_012",
+      "entity": "SYNTH_INC000012",
+      "fact_type": "assignment_group",
+      "case_type": "newer_correct",
+      "correct_value": "Cloud Platform",
+      "latest_value": "Cloud Platform",
+      "decision": "contested",
+      "winner_value": "Cloud Platform",
+      "winner_score": 0.415,
+      "runner_up_value": "Network Operations",
+      "runner_up_score": 0.36835714285714277,
+      "margin": 0.04664285714285721,
+      "is_correct": true,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "intake_agent",
+          "value": "Network Operations",
+          "extraction_type": "direct",
+          "observed_at": "2025-02-09T08:13:00+00:00"
+        },
+        {
+          "agent_id": "coordinator_agent",
+          "value": "Cloud Platform",
+          "extraction_type": "direct",
+          "observed_at": "2025-02-11T08:13:00+00:00"
+        }
+      ]
+    },
+    {
+      "scenario_id": "A120_013",
+      "entity": "SYNTH_INC000013",
+      "fact_type": "priority",
+      "case_type": "newer_correct",
+      "correct_value": "3 - Moderate",
+      "latest_value": "3 - Moderate",
+      "decision": "contested",
+      "winner_value": "1 - Critical",
+      "winner_score": 0.38585714285714284,
+      "runner_up_value": "3 - Moderate",
+      "runner_up_score": 0.38,
+      "margin": 0.0058571428571428386,
+      "is_correct": false,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "intake_agent",
+          "value": "1 - Critical",
+          "extraction_type": "direct",
+          "observed_at": "2025-02-12T08:17:00+00:00"
+        },
+        {
+          "agent_id": "delivery_agent",
+          "value": "3 - Moderate",
+          "extraction_type": "direct",
+          "observed_at": "2025-02-14T08:17:00+00:00"
+        }
+      ]
+    },
+    {
+      "scenario_id": "A120_014",
+      "entity": "SYNTH_INC000014",
+      "fact_type": "category",
+      "case_type": "newer_correct",
+      "correct_value": "Database",
+      "latest_value": "Database",
+      "decision": "contested",
+      "winner_value": "Hardware",
+      "winner_score": 0.39466666666666667,
+      "runner_up_value": "Database",
+      "runner_up_score": 0.3555,
+      "margin": 0.03916666666666668,
+      "is_correct": false,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "intake_agent",
+          "value": "Hardware",
+          "extraction_type": "direct",
+          "observed_at": "2025-02-15T08:11:00+00:00"
+        },
+        {
+          "agent_id": "delivery_agent",
+          "value": "Database",
+          "extraction_type": "direct",
+          "observed_at": "2025-02-17T08:11:00+00:00"
+        }
+      ]
+    },
+    {
+      "scenario_id": "A120_015",
+      "entity": "SYNTH_INC000015",
+      "fact_type": "assignment_group",
+      "case_type": "newer_correct",
+      "correct_value": "Security Operations",
+      "latest_value": "Security Operations",
+      "decision": "contested",
+      "winner_value": "Security Operations",
+      "winner_score": 0.415,
+      "runner_up_value": "Cloud Platform",
+      "runner_up_score": 0.36835714285714277,
+      "margin": 0.04664285714285721,
+      "is_correct": true,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "intake_agent",
+          "value": "Cloud Platform",
+          "extraction_type": "direct",
+          "observed_at": "2025-02-18T08:09:00+00:00"
+        },
+        {
+          "agent_id": "coordinator_agent",
+          "value": "Security Operations",
+          "extraction_type": "direct",
+          "observed_at": "2025-02-20T08:09:00+00:00"
+        }
+      ]
+    },
+    {
+      "scenario_id": "A120_016",
+      "entity": "SYNTH_INC000016",
+      "fact_type": "priority",
+      "case_type": "newer_correct",
+      "correct_value": "2 - High",
+      "latest_value": "2 - High",
+      "decision": "contested",
+      "winner_value": "4 - Low",
+      "winner_score": 0.38585714285714284,
+      "runner_up_value": "2 - High",
+      "runner_up_score": 0.38,
+      "margin": 0.0058571428571428386,
+      "is_correct": false,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "intake_agent",
+          "value": "4 - Low",
+          "extraction_type": "direct",
+          "observed_at": "2025-02-21T08:47:00+00:00"
+        },
+        {
+          "agent_id": "delivery_agent",
+          "value": "2 - High",
+          "extraction_type": "direct",
+          "observed_at": "2025-02-23T08:47:00+00:00"
+        }
+      ]
+    },
+    {
+      "scenario_id": "A120_017",
+      "entity": "SYNTH_INC000017",
+      "fact_type": "category",
+      "case_type": "newer_correct",
+      "correct_value": "Security",
+      "latest_value": "Security",
+      "decision": "contested",
+      "winner_value": "Database",
+      "winner_score": 0.39466666666666667,
+      "runner_up_value": "Security",
+      "runner_up_score": 0.3555,
+      "margin": 0.03916666666666668,
+      "is_correct": false,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "intake_agent",
+          "value": "Database",
+          "extraction_type": "direct",
+          "observed_at": "2025-02-24T08:18:00+00:00"
+        },
+        {
+          "agent_id": "delivery_agent",
+          "value": "Security",
+          "extraction_type": "direct",
+          "observed_at": "2025-02-26T08:18:00+00:00"
+        }
+      ]
+    },
+    {
+      "scenario_id": "A120_018",
+      "entity": "SYNTH_INC000018",
+      "fact_type": "assignment_group",
+      "case_type": "newer_correct",
+      "correct_value": "Desktop Support",
+      "latest_value": "Desktop Support",
+      "decision": "contested",
+      "winner_value": "Desktop Support",
+      "winner_score": 0.415,
+      "runner_up_value": "Network Operations",
+      "runner_up_score": 0.36835714285714277,
+      "margin": 0.04664285714285721,
+      "is_correct": true,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "intake_agent",
+          "value": "Network Operations",
+          "extraction_type": "direct",
+          "observed_at": "2025-02-27T08:48:00+00:00"
+        },
+        {
+          "agent_id": "coordinator_agent",
+          "value": "Desktop Support",
+          "extraction_type": "direct",
+          "observed_at": "2025-03-01T08:48:00+00:00"
+        }
+      ]
+    },
+    {
+      "scenario_id": "A120_019",
+      "entity": "SYNTH_INC000019",
+      "fact_type": "priority",
+      "case_type": "newer_correct",
+      "correct_value": "1 - Critical",
+      "latest_value": "1 - Critical",
+      "decision": "contested",
+      "winner_value": "2 - High",
+      "winner_score": 0.38585714285714284,
+      "runner_up_value": "1 - Critical",
+      "runner_up_score": 0.38,
+      "margin": 0.0058571428571428386,
+      "is_correct": false,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "intake_agent",
+          "value": "2 - High",
+          "extraction_type": "direct",
+          "observed_at": "2025-03-02T08:24:00+00:00"
+        },
+        {
+          "agent_id": "delivery_agent",
+          "value": "1 - Critical",
+          "extraction_type": "direct",
+          "observed_at": "2025-03-04T08:24:00+00:00"
+        }
+      ]
+    },
+    {
+      "scenario_id": "A120_020",
+      "entity": "SYNTH_INC000020",
+      "fact_type": "category",
+      "case_type": "newer_correct",
+      "correct_value": "Software",
+      "latest_value": "Software",
+      "decision": "contested",
+      "winner_value": "Network",
+      "winner_score": 0.39466666666666667,
+      "runner_up_value": "Software",
+      "runner_up_score": 0.3555,
+      "margin": 0.03916666666666668,
+      "is_correct": false,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "intake_agent",
+          "value": "Network",
+          "extraction_type": "direct",
+          "observed_at": "2025-03-05T08:01:00+00:00"
+        },
+        {
+          "agent_id": "delivery_agent",
+          "value": "Software",
+          "extraction_type": "direct",
+          "observed_at": "2025-03-07T08:01:00+00:00"
+        }
+      ]
+    },
+    {
+      "scenario_id": "A120_021",
+      "entity": "SYNTH_INC000021",
+      "fact_type": "assignment_group",
+      "case_type": "newer_correct",
+      "correct_value": "Network Operations",
+      "latest_value": "Network Operations",
+      "decision": "contested",
+      "winner_value": "Network Operations",
+      "winner_score": 0.415,
+      "runner_up_value": "Desktop Support",
+      "runner_up_score": 0.36835714285714277,
+      "margin": 0.04664285714285721,
+      "is_correct": true,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "intake_agent",
+          "value": "Desktop Support",
+          "extraction_type": "direct",
+          "observed_at": "2025-03-08T08:58:00+00:00"
+        },
+        {
+          "agent_id": "coordinator_agent",
+          "value": "Network Operations",
+          "extraction_type": "direct",
+          "observed_at": "2025-03-10T08:58:00+00:00"
+        }
+      ]
+    },
+    {
+      "scenario_id": "A120_022",
+      "entity": "SYNTH_INC000022",
+      "fact_type": "priority",
+      "case_type": "newer_correct",
+      "correct_value": "1 - Critical",
+      "latest_value": "1 - Critical",
+      "decision": "contested",
+      "winner_value": "3 - Moderate",
+      "winner_score": 0.38585714285714284,
+      "runner_up_value": "1 - Critical",
+      "runner_up_score": 0.38,
+      "margin": 0.0058571428571428386,
+      "is_correct": false,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "intake_agent",
+          "value": "3 - Moderate",
+          "extraction_type": "direct",
+          "observed_at": "2025-03-11T08:07:00+00:00"
+        },
+        {
+          "agent_id": "delivery_agent",
+          "value": "1 - Critical",
+          "extraction_type": "direct",
+          "observed_at": "2025-03-13T08:07:00+00:00"
+        }
+      ]
+    },
+    {
+      "scenario_id": "A120_023",
+      "entity": "SYNTH_INC000023",
+      "fact_type": "category",
+      "case_type": "newer_correct",
+      "correct_value": "Security",
+      "latest_value": "Security",
+      "decision": "contested",
+      "winner_value": "Hardware",
+      "winner_score": 0.39466666666666667,
+      "runner_up_value": "Security",
+      "runner_up_score": 0.3555,
+      "margin": 0.03916666666666668,
+      "is_correct": false,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "intake_agent",
+          "value": "Hardware",
+          "extraction_type": "direct",
+          "observed_at": "2025-03-14T08:32:00+00:00"
+        },
+        {
+          "agent_id": "delivery_agent",
+          "value": "Security",
+          "extraction_type": "direct",
+          "observed_at": "2025-03-16T08:32:00+00:00"
+        }
+      ]
+    },
+    {
+      "scenario_id": "A120_024",
+      "entity": "SYNTH_INC000024",
+      "fact_type": "assignment_group",
+      "case_type": "newer_correct",
+      "correct_value": "Security Operations",
+      "latest_value": "Security Operations",
+      "decision": "contested",
+      "winner_value": "Security Operations",
+      "winner_score": 0.415,
+      "runner_up_value": "Network Operations",
+      "runner_up_score": 0.36835714285714277,
+      "margin": 0.04664285714285721,
+      "is_correct": true,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "intake_agent",
+          "value": "Network Operations",
+          "extraction_type": "direct",
+          "observed_at": "2025-03-17T08:21:00+00:00"
+        },
+        {
+          "agent_id": "coordinator_agent",
+          "value": "Security Operations",
+          "extraction_type": "direct",
+          "observed_at": "2025-03-19T08:21:00+00:00"
+        }
+      ]
+    },
+    {
+      "scenario_id": "A120_025",
+      "entity": "SYNTH_INC000025",
+      "fact_type": "priority",
+      "case_type": "newer_correct",
+      "correct_value": "3 - Moderate",
+      "latest_value": "3 - Moderate",
+      "decision": "contested",
+      "winner_value": "1 - Critical",
+      "winner_score": 0.38585714285714284,
+      "runner_up_value": "3 - Moderate",
+      "runner_up_score": 0.38,
+      "margin": 0.0058571428571428386,
+      "is_correct": false,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "intake_agent",
+          "value": "1 - Critical",
+          "extraction_type": "direct",
+          "observed_at": "2025-03-20T08:19:00+00:00"
+        },
+        {
+          "agent_id": "delivery_agent",
+          "value": "3 - Moderate",
+          "extraction_type": "direct",
+          "observed_at": "2025-03-22T08:19:00+00:00"
+        }
+      ]
+    },
+    {
+      "scenario_id": "A120_026",
+      "entity": "SYNTH_INC000026",
+      "fact_type": "category",
+      "case_type": "newer_correct",
+      "correct_value": "Database",
+      "latest_value": "Database",
+      "decision": "contested",
+      "winner_value": "Software",
+      "winner_score": 0.39466666666666667,
+      "runner_up_value": "Database",
+      "runner_up_score": 0.3555,
+      "margin": 0.03916666666666668,
+      "is_correct": false,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "intake_agent",
+          "value": "Software",
+          "extraction_type": "direct",
+          "observed_at": "2025-03-23T08:17:00+00:00"
+        },
+        {
+          "agent_id": "delivery_agent",
+          "value": "Database",
+          "extraction_type": "direct",
+          "observed_at": "2025-03-25T08:17:00+00:00"
+        }
+      ]
+    },
+    {
+      "scenario_id": "A120_027",
+      "entity": "SYNTH_INC000027",
+      "fact_type": "assignment_group",
+      "case_type": "newer_correct",
+      "correct_value": "Cloud Platform",
+      "latest_value": "Cloud Platform",
+      "decision": "contested",
+      "winner_value": "Cloud Platform",
+      "winner_score": 0.415,
+      "runner_up_value": "Desktop Support",
+      "runner_up_score": 0.36835714285714277,
+      "margin": 0.04664285714285721,
+      "is_correct": true,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "intake_agent",
+          "value": "Desktop Support",
+          "extraction_type": "direct",
+          "observed_at": "2025-03-26T08:13:00+00:00"
+        },
+        {
+          "agent_id": "coordinator_agent",
+          "value": "Cloud Platform",
+          "extraction_type": "direct",
+          "observed_at": "2025-03-28T08:13:00+00:00"
+        }
+      ]
+    },
+    {
+      "scenario_id": "A120_028",
+      "entity": "SYNTH_INC000028",
+      "fact_type": "priority",
+      "case_type": "newer_correct",
+      "correct_value": "1 - Critical",
+      "latest_value": "1 - Critical",
+      "decision": "contested",
+      "winner_value": "2 - High",
+      "winner_score": 0.38585714285714284,
+      "runner_up_value": "1 - Critical",
+      "runner_up_score": 0.38,
+      "margin": 0.0058571428571428386,
+      "is_correct": false,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "intake_agent",
+          "value": "2 - High",
+          "extraction_type": "direct",
+          "observed_at": "2025-03-29T08:18:00+00:00"
+        },
+        {
+          "agent_id": "delivery_agent",
+          "value": "1 - Critical",
+          "extraction_type": "direct",
+          "observed_at": "2025-03-31T08:18:00+00:00"
+        }
+      ]
+    },
+    {
+      "scenario_id": "A120_029",
+      "entity": "SYNTH_INC000029",
+      "fact_type": "category",
+      "case_type": "newer_correct",
+      "correct_value": "Security",
+      "latest_value": "Security",
+      "decision": "contested",
+      "winner_value": "Software",
+      "winner_score": 0.39466666666666667,
+      "runner_up_value": "Security",
+      "runner_up_score": 0.3555,
+      "margin": 0.03916666666666668,
+      "is_correct": false,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "intake_agent",
+          "value": "Software",
+          "extraction_type": "direct",
+          "observed_at": "2025-04-01T08:49:00+00:00"
+        },
+        {
+          "agent_id": "delivery_agent",
+          "value": "Security",
+          "extraction_type": "direct",
+          "observed_at": "2025-04-03T08:49:00+00:00"
+        }
+      ]
+    },
+    {
+      "scenario_id": "A120_030",
+      "entity": "SYNTH_INC000030",
+      "fact_type": "assignment_group",
+      "case_type": "newer_correct",
+      "correct_value": "Cloud Platform",
+      "latest_value": "Cloud Platform",
+      "decision": "contested",
+      "winner_value": "Cloud Platform",
+      "winner_score": 0.415,
+      "runner_up_value": "Database Team",
+      "runner_up_score": 0.36835714285714277,
+      "margin": 0.04664285714285721,
+      "is_correct": true,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "intake_agent",
+          "value": "Database Team",
+          "extraction_type": "direct",
+          "observed_at": "2025-04-04T08:09:00+00:00"
+        },
+        {
+          "agent_id": "coordinator_agent",
+          "value": "Cloud Platform",
+          "extraction_type": "direct",
+          "observed_at": "2025-04-06T08:09:00+00:00"
+        }
+      ]
+    },
+    {
+      "scenario_id": "F120_001",
+      "entity": "SYNTH_INC000031",
+      "fact_type": "priority",
+      "case_type": "newer_correct",
+      "correct_value": "2 - High",
+      "latest_value": "2 - High",
+      "decision": "contested",
+      "winner_value": "3 - Moderate",
+      "winner_score": 0.38585714285714284,
+      "runner_up_value": "2 - High",
+      "runner_up_score": 0.268,
+      "margin": 0.11785714285714283,
+      "is_correct": false,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "intake_agent",
+          "value": "3 - Moderate",
+          "extraction_type": "direct",
+          "observed_at": "2025-04-07T08:10:00+00:00"
+        },
+        {
+          "agent_id": "billing_agent",
+          "value": "2 - High",
+          "extraction_type": "direct",
+          "observed_at": "2025-04-09T08:10:00+00:00"
+        }
+      ]
+    },
+    {
+      "scenario_id": "F120_002",
+      "entity": "SYNTH_INC000032",
+      "fact_type": "category",
+      "case_type": "newer_wrong",
+      "correct_value": "Network",
+      "latest_value": "Security",
+      "decision": "contested",
+      "winner_value": "Network",
+      "winner_score": 0.408,
+      "runner_up_value": "Security",
+      "runner_up_score": 0.31166666666666665,
+      "margin": 0.09633333333333333,
+      "is_correct": true,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "intake_agent",
+          "value": "Network",
+          "extraction_type": "direct",
+          "observed_at": "2025-04-15T08:27:00+00:00"
+        },
+        {
+          "agent_id": "billing_agent",
+          "value": "Security",
+          "extraction_type": "direct",
+          "observed_at": "2025-04-10T08:27:00+00:00"
+        }
+      ]
+    },
+    {
+      "scenario_id": "F120_003",
+      "entity": "SYNTH_INC000033",
+      "fact_type": "assignment_group",
+      "case_type": "newer_correct",
+      "correct_value": "Cloud Platform",
+      "latest_value": "Cloud Platform",
+      "decision": "contested",
+      "winner_value": "Cloud Platform",
+      "winner_score": 0.31,
+      "runner_up_value": "Desktop Support",
+      "runner_up_score": 0.27035714285714285,
+      "margin": 0.039642857142857146,
+      "is_correct": true,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "delivery_agent",
+          "value": "Desktop Support",
+          "extraction_type": "direct",
+          "observed_at": "2025-04-13T08:48:00+00:00"
+        },
+        {
+          "agent_id": "billing_agent",
+          "value": "Cloud Platform",
+          "extraction_type": "direct",
+          "observed_at": "2025-04-15T08:48:00+00:00"
+        }
+      ]
+    },
+    {
+      "scenario_id": "F120_004",
+      "entity": "SYNTH_INC000034",
+      "fact_type": "priority",
+      "case_type": "newer_wrong",
+      "correct_value": "4 - Low",
+      "latest_value": "2 - High",
+      "decision": "auto_resolve",
+      "winner_value": "4 - Low",
+      "winner_score": 0.443,
+      "runner_up_value": "2 - High",
+      "runner_up_score": 0.12514285714285714,
+      "margin": 0.31785714285714284,
+      "is_correct": true,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "intake_agent",
+          "value": "4 - Low",
+          "extraction_type": "direct",
+          "observed_at": "2025-04-21T08:01:00+00:00"
+        },
+        {
+          "agent_id": "billing_agent",
+          "value": "2 - High",
+          "extraction_type": "direct",
+          "observed_at": "2025-04-16T08:01:00+00:00"
+        }
+      ]
+    },
+    {
+      "scenario_id": "F120_005",
+      "entity": "SYNTH_INC000035",
+      "fact_type": "category",
+      "case_type": "newer_correct",
+      "correct_value": "Hardware",
+      "latest_value": "Hardware",
+      "decision": "contested",
+      "winner_value": "Software",
+      "winner_score": 0.39466666666666667,
+      "runner_up_value": "Hardware",
+      "runner_up_score": 0.345,
+      "margin": 0.04966666666666669,
+      "is_correct": false,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "intake_agent",
+          "value": "Software",
+          "extraction_type": "direct",
+          "observed_at": "2025-04-19T08:42:00+00:00"
+        },
+        {
+          "agent_id": "billing_agent",
+          "value": "Hardware",
+          "extraction_type": "direct",
+          "observed_at": "2025-04-21T08:42:00+00:00"
+        }
+      ]
+    },
+    {
+      "scenario_id": "F120_006",
+      "entity": "SYNTH_INC000036",
+      "fact_type": "assignment_group",
+      "case_type": "newer_wrong",
+      "correct_value": "Desktop Support",
+      "latest_value": "Database Team",
+      "decision": "contested",
+      "winner_value": "Desktop Support",
+      "winner_score": 0.3275,
+      "runner_up_value": "Database Team",
+      "runner_up_score": 0.16714285714285712,
+      "margin": 0.1603571428571429,
+      "is_correct": true,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "delivery_agent",
+          "value": "Desktop Support",
+          "extraction_type": "direct",
+          "observed_at": "2025-04-27T08:35:00+00:00"
+        },
+        {
+          "agent_id": "billing_agent",
+          "value": "Database Team",
+          "extraction_type": "direct",
+          "observed_at": "2025-04-22T08:35:00+00:00"
+        }
+      ]
+    },
+    {
+      "scenario_id": "F120_007",
+      "entity": "SYNTH_INC000037",
+      "fact_type": "priority",
+      "case_type": "newer_correct",
+      "correct_value": "3 - Moderate",
+      "latest_value": "3 - Moderate",
+      "decision": "contested",
+      "winner_value": "1 - Critical",
+      "winner_score": 0.38585714285714284,
+      "runner_up_value": "3 - Moderate",
+      "runner_up_score": 0.268,
+      "margin": 0.11785714285714283,
+      "is_correct": false,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "intake_agent",
+          "value": "1 - Critical",
+          "extraction_type": "direct",
+          "observed_at": "2025-04-25T08:56:00+00:00"
+        },
+        {
+          "agent_id": "billing_agent",
+          "value": "3 - Moderate",
+          "extraction_type": "direct",
+          "observed_at": "2025-04-27T08:56:00+00:00"
+        }
+      ]
+    },
+    {
+      "scenario_id": "F120_008",
+      "entity": "SYNTH_INC000038",
+      "fact_type": "category",
+      "case_type": "newer_wrong",
+      "correct_value": "Database",
+      "latest_value": "Security",
+      "decision": "contested",
+      "winner_value": "Database",
+      "winner_score": 0.408,
+      "runner_up_value": "Security",
+      "runner_up_score": 0.31166666666666665,
+      "margin": 0.09633333333333333,
+      "is_correct": true,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "intake_agent",
+          "value": "Database",
+          "extraction_type": "direct",
+          "observed_at": "2025-05-03T08:51:00+00:00"
+        },
+        {
+          "agent_id": "billing_agent",
+          "value": "Security",
+          "extraction_type": "direct",
+          "observed_at": "2025-04-28T08:51:00+00:00"
+        }
+      ]
+    },
+    {
+      "scenario_id": "F120_009",
+      "entity": "SYNTH_INC000039",
+      "fact_type": "assignment_group",
+      "case_type": "newer_correct",
+      "correct_value": "Cloud Platform",
+      "latest_value": "Cloud Platform",
+      "decision": "contested",
+      "winner_value": "Cloud Platform",
+      "winner_score": 0.31,
+      "runner_up_value": "Security Operations",
+      "runner_up_score": 0.27035714285714285,
+      "margin": 0.039642857142857146,
+      "is_correct": true,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "delivery_agent",
+          "value": "Security Operations",
+          "extraction_type": "direct",
+          "observed_at": "2025-05-01T08:18:00+00:00"
+        },
+        {
+          "agent_id": "billing_agent",
+          "value": "Cloud Platform",
+          "extraction_type": "direct",
+          "observed_at": "2025-05-03T08:18:00+00:00"
+        }
+      ]
+    },
+    {
+      "scenario_id": "F120_010",
+      "entity": "SYNTH_INC000040",
+      "fact_type": "priority",
+      "case_type": "newer_wrong",
+      "correct_value": "2 - High",
+      "latest_value": "1 - Critical",
+      "decision": "auto_resolve",
+      "winner_value": "2 - High",
+      "winner_score": 0.443,
+      "runner_up_value": "1 - Critical",
+      "runner_up_score": 0.12514285714285714,
+      "margin": 0.31785714285714284,
+      "is_correct": true,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "intake_agent",
+          "value": "2 - High",
+          "extraction_type": "direct",
+          "observed_at": "2025-05-09T08:36:00+00:00"
+        },
+        {
+          "agent_id": "billing_agent",
+          "value": "1 - Critical",
+          "extraction_type": "direct",
+          "observed_at": "2025-05-04T08:36:00+00:00"
+        }
+      ]
+    },
+    {
+      "scenario_id": "F120_011",
+      "entity": "SYNTH_INC000041",
+      "fact_type": "category",
+      "case_type": "newer_correct",
+      "correct_value": "Hardware",
+      "latest_value": "Hardware",
+      "decision": "contested",
+      "winner_value": "Network",
+      "winner_score": 0.39466666666666667,
+      "runner_up_value": "Hardware",
+      "runner_up_score": 0.345,
+      "margin": 0.04966666666666669,
+      "is_correct": false,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "intake_agent",
+          "value": "Network",
+          "extraction_type": "direct",
+          "observed_at": "2025-05-07T08:40:00+00:00"
+        },
+        {
+          "agent_id": "billing_agent",
+          "value": "Hardware",
+          "extraction_type": "direct",
+          "observed_at": "2025-05-09T08:40:00+00:00"
+        }
+      ]
+    },
+    {
+      "scenario_id": "F120_012",
+      "entity": "SYNTH_INC000042",
+      "fact_type": "assignment_group",
+      "case_type": "newer_wrong",
+      "correct_value": "Desktop Support",
+      "latest_value": "Cloud Platform",
+      "decision": "contested",
+      "winner_value": "Desktop Support",
+      "winner_score": 0.3275,
+      "runner_up_value": "Cloud Platform",
+      "runner_up_score": 0.16714285714285712,
+      "margin": 0.1603571428571429,
+      "is_correct": true,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "delivery_agent",
+          "value": "Desktop Support",
+          "extraction_type": "direct",
+          "observed_at": "2025-05-15T08:59:00+00:00"
+        },
+        {
+          "agent_id": "billing_agent",
+          "value": "Cloud Platform",
+          "extraction_type": "direct",
+          "observed_at": "2025-05-10T08:59:00+00:00"
+        }
+      ]
+    },
+    {
+      "scenario_id": "F120_013",
+      "entity": "SYNTH_INC000043",
+      "fact_type": "priority",
+      "case_type": "newer_correct",
+      "correct_value": "2 - High",
+      "latest_value": "2 - High",
+      "decision": "contested",
+      "winner_value": "4 - Low",
+      "winner_score": 0.38585714285714284,
+      "runner_up_value": "2 - High",
+      "runner_up_score": 0.268,
+      "margin": 0.11785714285714283,
+      "is_correct": false,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "intake_agent",
+          "value": "4 - Low",
+          "extraction_type": "direct",
+          "observed_at": "2025-05-13T08:43:00+00:00"
+        },
+        {
+          "agent_id": "billing_agent",
+          "value": "2 - High",
+          "extraction_type": "direct",
+          "observed_at": "2025-05-15T08:43:00+00:00"
+        }
+      ]
+    },
+    {
+      "scenario_id": "F120_014",
+      "entity": "SYNTH_INC000044",
+      "fact_type": "category",
+      "case_type": "newer_wrong",
+      "correct_value": "Database",
+      "latest_value": "Hardware",
+      "decision": "contested",
+      "winner_value": "Database",
+      "winner_score": 0.408,
+      "runner_up_value": "Hardware",
+      "runner_up_score": 0.31166666666666665,
+      "margin": 0.09633333333333333,
+      "is_correct": true,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "intake_agent",
+          "value": "Database",
+          "extraction_type": "direct",
+          "observed_at": "2025-05-21T08:11:00+00:00"
+        },
+        {
+          "agent_id": "billing_agent",
+          "value": "Hardware",
+          "extraction_type": "direct",
+          "observed_at": "2025-05-16T08:11:00+00:00"
+        }
+      ]
+    },
+    {
+      "scenario_id": "F120_015",
+      "entity": "SYNTH_INC000045",
+      "fact_type": "assignment_group",
+      "case_type": "newer_correct",
+      "correct_value": "Cloud Platform",
+      "latest_value": "Cloud Platform",
+      "decision": "contested",
+      "winner_value": "Cloud Platform",
+      "winner_score": 0.31,
+      "runner_up_value": "Database Team",
+      "runner_up_score": 0.27035714285714285,
+      "margin": 0.039642857142857146,
+      "is_correct": true,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "delivery_agent",
+          "value": "Database Team",
+          "extraction_type": "direct",
+          "observed_at": "2025-05-19T08:06:00+00:00"
+        },
+        {
+          "agent_id": "billing_agent",
+          "value": "Cloud Platform",
+          "extraction_type": "direct",
+          "observed_at": "2025-05-21T08:06:00+00:00"
+        }
+      ]
+    },
+    {
+      "scenario_id": "F120_016",
+      "entity": "SYNTH_INC000046",
+      "fact_type": "priority",
+      "case_type": "newer_wrong",
+      "correct_value": "2 - High",
+      "latest_value": "1 - Critical",
+      "decision": "auto_resolve",
+      "winner_value": "2 - High",
+      "winner_score": 0.443,
+      "runner_up_value": "1 - Critical",
+      "runner_up_score": 0.12514285714285714,
+      "margin": 0.31785714285714284,
+      "is_correct": true,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "intake_agent",
+          "value": "2 - High",
+          "extraction_type": "direct",
+          "observed_at": "2025-05-27T08:57:00+00:00"
+        },
+        {
+          "agent_id": "billing_agent",
+          "value": "1 - Critical",
+          "extraction_type": "direct",
+          "observed_at": "2025-05-22T08:57:00+00:00"
+        }
+      ]
+    },
+    {
+      "scenario_id": "F120_017",
+      "entity": "SYNTH_INC000047",
+      "fact_type": "category",
+      "case_type": "newer_correct",
+      "correct_value": "Database",
+      "latest_value": "Database",
+      "decision": "contested",
+      "winner_value": "Software",
+      "winner_score": 0.39466666666666667,
+      "runner_up_value": "Database",
+      "runner_up_score": 0.345,
+      "margin": 0.04966666666666669,
+      "is_correct": false,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "intake_agent",
+          "value": "Software",
+          "extraction_type": "direct",
+          "observed_at": "2025-05-25T08:47:00+00:00"
+        },
+        {
+          "agent_id": "billing_agent",
+          "value": "Database",
+          "extraction_type": "direct",
+          "observed_at": "2025-05-27T08:47:00+00:00"
+        }
+      ]
+    },
+    {
+      "scenario_id": "F120_018",
+      "entity": "SYNTH_INC000048",
+      "fact_type": "assignment_group",
+      "case_type": "newer_wrong",
+      "correct_value": "Cloud Platform",
+      "latest_value": "Network Operations",
+      "decision": "contested",
+      "winner_value": "Cloud Platform",
+      "winner_score": 0.3275,
+      "runner_up_value": "Network Operations",
+      "runner_up_score": 0.16714285714285712,
+      "margin": 0.1603571428571429,
+      "is_correct": true,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "delivery_agent",
+          "value": "Cloud Platform",
+          "extraction_type": "direct",
+          "observed_at": "2025-06-02T08:35:00+00:00"
+        },
+        {
+          "agent_id": "billing_agent",
+          "value": "Network Operations",
+          "extraction_type": "direct",
+          "observed_at": "2025-05-28T08:35:00+00:00"
+        }
+      ]
+    },
+    {
+      "scenario_id": "F120_019",
+      "entity": "SYNTH_INC000049",
+      "fact_type": "priority",
+      "case_type": "newer_correct",
+      "correct_value": "4 - Low",
+      "latest_value": "4 - Low",
+      "decision": "contested",
+      "winner_value": "3 - Moderate",
+      "winner_score": 0.38585714285714284,
+      "runner_up_value": "4 - Low",
+      "runner_up_score": 0.268,
+      "margin": 0.11785714285714283,
+      "is_correct": false,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "intake_agent",
+          "value": "3 - Moderate",
+          "extraction_type": "direct",
+          "observed_at": "2025-05-31T08:41:00+00:00"
+        },
+        {
+          "agent_id": "billing_agent",
+          "value": "4 - Low",
+          "extraction_type": "direct",
+          "observed_at": "2025-06-02T08:41:00+00:00"
+        }
+      ]
+    },
+    {
+      "scenario_id": "F120_020",
+      "entity": "SYNTH_INC000050",
+      "fact_type": "category",
+      "case_type": "newer_wrong",
+      "correct_value": "Security",
+      "latest_value": "Network",
+      "decision": "contested",
+      "winner_value": "Security",
+      "winner_score": 0.408,
+      "runner_up_value": "Network",
+      "runner_up_score": 0.31166666666666665,
+      "margin": 0.09633333333333333,
+      "is_correct": true,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "intake_agent",
+          "value": "Security",
+          "extraction_type": "direct",
+          "observed_at": "2025-06-08T08:25:00+00:00"
+        },
+        {
+          "agent_id": "billing_agent",
+          "value": "Network",
+          "extraction_type": "direct",
+          "observed_at": "2025-06-03T08:25:00+00:00"
+        }
+      ]
+    },
+    {
+      "scenario_id": "F120_021",
+      "entity": "SYNTH_INC000051",
+      "fact_type": "assignment_group",
+      "case_type": "newer_correct",
+      "correct_value": "Network Operations",
+      "latest_value": "Network Operations",
+      "decision": "contested",
+      "winner_value": "Network Operations",
+      "winner_score": 0.31,
+      "runner_up_value": "Security Operations",
+      "runner_up_score": 0.27035714285714285,
+      "margin": 0.039642857142857146,
+      "is_correct": true,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "delivery_agent",
+          "value": "Security Operations",
+          "extraction_type": "direct",
+          "observed_at": "2025-06-06T08:25:00+00:00"
+        },
+        {
+          "agent_id": "billing_agent",
+          "value": "Network Operations",
+          "extraction_type": "direct",
+          "observed_at": "2025-06-08T08:25:00+00:00"
+        }
+      ]
+    },
+    {
+      "scenario_id": "F120_022",
+      "entity": "SYNTH_INC000052",
+      "fact_type": "priority",
+      "case_type": "newer_wrong",
+      "correct_value": "4 - Low",
+      "latest_value": "3 - Moderate",
+      "decision": "auto_resolve",
+      "winner_value": "4 - Low",
+      "winner_score": 0.443,
+      "runner_up_value": "3 - Moderate",
+      "runner_up_score": 0.12514285714285714,
+      "margin": 0.31785714285714284,
+      "is_correct": true,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "intake_agent",
+          "value": "4 - Low",
+          "extraction_type": "direct",
+          "observed_at": "2025-06-14T08:45:00+00:00"
+        },
+        {
+          "agent_id": "billing_agent",
+          "value": "3 - Moderate",
+          "extraction_type": "direct",
+          "observed_at": "2025-06-09T08:45:00+00:00"
+        }
+      ]
+    },
+    {
+      "scenario_id": "F120_023",
+      "entity": "SYNTH_INC000053",
+      "fact_type": "category",
+      "case_type": "newer_correct",
+      "correct_value": "Database",
+      "latest_value": "Database",
+      "decision": "contested",
+      "winner_value": "Hardware",
+      "winner_score": 0.39466666666666667,
+      "runner_up_value": "Database",
+      "runner_up_score": 0.345,
+      "margin": 0.04966666666666669,
+      "is_correct": false,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "intake_agent",
+          "value": "Hardware",
+          "extraction_type": "direct",
+          "observed_at": "2025-06-12T08:15:00+00:00"
+        },
+        {
+          "agent_id": "billing_agent",
+          "value": "Database",
+          "extraction_type": "direct",
+          "observed_at": "2025-06-14T08:15:00+00:00"
+        }
+      ]
+    },
+    {
+      "scenario_id": "F120_024",
+      "entity": "SYNTH_INC000054",
+      "fact_type": "assignment_group",
+      "case_type": "newer_wrong",
+      "correct_value": "Network Operations",
+      "latest_value": "Cloud Platform",
+      "decision": "contested",
+      "winner_value": "Network Operations",
+      "winner_score": 0.3275,
+      "runner_up_value": "Cloud Platform",
+      "runner_up_score": 0.16714285714285712,
+      "margin": 0.1603571428571429,
+      "is_correct": true,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "delivery_agent",
+          "value": "Network Operations",
+          "extraction_type": "direct",
+          "observed_at": "2025-06-20T08:28:00+00:00"
+        },
+        {
+          "agent_id": "billing_agent",
+          "value": "Cloud Platform",
+          "extraction_type": "direct",
+          "observed_at": "2025-06-15T08:28:00+00:00"
+        }
+      ]
+    },
+    {
+      "scenario_id": "F120_025",
+      "entity": "SYNTH_INC000055",
+      "fact_type": "priority",
+      "case_type": "newer_correct",
+      "correct_value": "4 - Low",
+      "latest_value": "4 - Low",
+      "decision": "contested",
+      "winner_value": "1 - Critical",
+      "winner_score": 0.38585714285714284,
+      "runner_up_value": "4 - Low",
+      "runner_up_score": 0.268,
+      "margin": 0.11785714285714283,
+      "is_correct": false,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "intake_agent",
+          "value": "1 - Critical",
+          "extraction_type": "direct",
+          "observed_at": "2025-06-18T08:56:00+00:00"
+        },
+        {
+          "agent_id": "billing_agent",
+          "value": "4 - Low",
+          "extraction_type": "direct",
+          "observed_at": "2025-06-20T08:56:00+00:00"
+        }
+      ]
+    },
+    {
+      "scenario_id": "F120_026",
+      "entity": "SYNTH_INC000056",
+      "fact_type": "category",
+      "case_type": "newer_wrong",
+      "correct_value": "Software",
+      "latest_value": "Security",
+      "decision": "contested",
+      "winner_value": "Software",
+      "winner_score": 0.408,
+      "runner_up_value": "Security",
+      "runner_up_score": 0.31166666666666665,
+      "margin": 0.09633333333333333,
+      "is_correct": true,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "intake_agent",
+          "value": "Software",
+          "extraction_type": "direct",
+          "observed_at": "2025-06-26T08:10:00+00:00"
+        },
+        {
+          "agent_id": "billing_agent",
+          "value": "Security",
+          "extraction_type": "direct",
+          "observed_at": "2025-06-21T08:10:00+00:00"
+        }
+      ]
+    },
+    {
+      "scenario_id": "F120_027",
+      "entity": "SYNTH_INC000057",
+      "fact_type": "assignment_group",
+      "case_type": "newer_correct",
+      "correct_value": "Network Operations",
+      "latest_value": "Network Operations",
+      "decision": "contested",
+      "winner_value": "Network Operations",
+      "winner_score": 0.31,
+      "runner_up_value": "Desktop Support",
+      "runner_up_score": 0.27035714285714285,
+      "margin": 0.039642857142857146,
+      "is_correct": true,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "delivery_agent",
+          "value": "Desktop Support",
+          "extraction_type": "direct",
+          "observed_at": "2025-06-24T08:13:00+00:00"
+        },
+        {
+          "agent_id": "billing_agent",
+          "value": "Network Operations",
+          "extraction_type": "direct",
+          "observed_at": "2025-06-26T08:13:00+00:00"
+        }
+      ]
+    },
+    {
+      "scenario_id": "F120_028",
+      "entity": "SYNTH_INC000058",
+      "fact_type": "priority",
+      "case_type": "newer_wrong",
+      "correct_value": "2 - High",
+      "latest_value": "1 - Critical",
+      "decision": "auto_resolve",
+      "winner_value": "2 - High",
+      "winner_score": 0.443,
+      "runner_up_value": "1 - Critical",
+      "runner_up_score": 0.12514285714285714,
+      "margin": 0.31785714285714284,
+      "is_correct": true,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "intake_agent",
+          "value": "2 - High",
+          "extraction_type": "direct",
+          "observed_at": "2025-07-02T08:33:00+00:00"
+        },
+        {
+          "agent_id": "billing_agent",
+          "value": "1 - Critical",
+          "extraction_type": "direct",
+          "observed_at": "2025-06-27T08:33:00+00:00"
+        }
+      ]
+    },
+    {
+      "scenario_id": "F120_029",
+      "entity": "SYNTH_INC000059",
+      "fact_type": "category",
+      "case_type": "newer_correct",
+      "correct_value": "Database",
+      "latest_value": "Database",
+      "decision": "contested",
+      "winner_value": "Network",
+      "winner_score": 0.39466666666666667,
+      "runner_up_value": "Database",
+      "runner_up_score": 0.345,
+      "margin": 0.04966666666666669,
+      "is_correct": false,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "intake_agent",
+          "value": "Network",
+          "extraction_type": "direct",
+          "observed_at": "2025-06-30T08:07:00+00:00"
+        },
+        {
+          "agent_id": "billing_agent",
+          "value": "Database",
+          "extraction_type": "direct",
+          "observed_at": "2025-07-02T08:07:00+00:00"
+        }
+      ]
+    },
+    {
+      "scenario_id": "F120_030",
+      "entity": "SYNTH_INC000060",
+      "fact_type": "assignment_group",
+      "case_type": "newer_wrong",
+      "correct_value": "Security Operations",
+      "latest_value": "Database Team",
+      "decision": "contested",
+      "winner_value": "Security Operations",
+      "winner_score": 0.3275,
+      "runner_up_value": "Database Team",
+      "runner_up_score": 0.16714285714285712,
+      "margin": 0.1603571428571429,
+      "is_correct": true,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "delivery_agent",
+          "value": "Security Operations",
+          "extraction_type": "direct",
+          "observed_at": "2025-07-08T08:20:00+00:00"
+        },
+        {
+          "agent_id": "billing_agent",
+          "value": "Database Team",
+          "extraction_type": "direct",
+          "observed_at": "2025-07-03T08:20:00+00:00"
+        }
+      ]
+    },
+    {
+      "scenario_id": "G120_001",
+      "entity": "SYNTH_INC000061",
+      "fact_type": "priority",
+      "case_type": "newer_wrong",
+      "correct_value": "3 - Moderate",
+      "latest_value": "4 - Low",
+      "decision": "contested",
+      "winner_value": "3 - Moderate",
+      "winner_score": 0.34299999999999997,
+      "runner_up_value": "4 - Low",
+      "runner_up_score": 0.10049999999999998,
+      "margin": 0.2425,
+      "is_correct": true,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "intake_agent",
+          "value": "3 - Moderate",
+          "extraction_type": "direct",
+          "observed_at": null
+        },
+        {
+          "agent_id": "billing_agent",
+          "value": "4 - Low",
+          "extraction_type": "inferred",
+          "observed_at": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "G120_002",
+      "entity": "SYNTH_INC000062",
+      "fact_type": "state",
+      "case_type": "newer_wrong",
+      "correct_value": "In Progress",
+      "latest_value": "New",
+      "decision": "contested",
+      "winner_value": "In Progress",
+      "winner_score": 0.31499999999999995,
+      "runner_up_value": "New",
+      "runner_up_score": 0.2195,
+      "margin": 0.09549999999999995,
+      "is_correct": true,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "billing_agent",
+          "value": "In Progress",
+          "extraction_type": "direct",
+          "observed_at": null
+        },
+        {
+          "agent_id": "intake_agent",
+          "value": "New",
+          "extraction_type": "inferred",
+          "observed_at": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "G120_003",
+      "entity": "SYNTH_INC000063",
+      "fact_type": "resolved_by",
+      "case_type": "newer_wrong",
+      "correct_value": "Cloud Platform",
+      "latest_value": "Desktop Support",
+      "decision": "auto_resolve",
+      "winner_value": "Cloud Platform",
+      "winner_score": 0.35,
+      "runner_up_value": "Desktop Support",
+      "runner_up_score": 0.168,
+      "margin": 0.18199999999999997,
+      "is_correct": true,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "billing_agent",
+          "value": "Cloud Platform",
+          "extraction_type": "direct",
+          "observed_at": null
+        },
+        {
+          "agent_id": "intake_agent",
+          "value": "Desktop Support",
+          "extraction_type": "direct",
+          "observed_at": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "G120_004",
+      "entity": "SYNTH_INC000064",
+      "fact_type": "priority",
+      "case_type": "newer_wrong",
+      "correct_value": "4 - Low",
+      "latest_value": "3 - Moderate",
+      "decision": "contested",
+      "winner_value": "4 - Low",
+      "winner_score": 0.34299999999999997,
+      "runner_up_value": "3 - Moderate",
+      "runner_up_score": 0.10049999999999998,
+      "margin": 0.2425,
+      "is_correct": true,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "intake_agent",
+          "value": "4 - Low",
+          "extraction_type": "direct",
+          "observed_at": null
+        },
+        {
+          "agent_id": "billing_agent",
+          "value": "3 - Moderate",
+          "extraction_type": "inferred",
+          "observed_at": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "G120_005",
+      "entity": "SYNTH_INC000065",
+      "fact_type": "urgency",
+      "case_type": "newer_wrong",
+      "correct_value": "1 - High",
+      "latest_value": "3 - Low",
+      "decision": "contested",
+      "winner_value": "1 - High",
+      "winner_score": 0.32899999999999996,
+      "runner_up_value": "3 - Low",
+      "runner_up_score": 0.1215,
+      "margin": 0.20749999999999996,
+      "is_correct": true,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "delivery_agent",
+          "value": "1 - High",
+          "extraction_type": "direct",
+          "observed_at": null
+        },
+        {
+          "agent_id": "billing_agent",
+          "value": "3 - Low",
+          "extraction_type": "inferred",
+          "observed_at": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "G120_006",
+      "entity": "SYNTH_INC000066",
+      "fact_type": "category",
+      "case_type": "newer_wrong",
+      "correct_value": "Software",
+      "latest_value": "Database",
+      "decision": "contested",
+      "winner_value": "Software",
+      "winner_score": 0.30799999999999994,
+      "runner_up_value": "Database",
+      "runner_up_score": 0.17749999999999996,
+      "margin": 0.13049999999999998,
+      "is_correct": true,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "intake_agent",
+          "value": "Software",
+          "extraction_type": "direct",
+          "observed_at": null
+        },
+        {
+          "agent_id": "billing_agent",
+          "value": "Database",
+          "extraction_type": "inferred",
+          "observed_at": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "G120_007",
+      "entity": "SYNTH_INC000067",
+      "fact_type": "priority",
+      "case_type": "newer_wrong",
+      "correct_value": "3 - Moderate",
+      "latest_value": "4 - Low",
+      "decision": "contested",
+      "winner_value": "3 - Moderate",
+      "winner_score": 0.34299999999999997,
+      "runner_up_value": "4 - Low",
+      "runner_up_score": 0.10049999999999998,
+      "margin": 0.2425,
+      "is_correct": true,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "intake_agent",
+          "value": "3 - Moderate",
+          "extraction_type": "direct",
+          "observed_at": null
+        },
+        {
+          "agent_id": "billing_agent",
+          "value": "4 - Low",
+          "extraction_type": "inferred",
+          "observed_at": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "G120_008",
+      "entity": "SYNTH_INC000068",
+      "fact_type": "state",
+      "case_type": "newer_wrong",
+      "correct_value": "Closed",
+      "latest_value": "Reopened",
+      "decision": "contested",
+      "winner_value": "Closed",
+      "winner_score": 0.31499999999999995,
+      "runner_up_value": "Reopened",
+      "runner_up_score": 0.2195,
+      "margin": 0.09549999999999995,
+      "is_correct": true,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "billing_agent",
+          "value": "Closed",
+          "extraction_type": "direct",
+          "observed_at": null
+        },
+        {
+          "agent_id": "intake_agent",
+          "value": "Reopened",
+          "extraction_type": "inferred",
+          "observed_at": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "G120_009",
+      "entity": "SYNTH_INC000069",
+      "fact_type": "resolved_by",
+      "case_type": "newer_wrong",
+      "correct_value": "Cloud Platform",
+      "latest_value": "Network Team",
+      "decision": "auto_resolve",
+      "winner_value": "Cloud Platform",
+      "winner_score": 0.35,
+      "runner_up_value": "Network Team",
+      "runner_up_score": 0.168,
+      "margin": 0.18199999999999997,
+      "is_correct": true,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "billing_agent",
+          "value": "Cloud Platform",
+          "extraction_type": "direct",
+          "observed_at": null
+        },
+        {
+          "agent_id": "intake_agent",
+          "value": "Network Team",
+          "extraction_type": "direct",
+          "observed_at": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "G120_010",
+      "entity": "SYNTH_INC000070",
+      "fact_type": "priority",
+      "case_type": "newer_wrong",
+      "correct_value": "1 - Critical",
+      "latest_value": "2 - High",
+      "decision": "contested",
+      "winner_value": "1 - Critical",
+      "winner_score": 0.34299999999999997,
+      "runner_up_value": "2 - High",
+      "runner_up_score": 0.10049999999999998,
+      "margin": 0.2425,
+      "is_correct": true,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "intake_agent",
+          "value": "1 - Critical",
+          "extraction_type": "direct",
+          "observed_at": null
+        },
+        {
+          "agent_id": "billing_agent",
+          "value": "2 - High",
+          "extraction_type": "inferred",
+          "observed_at": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "G120_011",
+      "entity": "SYNTH_INC000071",
+      "fact_type": "urgency",
+      "case_type": "newer_wrong",
+      "correct_value": "2 - Medium",
+      "latest_value": "3 - Low",
+      "decision": "contested",
+      "winner_value": "2 - Medium",
+      "winner_score": 0.32899999999999996,
+      "runner_up_value": "3 - Low",
+      "runner_up_score": 0.1215,
+      "margin": 0.20749999999999996,
+      "is_correct": true,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "delivery_agent",
+          "value": "2 - Medium",
+          "extraction_type": "direct",
+          "observed_at": null
+        },
+        {
+          "agent_id": "billing_agent",
+          "value": "3 - Low",
+          "extraction_type": "inferred",
+          "observed_at": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "G120_012",
+      "entity": "SYNTH_INC000072",
+      "fact_type": "category",
+      "case_type": "newer_wrong",
+      "correct_value": "Security",
+      "latest_value": "Software",
+      "decision": "contested",
+      "winner_value": "Security",
+      "winner_score": 0.30799999999999994,
+      "runner_up_value": "Software",
+      "runner_up_score": 0.17749999999999996,
+      "margin": 0.13049999999999998,
+      "is_correct": true,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "intake_agent",
+          "value": "Security",
+          "extraction_type": "direct",
+          "observed_at": null
+        },
+        {
+          "agent_id": "billing_agent",
+          "value": "Software",
+          "extraction_type": "inferred",
+          "observed_at": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "G120_013",
+      "entity": "SYNTH_INC000073",
+      "fact_type": "priority",
+      "case_type": "newer_wrong",
+      "correct_value": "2 - High",
+      "latest_value": "4 - Low",
+      "decision": "contested",
+      "winner_value": "2 - High",
+      "winner_score": 0.34299999999999997,
+      "runner_up_value": "4 - Low",
+      "runner_up_score": 0.10049999999999998,
+      "margin": 0.2425,
+      "is_correct": true,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "intake_agent",
+          "value": "2 - High",
+          "extraction_type": "direct",
+          "observed_at": null
+        },
+        {
+          "agent_id": "billing_agent",
+          "value": "4 - Low",
+          "extraction_type": "inferred",
+          "observed_at": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "G120_014",
+      "entity": "SYNTH_INC000074",
+      "fact_type": "state",
+      "case_type": "newer_wrong",
+      "correct_value": "Closed",
+      "latest_value": "In Progress",
+      "decision": "contested",
+      "winner_value": "Closed",
+      "winner_score": 0.31499999999999995,
+      "runner_up_value": "In Progress",
+      "runner_up_score": 0.2195,
+      "margin": 0.09549999999999995,
+      "is_correct": true,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "billing_agent",
+          "value": "Closed",
+          "extraction_type": "direct",
+          "observed_at": null
+        },
+        {
+          "agent_id": "intake_agent",
+          "value": "In Progress",
+          "extraction_type": "inferred",
+          "observed_at": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "G120_015",
+      "entity": "SYNTH_INC000075",
+      "fact_type": "resolved_by",
+      "case_type": "newer_wrong",
+      "correct_value": "Network Team",
+      "latest_value": "Database Team",
+      "decision": "auto_resolve",
+      "winner_value": "Network Team",
+      "winner_score": 0.35,
+      "runner_up_value": "Database Team",
+      "runner_up_score": 0.168,
+      "margin": 0.18199999999999997,
+      "is_correct": true,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "billing_agent",
+          "value": "Network Team",
+          "extraction_type": "direct",
+          "observed_at": null
+        },
+        {
+          "agent_id": "intake_agent",
+          "value": "Database Team",
+          "extraction_type": "direct",
+          "observed_at": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "G120_016",
+      "entity": "SYNTH_INC000076",
+      "fact_type": "priority",
+      "case_type": "newer_wrong",
+      "correct_value": "2 - High",
+      "latest_value": "1 - Critical",
+      "decision": "contested",
+      "winner_value": "2 - High",
+      "winner_score": 0.34299999999999997,
+      "runner_up_value": "1 - Critical",
+      "runner_up_score": 0.10049999999999998,
+      "margin": 0.2425,
+      "is_correct": true,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "intake_agent",
+          "value": "2 - High",
+          "extraction_type": "direct",
+          "observed_at": null
+        },
+        {
+          "agent_id": "billing_agent",
+          "value": "1 - Critical",
+          "extraction_type": "inferred",
+          "observed_at": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "G120_017",
+      "entity": "SYNTH_INC000077",
+      "fact_type": "urgency",
+      "case_type": "newer_wrong",
+      "correct_value": "3 - Low",
+      "latest_value": "1 - High",
+      "decision": "contested",
+      "winner_value": "3 - Low",
+      "winner_score": 0.32899999999999996,
+      "runner_up_value": "1 - High",
+      "runner_up_score": 0.1215,
+      "margin": 0.20749999999999996,
+      "is_correct": true,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "delivery_agent",
+          "value": "3 - Low",
+          "extraction_type": "direct",
+          "observed_at": null
+        },
+        {
+          "agent_id": "billing_agent",
+          "value": "1 - High",
+          "extraction_type": "inferred",
+          "observed_at": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "G120_018",
+      "entity": "SYNTH_INC000078",
+      "fact_type": "category",
+      "case_type": "newer_wrong",
+      "correct_value": "Software",
+      "latest_value": "Security",
+      "decision": "contested",
+      "winner_value": "Software",
+      "winner_score": 0.30799999999999994,
+      "runner_up_value": "Security",
+      "runner_up_score": 0.17749999999999996,
+      "margin": 0.13049999999999998,
+      "is_correct": true,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "intake_agent",
+          "value": "Software",
+          "extraction_type": "direct",
+          "observed_at": null
+        },
+        {
+          "agent_id": "billing_agent",
+          "value": "Security",
+          "extraction_type": "inferred",
+          "observed_at": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "G120_019",
+      "entity": "SYNTH_INC000079",
+      "fact_type": "priority",
+      "case_type": "newer_wrong",
+      "correct_value": "4 - Low",
+      "latest_value": "1 - Critical",
+      "decision": "contested",
+      "winner_value": "4 - Low",
+      "winner_score": 0.34299999999999997,
+      "runner_up_value": "1 - Critical",
+      "runner_up_score": 0.10049999999999998,
+      "margin": 0.2425,
+      "is_correct": true,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "intake_agent",
+          "value": "4 - Low",
+          "extraction_type": "direct",
+          "observed_at": null
+        },
+        {
+          "agent_id": "billing_agent",
+          "value": "1 - Critical",
+          "extraction_type": "inferred",
+          "observed_at": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "G120_020",
+      "entity": "SYNTH_INC000080",
+      "fact_type": "state",
+      "case_type": "newer_wrong",
+      "correct_value": "In Progress",
+      "latest_value": "Reopened",
+      "decision": "contested",
+      "winner_value": "In Progress",
+      "winner_score": 0.31499999999999995,
+      "runner_up_value": "Reopened",
+      "runner_up_score": 0.2195,
+      "margin": 0.09549999999999995,
+      "is_correct": true,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "billing_agent",
+          "value": "In Progress",
+          "extraction_type": "direct",
+          "observed_at": null
+        },
+        {
+          "agent_id": "intake_agent",
+          "value": "Reopened",
+          "extraction_type": "inferred",
+          "observed_at": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "G120_021",
+      "entity": "SYNTH_INC000081",
+      "fact_type": "resolved_by",
+      "case_type": "newer_wrong",
+      "correct_value": "Database Team",
+      "latest_value": "Network Team",
+      "decision": "auto_resolve",
+      "winner_value": "Database Team",
+      "winner_score": 0.35,
+      "runner_up_value": "Network Team",
+      "runner_up_score": 0.168,
+      "margin": 0.18199999999999997,
+      "is_correct": true,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "billing_agent",
+          "value": "Database Team",
+          "extraction_type": "direct",
+          "observed_at": null
+        },
+        {
+          "agent_id": "intake_agent",
+          "value": "Network Team",
+          "extraction_type": "direct",
+          "observed_at": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "G120_022",
+      "entity": "SYNTH_INC000082",
+      "fact_type": "priority",
+      "case_type": "newer_wrong",
+      "correct_value": "4 - Low",
+      "latest_value": "3 - Moderate",
+      "decision": "contested",
+      "winner_value": "4 - Low",
+      "winner_score": 0.34299999999999997,
+      "runner_up_value": "3 - Moderate",
+      "runner_up_score": 0.10049999999999998,
+      "margin": 0.2425,
+      "is_correct": true,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "intake_agent",
+          "value": "4 - Low",
+          "extraction_type": "direct",
+          "observed_at": null
+        },
+        {
+          "agent_id": "billing_agent",
+          "value": "3 - Moderate",
+          "extraction_type": "inferred",
+          "observed_at": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "G120_023",
+      "entity": "SYNTH_INC000083",
+      "fact_type": "urgency",
+      "case_type": "newer_wrong",
+      "correct_value": "3 - Low",
+      "latest_value": "2 - Medium",
+      "decision": "contested",
+      "winner_value": "3 - Low",
+      "winner_score": 0.32899999999999996,
+      "runner_up_value": "2 - Medium",
+      "runner_up_score": 0.1215,
+      "margin": 0.20749999999999996,
+      "is_correct": true,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "delivery_agent",
+          "value": "3 - Low",
+          "extraction_type": "direct",
+          "observed_at": null
+        },
+        {
+          "agent_id": "billing_agent",
+          "value": "2 - Medium",
+          "extraction_type": "inferred",
+          "observed_at": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "G120_024",
+      "entity": "SYNTH_INC000084",
+      "fact_type": "category",
+      "case_type": "newer_wrong",
+      "correct_value": "Hardware",
+      "latest_value": "Network",
+      "decision": "contested",
+      "winner_value": "Hardware",
+      "winner_score": 0.30799999999999994,
+      "runner_up_value": "Network",
+      "runner_up_score": 0.17749999999999996,
+      "margin": 0.13049999999999998,
+      "is_correct": true,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "intake_agent",
+          "value": "Hardware",
+          "extraction_type": "direct",
+          "observed_at": null
+        },
+        {
+          "agent_id": "billing_agent",
+          "value": "Network",
+          "extraction_type": "inferred",
+          "observed_at": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "G120_025",
+      "entity": "SYNTH_INC000085",
+      "fact_type": "priority",
+      "case_type": "newer_wrong",
+      "correct_value": "4 - Low",
+      "latest_value": "1 - Critical",
+      "decision": "contested",
+      "winner_value": "4 - Low",
+      "winner_score": 0.34299999999999997,
+      "runner_up_value": "1 - Critical",
+      "runner_up_score": 0.10049999999999998,
+      "margin": 0.2425,
+      "is_correct": true,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "intake_agent",
+          "value": "4 - Low",
+          "extraction_type": "direct",
+          "observed_at": null
+        },
+        {
+          "agent_id": "billing_agent",
+          "value": "1 - Critical",
+          "extraction_type": "inferred",
+          "observed_at": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "G120_026",
+      "entity": "SYNTH_INC000086",
+      "fact_type": "state",
+      "case_type": "newer_wrong",
+      "correct_value": "Closed",
+      "latest_value": "Reopened",
+      "decision": "contested",
+      "winner_value": "Closed",
+      "winner_score": 0.31499999999999995,
+      "runner_up_value": "Reopened",
+      "runner_up_score": 0.2195,
+      "margin": 0.09549999999999995,
+      "is_correct": true,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "billing_agent",
+          "value": "Closed",
+          "extraction_type": "direct",
+          "observed_at": null
+        },
+        {
+          "agent_id": "intake_agent",
+          "value": "Reopened",
+          "extraction_type": "inferred",
+          "observed_at": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "G120_027",
+      "entity": "SYNTH_INC000087",
+      "fact_type": "resolved_by",
+      "case_type": "newer_wrong",
+      "correct_value": "Security Operations",
+      "latest_value": "Network Team",
+      "decision": "auto_resolve",
+      "winner_value": "Security Operations",
+      "winner_score": 0.35,
+      "runner_up_value": "Network Team",
+      "runner_up_score": 0.168,
+      "margin": 0.18199999999999997,
+      "is_correct": true,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "billing_agent",
+          "value": "Security Operations",
+          "extraction_type": "direct",
+          "observed_at": null
+        },
+        {
+          "agent_id": "intake_agent",
+          "value": "Network Team",
+          "extraction_type": "direct",
+          "observed_at": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "G120_028",
+      "entity": "SYNTH_INC000088",
+      "fact_type": "priority",
+      "case_type": "newer_wrong",
+      "correct_value": "2 - High",
+      "latest_value": "1 - Critical",
+      "decision": "contested",
+      "winner_value": "2 - High",
+      "winner_score": 0.34299999999999997,
+      "runner_up_value": "1 - Critical",
+      "runner_up_score": 0.10049999999999998,
+      "margin": 0.2425,
+      "is_correct": true,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "intake_agent",
+          "value": "2 - High",
+          "extraction_type": "direct",
+          "observed_at": null
+        },
+        {
+          "agent_id": "billing_agent",
+          "value": "1 - Critical",
+          "extraction_type": "inferred",
+          "observed_at": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "G120_029",
+      "entity": "SYNTH_INC000089",
+      "fact_type": "urgency",
+      "case_type": "newer_wrong",
+      "correct_value": "1 - High",
+      "latest_value": "3 - Low",
+      "decision": "contested",
+      "winner_value": "1 - High",
+      "winner_score": 0.32899999999999996,
+      "runner_up_value": "3 - Low",
+      "runner_up_score": 0.1215,
+      "margin": 0.20749999999999996,
+      "is_correct": true,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "delivery_agent",
+          "value": "1 - High",
+          "extraction_type": "direct",
+          "observed_at": null
+        },
+        {
+          "agent_id": "billing_agent",
+          "value": "3 - Low",
+          "extraction_type": "inferred",
+          "observed_at": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "G120_030",
+      "entity": "SYNTH_INC000090",
+      "fact_type": "category",
+      "case_type": "newer_wrong",
+      "correct_value": "Security",
+      "latest_value": "Software",
+      "decision": "contested",
+      "winner_value": "Security",
+      "winner_score": 0.30799999999999994,
+      "runner_up_value": "Software",
+      "runner_up_score": 0.17749999999999996,
+      "margin": 0.13049999999999998,
+      "is_correct": true,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "intake_agent",
+          "value": "Security",
+          "extraction_type": "direct",
+          "observed_at": null
+        },
+        {
+          "agent_id": "billing_agent",
+          "value": "Software",
+          "extraction_type": "inferred",
+          "observed_at": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "H120_001",
+      "entity": "SYNTH_INC000091",
+      "fact_type": "state",
+      "case_type": "newer_wrong",
+      "correct_value": "Resolved",
+      "latest_value": "Reopened",
+      "decision": "contested",
+      "winner_value": "Resolved",
+      "winner_score": 0.35,
+      "runner_up_value": "Reopened",
+      "runner_up_score": 0.24749999999999997,
+      "margin": 0.10250000000000001,
+      "is_correct": true,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "delivery_agent",
+          "value": "Resolved",
+          "extraction_type": "direct",
+          "observed_at": null
+        },
+        {
+          "agent_id": "billing_agent",
+          "value": "Reopened",
+          "extraction_type": "inferred",
+          "observed_at": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "H120_002",
+      "entity": "SYNTH_INC000092",
+      "fact_type": "urgency",
+      "case_type": "newer_correct",
+      "correct_value": "2 - Medium",
+      "latest_value": "2 - Medium",
+      "decision": "contested",
+      "winner_value": "2 - Medium",
+      "winner_score": 0.32899999999999996,
+      "runner_up_value": "1 - High",
+      "runner_up_score": 0.1215,
+      "margin": 0.20749999999999996,
+      "is_correct": true,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "billing_agent",
+          "value": "1 - High",
+          "extraction_type": "inferred",
+          "observed_at": null
+        },
+        {
+          "agent_id": "delivery_agent",
+          "value": "2 - Medium",
+          "extraction_type": "direct",
+          "observed_at": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "H120_003",
+      "entity": "SYNTH_INC000093",
+      "fact_type": "impact",
+      "case_type": "newer_correct",
+      "correct_value": "1 - High",
+      "latest_value": "1 - High",
+      "decision": "contested",
+      "winner_value": "1 - High",
+      "winner_score": 0.31499999999999995,
+      "runner_up_value": "2 - Medium",
+      "runner_up_score": 0.1495,
+      "margin": 0.16549999999999995,
+      "is_correct": true,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "billing_agent",
+          "value": "2 - Medium",
+          "extraction_type": "inferred",
+          "observed_at": null
+        },
+        {
+          "agent_id": "delivery_agent",
+          "value": "1 - High",
+          "extraction_type": "direct",
+          "observed_at": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "H120_004",
+      "entity": "SYNTH_INC000094",
+      "fact_type": "resolved_by",
+      "case_type": "newer_wrong",
+      "correct_value": "Network Team",
+      "latest_value": "Desktop Support",
+      "decision": "auto_resolve",
+      "winner_value": "Network Team",
+      "winner_score": 0.35,
+      "runner_up_value": "Desktop Support",
+      "runner_up_score": 0.1495,
+      "margin": 0.20049999999999998,
+      "is_correct": true,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "billing_agent",
+          "value": "Network Team",
+          "extraction_type": "direct",
+          "observed_at": null
+        },
+        {
+          "agent_id": "delivery_agent",
+          "value": "Desktop Support",
+          "extraction_type": "inferred",
+          "observed_at": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "H120_005",
+      "entity": "SYNTH_INC000095",
+      "fact_type": "category",
+      "case_type": "newer_wrong",
+      "correct_value": "Security",
+      "latest_value": "Software",
+      "decision": "contested",
+      "winner_value": "Security",
+      "winner_score": 0.25549999999999995,
+      "runner_up_value": "Software",
+      "runner_up_score": 0.17749999999999996,
+      "margin": 0.07799999999999999,
+      "is_correct": true,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "delivery_agent",
+          "value": "Security",
+          "extraction_type": "direct",
+          "observed_at": null
+        },
+        {
+          "agent_id": "billing_agent",
+          "value": "Software",
+          "extraction_type": "inferred",
+          "observed_at": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "H120_006",
+      "entity": "SYNTH_INC000096",
+      "fact_type": "priority",
+      "case_type": "newer_wrong",
+      "correct_value": "2 - High",
+      "latest_value": "3 - Moderate",
+      "decision": "contested",
+      "winner_value": "2 - High",
+      "winner_score": 0.34299999999999997,
+      "runner_up_value": "3 - Moderate",
+      "runner_up_score": 0.10049999999999998,
+      "margin": 0.2425,
+      "is_correct": true,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "intake_agent",
+          "value": "2 - High",
+          "extraction_type": "direct",
+          "observed_at": null
+        },
+        {
+          "agent_id": "billing_agent",
+          "value": "3 - Moderate",
+          "extraction_type": "inferred",
+          "observed_at": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "H120_007",
+      "entity": "SYNTH_INC000097",
+      "fact_type": "state",
+      "case_type": "newer_wrong",
+      "correct_value": "Reopened",
+      "latest_value": "Resolved",
+      "decision": "contested",
+      "winner_value": "Reopened",
+      "winner_score": 0.35,
+      "runner_up_value": "Resolved",
+      "runner_up_score": 0.24749999999999997,
+      "margin": 0.10250000000000001,
+      "is_correct": true,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "delivery_agent",
+          "value": "Reopened",
+          "extraction_type": "direct",
+          "observed_at": null
+        },
+        {
+          "agent_id": "billing_agent",
+          "value": "Resolved",
+          "extraction_type": "inferred",
+          "observed_at": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "H120_008",
+      "entity": "SYNTH_INC000098",
+      "fact_type": "urgency",
+      "case_type": "newer_correct",
+      "correct_value": "3 - Low",
+      "latest_value": "3 - Low",
+      "decision": "contested",
+      "winner_value": "3 - Low",
+      "winner_score": 0.32899999999999996,
+      "runner_up_value": "2 - Medium",
+      "runner_up_score": 0.1215,
+      "margin": 0.20749999999999996,
+      "is_correct": true,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "billing_agent",
+          "value": "2 - Medium",
+          "extraction_type": "inferred",
+          "observed_at": null
+        },
+        {
+          "agent_id": "delivery_agent",
+          "value": "3 - Low",
+          "extraction_type": "direct",
+          "observed_at": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "H120_009",
+      "entity": "SYNTH_INC000099",
+      "fact_type": "impact",
+      "case_type": "newer_correct",
+      "correct_value": "1 - High",
+      "latest_value": "1 - High",
+      "decision": "contested",
+      "winner_value": "1 - High",
+      "winner_score": 0.31499999999999995,
+      "runner_up_value": "3 - Low",
+      "runner_up_score": 0.1495,
+      "margin": 0.16549999999999995,
+      "is_correct": true,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "billing_agent",
+          "value": "3 - Low",
+          "extraction_type": "inferred",
+          "observed_at": null
+        },
+        {
+          "agent_id": "delivery_agent",
+          "value": "1 - High",
+          "extraction_type": "direct",
+          "observed_at": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "H120_010",
+      "entity": "SYNTH_INC000100",
+      "fact_type": "resolved_by",
+      "case_type": "newer_wrong",
+      "correct_value": "Network Team",
+      "latest_value": "Cloud Platform",
+      "decision": "auto_resolve",
+      "winner_value": "Network Team",
+      "winner_score": 0.35,
+      "runner_up_value": "Cloud Platform",
+      "runner_up_score": 0.1495,
+      "margin": 0.20049999999999998,
+      "is_correct": true,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "billing_agent",
+          "value": "Network Team",
+          "extraction_type": "direct",
+          "observed_at": null
+        },
+        {
+          "agent_id": "delivery_agent",
+          "value": "Cloud Platform",
+          "extraction_type": "inferred",
+          "observed_at": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "H120_011",
+      "entity": "SYNTH_INC000101",
+      "fact_type": "category",
+      "case_type": "newer_wrong",
+      "correct_value": "Software",
+      "latest_value": "Database",
+      "decision": "contested",
+      "winner_value": "Software",
+      "winner_score": 0.25549999999999995,
+      "runner_up_value": "Database",
+      "runner_up_score": 0.17749999999999996,
+      "margin": 0.07799999999999999,
+      "is_correct": true,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "delivery_agent",
+          "value": "Software",
+          "extraction_type": "direct",
+          "observed_at": null
+        },
+        {
+          "agent_id": "billing_agent",
+          "value": "Database",
+          "extraction_type": "inferred",
+          "observed_at": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "H120_012",
+      "entity": "SYNTH_INC000102",
+      "fact_type": "priority",
+      "case_type": "newer_wrong",
+      "correct_value": "1 - Critical",
+      "latest_value": "4 - Low",
+      "decision": "contested",
+      "winner_value": "1 - Critical",
+      "winner_score": 0.34299999999999997,
+      "runner_up_value": "4 - Low",
+      "runner_up_score": 0.10049999999999998,
+      "margin": 0.2425,
+      "is_correct": true,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "intake_agent",
+          "value": "1 - Critical",
+          "extraction_type": "direct",
+          "observed_at": null
+        },
+        {
+          "agent_id": "billing_agent",
+          "value": "4 - Low",
+          "extraction_type": "inferred",
+          "observed_at": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "H120_013",
+      "entity": "SYNTH_INC000103",
+      "fact_type": "state",
+      "case_type": "newer_wrong",
+      "correct_value": "Reopened",
+      "latest_value": "New",
+      "decision": "contested",
+      "winner_value": "Reopened",
+      "winner_score": 0.35,
+      "runner_up_value": "New",
+      "runner_up_score": 0.24749999999999997,
+      "margin": 0.10250000000000001,
+      "is_correct": true,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "delivery_agent",
+          "value": "Reopened",
+          "extraction_type": "direct",
+          "observed_at": null
+        },
+        {
+          "agent_id": "billing_agent",
+          "value": "New",
+          "extraction_type": "inferred",
+          "observed_at": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "H120_014",
+      "entity": "SYNTH_INC000104",
+      "fact_type": "urgency",
+      "case_type": "newer_correct",
+      "correct_value": "3 - Low",
+      "latest_value": "3 - Low",
+      "decision": "contested",
+      "winner_value": "3 - Low",
+      "winner_score": 0.32899999999999996,
+      "runner_up_value": "1 - High",
+      "runner_up_score": 0.1215,
+      "margin": 0.20749999999999996,
+      "is_correct": true,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "billing_agent",
+          "value": "1 - High",
+          "extraction_type": "inferred",
+          "observed_at": null
+        },
+        {
+          "agent_id": "delivery_agent",
+          "value": "3 - Low",
+          "extraction_type": "direct",
+          "observed_at": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "H120_015",
+      "entity": "SYNTH_INC000105",
+      "fact_type": "impact",
+      "case_type": "newer_correct",
+      "correct_value": "3 - Low",
+      "latest_value": "3 - Low",
+      "decision": "contested",
+      "winner_value": "3 - Low",
+      "winner_score": 0.31499999999999995,
+      "runner_up_value": "1 - High",
+      "runner_up_score": 0.1495,
+      "margin": 0.16549999999999995,
+      "is_correct": true,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "billing_agent",
+          "value": "1 - High",
+          "extraction_type": "inferred",
+          "observed_at": null
+        },
+        {
+          "agent_id": "delivery_agent",
+          "value": "3 - Low",
+          "extraction_type": "direct",
+          "observed_at": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "H120_016",
+      "entity": "SYNTH_INC000106",
+      "fact_type": "resolved_by",
+      "case_type": "newer_wrong",
+      "correct_value": "Cloud Platform",
+      "latest_value": "Database Team",
+      "decision": "auto_resolve",
+      "winner_value": "Cloud Platform",
+      "winner_score": 0.35,
+      "runner_up_value": "Database Team",
+      "runner_up_score": 0.1495,
+      "margin": 0.20049999999999998,
+      "is_correct": true,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "billing_agent",
+          "value": "Cloud Platform",
+          "extraction_type": "direct",
+          "observed_at": null
+        },
+        {
+          "agent_id": "delivery_agent",
+          "value": "Database Team",
+          "extraction_type": "inferred",
+          "observed_at": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "H120_017",
+      "entity": "SYNTH_INC000107",
+      "fact_type": "category",
+      "case_type": "newer_wrong",
+      "correct_value": "Hardware",
+      "latest_value": "Network",
+      "decision": "contested",
+      "winner_value": "Hardware",
+      "winner_score": 0.25549999999999995,
+      "runner_up_value": "Network",
+      "runner_up_score": 0.17749999999999996,
+      "margin": 0.07799999999999999,
+      "is_correct": true,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "delivery_agent",
+          "value": "Hardware",
+          "extraction_type": "direct",
+          "observed_at": null
+        },
+        {
+          "agent_id": "billing_agent",
+          "value": "Network",
+          "extraction_type": "inferred",
+          "observed_at": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "H120_018",
+      "entity": "SYNTH_INC000108",
+      "fact_type": "priority",
+      "case_type": "newer_wrong",
+      "correct_value": "1 - Critical",
+      "latest_value": "3 - Moderate",
+      "decision": "contested",
+      "winner_value": "1 - Critical",
+      "winner_score": 0.34299999999999997,
+      "runner_up_value": "3 - Moderate",
+      "runner_up_score": 0.10049999999999998,
+      "margin": 0.2425,
+      "is_correct": true,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "intake_agent",
+          "value": "1 - Critical",
+          "extraction_type": "direct",
+          "observed_at": null
+        },
+        {
+          "agent_id": "billing_agent",
+          "value": "3 - Moderate",
+          "extraction_type": "inferred",
+          "observed_at": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "H120_019",
+      "entity": "SYNTH_INC000109",
+      "fact_type": "state",
+      "case_type": "newer_wrong",
+      "correct_value": "New",
+      "latest_value": "Resolved",
+      "decision": "contested",
+      "winner_value": "New",
+      "winner_score": 0.35,
+      "runner_up_value": "Resolved",
+      "runner_up_score": 0.24749999999999997,
+      "margin": 0.10250000000000001,
+      "is_correct": true,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "delivery_agent",
+          "value": "New",
+          "extraction_type": "direct",
+          "observed_at": null
+        },
+        {
+          "agent_id": "billing_agent",
+          "value": "Resolved",
+          "extraction_type": "inferred",
+          "observed_at": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "H120_020",
+      "entity": "SYNTH_INC000110",
+      "fact_type": "urgency",
+      "case_type": "newer_correct",
+      "correct_value": "1 - High",
+      "latest_value": "1 - High",
+      "decision": "contested",
+      "winner_value": "1 - High",
+      "winner_score": 0.32899999999999996,
+      "runner_up_value": "3 - Low",
+      "runner_up_score": 0.1215,
+      "margin": 0.20749999999999996,
+      "is_correct": true,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "billing_agent",
+          "value": "3 - Low",
+          "extraction_type": "inferred",
+          "observed_at": null
+        },
+        {
+          "agent_id": "delivery_agent",
+          "value": "1 - High",
+          "extraction_type": "direct",
+          "observed_at": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "H120_021",
+      "entity": "SYNTH_INC000111",
+      "fact_type": "impact",
+      "case_type": "newer_correct",
+      "correct_value": "2 - Medium",
+      "latest_value": "2 - Medium",
+      "decision": "contested",
+      "winner_value": "2 - Medium",
+      "winner_score": 0.31499999999999995,
+      "runner_up_value": "3 - Low",
+      "runner_up_score": 0.1495,
+      "margin": 0.16549999999999995,
+      "is_correct": true,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "billing_agent",
+          "value": "3 - Low",
+          "extraction_type": "inferred",
+          "observed_at": null
+        },
+        {
+          "agent_id": "delivery_agent",
+          "value": "2 - Medium",
+          "extraction_type": "direct",
+          "observed_at": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "H120_022",
+      "entity": "SYNTH_INC000112",
+      "fact_type": "resolved_by",
+      "case_type": "newer_wrong",
+      "correct_value": "Database Team",
+      "latest_value": "Desktop Support",
+      "decision": "auto_resolve",
+      "winner_value": "Database Team",
+      "winner_score": 0.35,
+      "runner_up_value": "Desktop Support",
+      "runner_up_score": 0.1495,
+      "margin": 0.20049999999999998,
+      "is_correct": true,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "billing_agent",
+          "value": "Database Team",
+          "extraction_type": "direct",
+          "observed_at": null
+        },
+        {
+          "agent_id": "delivery_agent",
+          "value": "Desktop Support",
+          "extraction_type": "inferred",
+          "observed_at": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "H120_023",
+      "entity": "SYNTH_INC000113",
+      "fact_type": "category",
+      "case_type": "newer_wrong",
+      "correct_value": "Security",
+      "latest_value": "Software",
+      "decision": "contested",
+      "winner_value": "Security",
+      "winner_score": 0.25549999999999995,
+      "runner_up_value": "Software",
+      "runner_up_score": 0.17749999999999996,
+      "margin": 0.07799999999999999,
+      "is_correct": true,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "delivery_agent",
+          "value": "Security",
+          "extraction_type": "direct",
+          "observed_at": null
+        },
+        {
+          "agent_id": "billing_agent",
+          "value": "Software",
+          "extraction_type": "inferred",
+          "observed_at": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "H120_024",
+      "entity": "SYNTH_INC000114",
+      "fact_type": "priority",
+      "case_type": "newer_wrong",
+      "correct_value": "4 - Low",
+      "latest_value": "3 - Moderate",
+      "decision": "contested",
+      "winner_value": "4 - Low",
+      "winner_score": 0.34299999999999997,
+      "runner_up_value": "3 - Moderate",
+      "runner_up_score": 0.10049999999999998,
+      "margin": 0.2425,
+      "is_correct": true,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "intake_agent",
+          "value": "4 - Low",
+          "extraction_type": "direct",
+          "observed_at": null
+        },
+        {
+          "agent_id": "billing_agent",
+          "value": "3 - Moderate",
+          "extraction_type": "inferred",
+          "observed_at": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "H120_025",
+      "entity": "SYNTH_INC000115",
+      "fact_type": "state",
+      "case_type": "newer_wrong",
+      "correct_value": "In Progress",
+      "latest_value": "Resolved",
+      "decision": "contested",
+      "winner_value": "In Progress",
+      "winner_score": 0.35,
+      "runner_up_value": "Resolved",
+      "runner_up_score": 0.24749999999999997,
+      "margin": 0.10250000000000001,
+      "is_correct": true,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "delivery_agent",
+          "value": "In Progress",
+          "extraction_type": "direct",
+          "observed_at": null
+        },
+        {
+          "agent_id": "billing_agent",
+          "value": "Resolved",
+          "extraction_type": "inferred",
+          "observed_at": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "H120_026",
+      "entity": "SYNTH_INC000116",
+      "fact_type": "urgency",
+      "case_type": "newer_correct",
+      "correct_value": "1 - High",
+      "latest_value": "1 - High",
+      "decision": "contested",
+      "winner_value": "1 - High",
+      "winner_score": 0.32899999999999996,
+      "runner_up_value": "2 - Medium",
+      "runner_up_score": 0.1215,
+      "margin": 0.20749999999999996,
+      "is_correct": true,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "billing_agent",
+          "value": "2 - Medium",
+          "extraction_type": "inferred",
+          "observed_at": null
+        },
+        {
+          "agent_id": "delivery_agent",
+          "value": "1 - High",
+          "extraction_type": "direct",
+          "observed_at": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "H120_027",
+      "entity": "SYNTH_INC000117",
+      "fact_type": "impact",
+      "case_type": "newer_correct",
+      "correct_value": "3 - Low",
+      "latest_value": "3 - Low",
+      "decision": "contested",
+      "winner_value": "3 - Low",
+      "winner_score": 0.31499999999999995,
+      "runner_up_value": "2 - Medium",
+      "runner_up_score": 0.1495,
+      "margin": 0.16549999999999995,
+      "is_correct": true,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "billing_agent",
+          "value": "2 - Medium",
+          "extraction_type": "inferred",
+          "observed_at": null
+        },
+        {
+          "agent_id": "delivery_agent",
+          "value": "3 - Low",
+          "extraction_type": "direct",
+          "observed_at": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "H120_028",
+      "entity": "SYNTH_INC000118",
+      "fact_type": "resolved_by",
+      "case_type": "newer_wrong",
+      "correct_value": "Security Operations",
+      "latest_value": "Database Team",
+      "decision": "auto_resolve",
+      "winner_value": "Security Operations",
+      "winner_score": 0.35,
+      "runner_up_value": "Database Team",
+      "runner_up_score": 0.1495,
+      "margin": 0.20049999999999998,
+      "is_correct": true,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "billing_agent",
+          "value": "Security Operations",
+          "extraction_type": "direct",
+          "observed_at": null
+        },
+        {
+          "agent_id": "delivery_agent",
+          "value": "Database Team",
+          "extraction_type": "inferred",
+          "observed_at": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "H120_029",
+      "entity": "SYNTH_INC000119",
+      "fact_type": "category",
+      "case_type": "newer_wrong",
+      "correct_value": "Network",
+      "latest_value": "Hardware",
+      "decision": "contested",
+      "winner_value": "Network",
+      "winner_score": 0.25549999999999995,
+      "runner_up_value": "Hardware",
+      "runner_up_score": 0.17749999999999996,
+      "margin": 0.07799999999999999,
+      "is_correct": true,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "delivery_agent",
+          "value": "Network",
+          "extraction_type": "direct",
+          "observed_at": null
+        },
+        {
+          "agent_id": "billing_agent",
+          "value": "Hardware",
+          "extraction_type": "inferred",
+          "observed_at": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "H120_030",
+      "entity": "SYNTH_INC000120",
+      "fact_type": "priority",
+      "case_type": "newer_wrong",
+      "correct_value": "3 - Moderate",
+      "latest_value": "1 - Critical",
+      "decision": "contested",
+      "winner_value": "3 - Moderate",
+      "winner_score": 0.34299999999999997,
+      "runner_up_value": "1 - Critical",
+      "runner_up_score": 0.10049999999999998,
+      "margin": 0.2425,
+      "is_correct": true,
+      "candidate_count": 2,
+      "observations": [
+        {
+          "agent_id": "intake_agent",
+          "value": "3 - Moderate",
+          "extraction_type": "direct",
+          "observed_at": null
+        },
+        {
+          "agent_id": "billing_agent",
+          "value": "1 - Critical",
+          "extraction_type": "inferred",
+          "observed_at": null
+        }
+      ]
+    }
+  ],
+  "ambiguous_results": []
+}

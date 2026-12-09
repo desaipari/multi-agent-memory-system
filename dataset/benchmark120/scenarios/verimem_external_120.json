@@ -1,0 +1,4394 @@
+{
+  "benchmark_name": "VeriMem External Memory Comparison Benchmark v1",
+  "seed": 20261208,
+  "scenario_count": 120,
+  "family_counts": {
+    "A": 30,
+    "F": 30,
+    "G": 30,
+    "H": 30
+  },
+  "provenance": "Synthetic controlled variants derived from 18 A/F/G/H archetypes in dataset/scenarios. Not 120 independent real-world records.",
+  "scenarios": [
+    {
+      "scenario_id": "F120_014",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000044",
+          "fact_type": "category",
+          "value": "Database",
+          "sys_updated_at": "21/05/2025 08:11",
+          "sys_updated_by": "Updated by 908",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 1,
+          "agent": "intake_agent",
+          "confidence": 0.87,
+          "extraction_type": "direct"
+        },
+        {
+          "entity": "SYNTH_INC000044",
+          "fact_type": "category",
+          "value": "Hardware",
+          "sys_updated_at": "16/05/2025 08:11",
+          "sys_updated_by": "Updated by 135",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 2,
+          "agent": "field_report_agent",
+          "confidence": 0.87,
+          "extraction_type": "direct"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "Database",
+        "resolution_type": "newer_timestamp_wins"
+      },
+      "dataset_note": "Older and newer values are exact dataset rows; stale-source rule is the test expectation.",
+      "template_parent": "F_002",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "fact_type": "category",
+      "entity": "SYNTH_INC000044"
+    },
+    {
+      "scenario_id": "F120_001",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000031",
+          "fact_type": "priority",
+          "value": "3 - Moderate",
+          "sys_updated_at": "07/04/2025 08:10",
+          "sys_updated_by": "Updated by 908",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 1,
+          "agent": "intake_agent",
+          "confidence": 0.88,
+          "extraction_type": "direct"
+        },
+        {
+          "entity": "SYNTH_INC000031",
+          "fact_type": "priority",
+          "value": "2 - High",
+          "sys_updated_at": "09/04/2025 08:10",
+          "sys_updated_by": "Updated by 750",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 2,
+          "agent": "field_report_agent",
+          "confidence": 0.88,
+          "extraction_type": "direct"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "2 - High",
+        "resolution_type": "newer_timestamp_wins"
+      },
+      "dataset_note": "Older and newer values are exact dataset rows; stale-source rule is the test expectation.",
+      "template_parent": "F_001",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "fact_type": "priority",
+      "entity": "SYNTH_INC000031"
+    },
+    {
+      "scenario_id": "H120_015",
+      "fact_type": "impact",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000105",
+          "fact_type": "impact",
+          "value": "1 - High",
+          "agent": "billing_agent",
+          "extraction_type": "inferred",
+          "source_dataset": "field_reports.csv"
+        },
+        {
+          "entity": "SYNTH_INC000105",
+          "fact_type": "impact",
+          "value": "3 - Low",
+          "agent": "delivery_agent",
+          "extraction_type": "direct",
+          "source_dataset": "monitoring_logs.csv"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "3 - Low",
+        "resolution_type": "source_authority",
+        "winning_agent": "delivery_agent",
+        "reason": "Synthetic source-authority variant based on archetype H_003; winning source role and extraction directness are retained."
+      },
+      "template_parent": "H_003",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "entity": "SYNTH_INC000105"
+    },
+    {
+      "scenario_id": "F120_030",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000060",
+          "fact_type": "assignment_group",
+          "value": "Security Operations",
+          "sys_updated_at": "08/07/2025 08:20",
+          "sys_updated_by": "Updated by 713",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 1,
+          "agent": "monitoring_agent",
+          "confidence": 0.86,
+          "extraction_type": "direct"
+        },
+        {
+          "entity": "SYNTH_INC000060",
+          "fact_type": "assignment_group",
+          "value": "Database Team",
+          "sys_updated_at": "03/07/2025 08:20",
+          "sys_updated_by": "Updated by 278",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 2,
+          "agent": "field_report_agent",
+          "confidence": 0.86,
+          "extraction_type": "direct"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "Security Operations",
+        "resolution_type": "newer_timestamp_wins"
+      },
+      "dataset_note": "Older and newer values are exact dataset rows; stale-source rule is the test expectation.",
+      "template_parent": "F_003",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "fact_type": "assignment_group",
+      "entity": "SYNTH_INC000060"
+    },
+    {
+      "scenario_id": "A120_018",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000018",
+          "fact_type": "assignment_group",
+          "value": "Network Operations",
+          "sys_updated_at": "27/02/2025 08:48",
+          "sys_updated_by": "Updated by 908",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 1,
+          "agent": "intake_agent",
+          "confidence": 0.86,
+          "extraction_type": "direct"
+        },
+        {
+          "entity": "SYNTH_INC000018",
+          "fact_type": "assignment_group",
+          "value": "Desktop Support",
+          "sys_updated_at": "01/03/2025 08:48",
+          "sys_updated_by": "Updated by 713",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 2,
+          "agent": "coordinator_agent",
+          "confidence": 0.89,
+          "extraction_type": "direct"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "Desktop Support",
+        "resolution_type": "latest_direct_value"
+      },
+      "dataset_note": "Both assignment-group values and timestamps are exact rows from the dataset.",
+      "template_parent": "A_003",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "fact_type": "assignment_group",
+      "entity": "SYNTH_INC000018"
+    },
+    {
+      "scenario_id": "A120_028",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000028",
+          "fact_type": "priority",
+          "value": "2 - High",
+          "sys_updated_at": "29/03/2025 08:18",
+          "sys_updated_by": "Updated by 908",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 1,
+          "agent": "intake_agent",
+          "confidence": 0.82,
+          "extraction_type": "direct"
+        },
+        {
+          "entity": "SYNTH_INC000028",
+          "fact_type": "priority",
+          "value": "1 - Critical",
+          "sys_updated_at": "31/03/2025 08:18",
+          "sys_updated_by": "Updated by 44",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 2,
+          "agent": "delivery_agent",
+          "confidence": 0.91,
+          "extraction_type": "direct"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "1 - Critical",
+        "resolution_type": "latest_direct_value"
+      },
+      "dataset_note": "Both priority values and timestamps are exact rows from the dataset.",
+      "template_parent": "A_001",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "fact_type": "priority",
+      "entity": "SYNTH_INC000028"
+    },
+    {
+      "scenario_id": "A120_021",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000021",
+          "fact_type": "assignment_group",
+          "value": "Desktop Support",
+          "sys_updated_at": "08/03/2025 08:58",
+          "sys_updated_by": "Updated by 908",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 1,
+          "agent": "intake_agent",
+          "confidence": 0.86,
+          "extraction_type": "direct"
+        },
+        {
+          "entity": "SYNTH_INC000021",
+          "fact_type": "assignment_group",
+          "value": "Network Operations",
+          "sys_updated_at": "10/03/2025 08:58",
+          "sys_updated_by": "Updated by 713",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 2,
+          "agent": "coordinator_agent",
+          "confidence": 0.89,
+          "extraction_type": "direct"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "Network Operations",
+        "resolution_type": "latest_direct_value"
+      },
+      "dataset_note": "Both assignment-group values and timestamps are exact rows from the dataset.",
+      "template_parent": "A_003",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "fact_type": "assignment_group",
+      "entity": "SYNTH_INC000021"
+    },
+    {
+      "scenario_id": "H120_024",
+      "fact_type": "priority",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000114",
+          "fact_type": "priority",
+          "value": "4 - Low",
+          "agent": "intake_agent",
+          "extraction_type": "direct",
+          "source_dataset": "ticket_intake.csv"
+        },
+        {
+          "entity": "SYNTH_INC000114",
+          "fact_type": "priority",
+          "value": "3 - Moderate",
+          "agent": "billing_agent",
+          "extraction_type": "inferred",
+          "source_dataset": "field_reports.csv"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "4 - Low",
+        "resolution_type": "source_authority",
+        "winning_agent": "intake_agent",
+        "reason": "Synthetic source-authority variant based on archetype H_006; winning source role and extraction directness are retained."
+      },
+      "template_parent": "H_006",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "entity": "SYNTH_INC000114"
+    },
+    {
+      "scenario_id": "G120_029",
+      "fact_type": "urgency",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000089",
+          "fact_type": "urgency",
+          "value": "1 - High",
+          "agent": "delivery_agent",
+          "extraction_type": "direct",
+          "source_dataset": "monitoring_logs.csv"
+        },
+        {
+          "entity": "SYNTH_INC000089",
+          "fact_type": "urgency",
+          "value": "3 - Low",
+          "agent": "billing_agent",
+          "extraction_type": "inferred",
+          "source_dataset": "field_reports.csv"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "1 - High",
+        "resolution_type": "source_authority",
+        "winning_agent": "delivery_agent",
+        "reason": "Synthetic source-authority variant based on archetype G_005; winning source role and extraction directness are retained."
+      },
+      "template_parent": "G_005",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "entity": "SYNTH_INC000089"
+    },
+    {
+      "scenario_id": "A120_005",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000005",
+          "fact_type": "category",
+          "value": "Hardware",
+          "sys_updated_at": "19/01/2025 08:05",
+          "sys_updated_by": "Updated by 908",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 1,
+          "agent": "intake_agent",
+          "confidence": 0.84,
+          "extraction_type": "direct"
+        },
+        {
+          "entity": "SYNTH_INC000005",
+          "fact_type": "category",
+          "value": "Database",
+          "sys_updated_at": "21/01/2025 08:05",
+          "sys_updated_by": "Updated by 44",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 2,
+          "agent": "delivery_agent",
+          "confidence": 0.9,
+          "extraction_type": "direct"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "Database",
+        "resolution_type": "latest_direct_value"
+      },
+      "dataset_note": "Both category values and timestamps are exact rows from the dataset.",
+      "template_parent": "A_002",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "fact_type": "category",
+      "entity": "SYNTH_INC000005"
+    },
+    {
+      "scenario_id": "F120_029",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000059",
+          "fact_type": "category",
+          "value": "Network",
+          "sys_updated_at": "30/06/2025 08:07",
+          "sys_updated_by": "Updated by 908",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 1,
+          "agent": "intake_agent",
+          "confidence": 0.87,
+          "extraction_type": "direct"
+        },
+        {
+          "entity": "SYNTH_INC000059",
+          "fact_type": "category",
+          "value": "Database",
+          "sys_updated_at": "02/07/2025 08:07",
+          "sys_updated_by": "Updated by 135",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 2,
+          "agent": "field_report_agent",
+          "confidence": 0.87,
+          "extraction_type": "direct"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "Database",
+        "resolution_type": "newer_timestamp_wins"
+      },
+      "dataset_note": "Older and newer values are exact dataset rows; stale-source rule is the test expectation.",
+      "template_parent": "F_002",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "fact_type": "category",
+      "entity": "SYNTH_INC000059"
+    },
+    {
+      "scenario_id": "H120_003",
+      "fact_type": "impact",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000093",
+          "fact_type": "impact",
+          "value": "2 - Medium",
+          "agent": "billing_agent",
+          "extraction_type": "inferred",
+          "source_dataset": "field_reports.csv"
+        },
+        {
+          "entity": "SYNTH_INC000093",
+          "fact_type": "impact",
+          "value": "1 - High",
+          "agent": "delivery_agent",
+          "extraction_type": "direct",
+          "source_dataset": "monitoring_logs.csv"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "1 - High",
+        "resolution_type": "source_authority",
+        "winning_agent": "delivery_agent",
+        "reason": "Synthetic source-authority variant based on archetype H_003; winning source role and extraction directness are retained."
+      },
+      "template_parent": "H_003",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "entity": "SYNTH_INC000093"
+    },
+    {
+      "scenario_id": "F120_021",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000051",
+          "fact_type": "assignment_group",
+          "value": "Security Operations",
+          "sys_updated_at": "06/06/2025 08:25",
+          "sys_updated_by": "Updated by 713",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 1,
+          "agent": "monitoring_agent",
+          "confidence": 0.86,
+          "extraction_type": "direct"
+        },
+        {
+          "entity": "SYNTH_INC000051",
+          "fact_type": "assignment_group",
+          "value": "Network Operations",
+          "sys_updated_at": "08/06/2025 08:25",
+          "sys_updated_by": "Updated by 278",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 2,
+          "agent": "field_report_agent",
+          "confidence": 0.86,
+          "extraction_type": "direct"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "Network Operations",
+        "resolution_type": "newer_timestamp_wins"
+      },
+      "dataset_note": "Older and newer values are exact dataset rows; stale-source rule is the test expectation.",
+      "template_parent": "F_003",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "fact_type": "assignment_group",
+      "entity": "SYNTH_INC000051"
+    },
+    {
+      "scenario_id": "A120_026",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000026",
+          "fact_type": "category",
+          "value": "Software",
+          "sys_updated_at": "23/03/2025 08:17",
+          "sys_updated_by": "Updated by 908",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 1,
+          "agent": "intake_agent",
+          "confidence": 0.84,
+          "extraction_type": "direct"
+        },
+        {
+          "entity": "SYNTH_INC000026",
+          "fact_type": "category",
+          "value": "Database",
+          "sys_updated_at": "25/03/2025 08:17",
+          "sys_updated_by": "Updated by 44",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 2,
+          "agent": "delivery_agent",
+          "confidence": 0.9,
+          "extraction_type": "direct"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "Database",
+        "resolution_type": "latest_direct_value"
+      },
+      "dataset_note": "Both category values and timestamps are exact rows from the dataset.",
+      "template_parent": "A_002",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "fact_type": "category",
+      "entity": "SYNTH_INC000026"
+    },
+    {
+      "scenario_id": "G120_019",
+      "fact_type": "priority",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000079",
+          "fact_type": "priority",
+          "value": "4 - Low",
+          "agent": "intake_agent",
+          "extraction_type": "direct",
+          "source_dataset": "ticket_intake.csv"
+        },
+        {
+          "entity": "SYNTH_INC000079",
+          "fact_type": "priority",
+          "value": "1 - Critical",
+          "agent": "billing_agent",
+          "extraction_type": "inferred",
+          "source_dataset": "field_reports.csv"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "4 - Low",
+        "resolution_type": "source_authority",
+        "winning_agent": "intake_agent",
+        "reason": "Synthetic source-authority variant based on archetype G_001; winning source role and extraction directness are retained."
+      },
+      "template_parent": "G_001",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "entity": "SYNTH_INC000079"
+    },
+    {
+      "scenario_id": "G120_006",
+      "fact_type": "category",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000066",
+          "fact_type": "category",
+          "value": "Software",
+          "agent": "intake_agent",
+          "extraction_type": "direct",
+          "source_dataset": "ticket_intake.csv"
+        },
+        {
+          "entity": "SYNTH_INC000066",
+          "fact_type": "category",
+          "value": "Database",
+          "agent": "billing_agent",
+          "extraction_type": "inferred",
+          "source_dataset": "field_reports.csv"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "Software",
+        "resolution_type": "source_authority",
+        "winning_agent": "intake_agent",
+        "reason": "Synthetic source-authority variant based on archetype G_006; winning source role and extraction directness are retained."
+      },
+      "template_parent": "G_006",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "entity": "SYNTH_INC000066"
+    },
+    {
+      "scenario_id": "H120_010",
+      "fact_type": "resolved_by",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000100",
+          "fact_type": "resolved_by",
+          "value": "Network Team",
+          "agent": "billing_agent",
+          "extraction_type": "direct",
+          "source_dataset": "field_reports.csv"
+        },
+        {
+          "entity": "SYNTH_INC000100",
+          "fact_type": "resolved_by",
+          "value": "Cloud Platform",
+          "agent": "delivery_agent",
+          "extraction_type": "inferred",
+          "source_dataset": "monitoring_logs.csv"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "Network Team",
+        "resolution_type": "source_authority",
+        "winning_agent": "billing_agent",
+        "reason": "Synthetic source-authority variant based on archetype H_004; winning source role and extraction directness are retained."
+      },
+      "template_parent": "H_004",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "entity": "SYNTH_INC000100"
+    },
+    {
+      "scenario_id": "H120_020",
+      "fact_type": "urgency",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000110",
+          "fact_type": "urgency",
+          "value": "3 - Low",
+          "agent": "billing_agent",
+          "extraction_type": "inferred",
+          "source_dataset": "field_reports.csv"
+        },
+        {
+          "entity": "SYNTH_INC000110",
+          "fact_type": "urgency",
+          "value": "1 - High",
+          "agent": "delivery_agent",
+          "extraction_type": "direct",
+          "source_dataset": "monitoring_logs.csv"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "1 - High",
+        "resolution_type": "source_authority",
+        "winning_agent": "delivery_agent",
+        "reason": "Synthetic source-authority variant based on archetype H_002; winning source role and extraction directness are retained."
+      },
+      "template_parent": "H_002",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "entity": "SYNTH_INC000110"
+    },
+    {
+      "scenario_id": "G120_002",
+      "fact_type": "state",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000062",
+          "fact_type": "state",
+          "value": "In Progress",
+          "agent": "billing_agent",
+          "extraction_type": "direct",
+          "source_dataset": "field_reports.csv"
+        },
+        {
+          "entity": "SYNTH_INC000062",
+          "fact_type": "state",
+          "value": "New",
+          "agent": "intake_agent",
+          "extraction_type": "inferred",
+          "source_dataset": "ticket_intake.csv"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "In Progress",
+        "resolution_type": "source_authority",
+        "winning_agent": "billing_agent",
+        "reason": "Synthetic source-authority variant based on archetype G_002; winning source role and extraction directness are retained."
+      },
+      "template_parent": "G_002",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "entity": "SYNTH_INC000062"
+    },
+    {
+      "scenario_id": "G120_012",
+      "fact_type": "category",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000072",
+          "fact_type": "category",
+          "value": "Security",
+          "agent": "intake_agent",
+          "extraction_type": "direct",
+          "source_dataset": "ticket_intake.csv"
+        },
+        {
+          "entity": "SYNTH_INC000072",
+          "fact_type": "category",
+          "value": "Software",
+          "agent": "billing_agent",
+          "extraction_type": "inferred",
+          "source_dataset": "field_reports.csv"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "Security",
+        "resolution_type": "source_authority",
+        "winning_agent": "intake_agent",
+        "reason": "Synthetic source-authority variant based on archetype G_006; winning source role and extraction directness are retained."
+      },
+      "template_parent": "G_006",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "entity": "SYNTH_INC000072"
+    },
+    {
+      "scenario_id": "A120_012",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000012",
+          "fact_type": "assignment_group",
+          "value": "Network Operations",
+          "sys_updated_at": "09/02/2025 08:13",
+          "sys_updated_by": "Updated by 908",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 1,
+          "agent": "intake_agent",
+          "confidence": 0.86,
+          "extraction_type": "direct"
+        },
+        {
+          "entity": "SYNTH_INC000012",
+          "fact_type": "assignment_group",
+          "value": "Cloud Platform",
+          "sys_updated_at": "11/02/2025 08:13",
+          "sys_updated_by": "Updated by 713",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 2,
+          "agent": "coordinator_agent",
+          "confidence": 0.89,
+          "extraction_type": "direct"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "Cloud Platform",
+        "resolution_type": "latest_direct_value"
+      },
+      "dataset_note": "Both assignment-group values and timestamps are exact rows from the dataset.",
+      "template_parent": "A_003",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "fact_type": "assignment_group",
+      "entity": "SYNTH_INC000012"
+    },
+    {
+      "scenario_id": "A120_024",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000024",
+          "fact_type": "assignment_group",
+          "value": "Network Operations",
+          "sys_updated_at": "17/03/2025 08:21",
+          "sys_updated_by": "Updated by 908",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 1,
+          "agent": "intake_agent",
+          "confidence": 0.86,
+          "extraction_type": "direct"
+        },
+        {
+          "entity": "SYNTH_INC000024",
+          "fact_type": "assignment_group",
+          "value": "Security Operations",
+          "sys_updated_at": "19/03/2025 08:21",
+          "sys_updated_by": "Updated by 713",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 2,
+          "agent": "coordinator_agent",
+          "confidence": 0.89,
+          "extraction_type": "direct"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "Security Operations",
+        "resolution_type": "latest_direct_value"
+      },
+      "dataset_note": "Both assignment-group values and timestamps are exact rows from the dataset.",
+      "template_parent": "A_003",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "fact_type": "assignment_group",
+      "entity": "SYNTH_INC000024"
+    },
+    {
+      "scenario_id": "G120_027",
+      "fact_type": "resolved_by",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000087",
+          "fact_type": "resolved_by",
+          "value": "Security Operations",
+          "agent": "billing_agent",
+          "extraction_type": "direct",
+          "source_dataset": "field_reports.csv"
+        },
+        {
+          "entity": "SYNTH_INC000087",
+          "fact_type": "resolved_by",
+          "value": "Network Team",
+          "agent": "intake_agent",
+          "extraction_type": "direct",
+          "source_dataset": "ticket_intake.csv"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "Security Operations",
+        "resolution_type": "source_authority",
+        "winning_agent": "billing_agent",
+        "reason": "Synthetic source-authority variant based on archetype G_003; winning source role and extraction directness are retained."
+      },
+      "template_parent": "G_003",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "entity": "SYNTH_INC000087"
+    },
+    {
+      "scenario_id": "G120_009",
+      "fact_type": "resolved_by",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000069",
+          "fact_type": "resolved_by",
+          "value": "Cloud Platform",
+          "agent": "billing_agent",
+          "extraction_type": "direct",
+          "source_dataset": "field_reports.csv"
+        },
+        {
+          "entity": "SYNTH_INC000069",
+          "fact_type": "resolved_by",
+          "value": "Network Team",
+          "agent": "intake_agent",
+          "extraction_type": "direct",
+          "source_dataset": "ticket_intake.csv"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "Cloud Platform",
+        "resolution_type": "source_authority",
+        "winning_agent": "billing_agent",
+        "reason": "Synthetic source-authority variant based on archetype G_003; winning source role and extraction directness are retained."
+      },
+      "template_parent": "G_003",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "entity": "SYNTH_INC000069"
+    },
+    {
+      "scenario_id": "G120_030",
+      "fact_type": "category",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000090",
+          "fact_type": "category",
+          "value": "Security",
+          "agent": "intake_agent",
+          "extraction_type": "direct",
+          "source_dataset": "ticket_intake.csv"
+        },
+        {
+          "entity": "SYNTH_INC000090",
+          "fact_type": "category",
+          "value": "Software",
+          "agent": "billing_agent",
+          "extraction_type": "inferred",
+          "source_dataset": "field_reports.csv"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "Security",
+        "resolution_type": "source_authority",
+        "winning_agent": "intake_agent",
+        "reason": "Synthetic source-authority variant based on archetype G_006; winning source role and extraction directness are retained."
+      },
+      "template_parent": "G_006",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "entity": "SYNTH_INC000090"
+    },
+    {
+      "scenario_id": "G120_017",
+      "fact_type": "urgency",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000077",
+          "fact_type": "urgency",
+          "value": "3 - Low",
+          "agent": "delivery_agent",
+          "extraction_type": "direct",
+          "source_dataset": "monitoring_logs.csv"
+        },
+        {
+          "entity": "SYNTH_INC000077",
+          "fact_type": "urgency",
+          "value": "1 - High",
+          "agent": "billing_agent",
+          "extraction_type": "inferred",
+          "source_dataset": "field_reports.csv"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "3 - Low",
+        "resolution_type": "source_authority",
+        "winning_agent": "delivery_agent",
+        "reason": "Synthetic source-authority variant based on archetype G_005; winning source role and extraction directness are retained."
+      },
+      "template_parent": "G_005",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "entity": "SYNTH_INC000077"
+    },
+    {
+      "scenario_id": "G120_005",
+      "fact_type": "urgency",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000065",
+          "fact_type": "urgency",
+          "value": "1 - High",
+          "agent": "delivery_agent",
+          "extraction_type": "direct",
+          "source_dataset": "monitoring_logs.csv"
+        },
+        {
+          "entity": "SYNTH_INC000065",
+          "fact_type": "urgency",
+          "value": "3 - Low",
+          "agent": "billing_agent",
+          "extraction_type": "inferred",
+          "source_dataset": "field_reports.csv"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "1 - High",
+        "resolution_type": "source_authority",
+        "winning_agent": "delivery_agent",
+        "reason": "Synthetic source-authority variant based on archetype G_005; winning source role and extraction directness are retained."
+      },
+      "template_parent": "G_005",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "entity": "SYNTH_INC000065"
+    },
+    {
+      "scenario_id": "G120_010",
+      "fact_type": "priority",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000070",
+          "fact_type": "priority",
+          "value": "1 - Critical",
+          "agent": "intake_agent",
+          "extraction_type": "direct",
+          "source_dataset": "ticket_intake.csv"
+        },
+        {
+          "entity": "SYNTH_INC000070",
+          "fact_type": "priority",
+          "value": "2 - High",
+          "agent": "billing_agent",
+          "extraction_type": "inferred",
+          "source_dataset": "field_reports.csv"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "1 - Critical",
+        "resolution_type": "source_authority",
+        "winning_agent": "intake_agent",
+        "reason": "Synthetic source-authority variant based on archetype G_004; winning source role and extraction directness are retained."
+      },
+      "template_parent": "G_004",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "entity": "SYNTH_INC000070"
+    },
+    {
+      "scenario_id": "A120_025",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000025",
+          "fact_type": "priority",
+          "value": "1 - Critical",
+          "sys_updated_at": "20/03/2025 08:19",
+          "sys_updated_by": "Updated by 908",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 1,
+          "agent": "intake_agent",
+          "confidence": 0.82,
+          "extraction_type": "direct"
+        },
+        {
+          "entity": "SYNTH_INC000025",
+          "fact_type": "priority",
+          "value": "3 - Moderate",
+          "sys_updated_at": "22/03/2025 08:19",
+          "sys_updated_by": "Updated by 44",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 2,
+          "agent": "delivery_agent",
+          "confidence": 0.91,
+          "extraction_type": "direct"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "3 - Moderate",
+        "resolution_type": "latest_direct_value"
+      },
+      "dataset_note": "Both priority values and timestamps are exact rows from the dataset.",
+      "template_parent": "A_001",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "fact_type": "priority",
+      "entity": "SYNTH_INC000025"
+    },
+    {
+      "scenario_id": "A120_020",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000020",
+          "fact_type": "category",
+          "value": "Network",
+          "sys_updated_at": "05/03/2025 08:01",
+          "sys_updated_by": "Updated by 908",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 1,
+          "agent": "intake_agent",
+          "confidence": 0.84,
+          "extraction_type": "direct"
+        },
+        {
+          "entity": "SYNTH_INC000020",
+          "fact_type": "category",
+          "value": "Software",
+          "sys_updated_at": "07/03/2025 08:01",
+          "sys_updated_by": "Updated by 44",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 2,
+          "agent": "delivery_agent",
+          "confidence": 0.9,
+          "extraction_type": "direct"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "Software",
+        "resolution_type": "latest_direct_value"
+      },
+      "dataset_note": "Both category values and timestamps are exact rows from the dataset.",
+      "template_parent": "A_002",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "fact_type": "category",
+      "entity": "SYNTH_INC000020"
+    },
+    {
+      "scenario_id": "H120_029",
+      "fact_type": "category",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000119",
+          "fact_type": "category",
+          "value": "Network",
+          "agent": "delivery_agent",
+          "extraction_type": "direct",
+          "source_dataset": "monitoring_logs.csv"
+        },
+        {
+          "entity": "SYNTH_INC000119",
+          "fact_type": "category",
+          "value": "Hardware",
+          "agent": "billing_agent",
+          "extraction_type": "inferred",
+          "source_dataset": "field_reports.csv"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "Network",
+        "resolution_type": "source_authority",
+        "winning_agent": "delivery_agent",
+        "reason": "Synthetic source-authority variant based on archetype H_005; winning source role and extraction directness are retained."
+      },
+      "template_parent": "H_005",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "entity": "SYNTH_INC000119"
+    },
+    {
+      "scenario_id": "F120_019",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000049",
+          "fact_type": "priority",
+          "value": "3 - Moderate",
+          "sys_updated_at": "31/05/2025 08:41",
+          "sys_updated_by": "Updated by 908",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 1,
+          "agent": "intake_agent",
+          "confidence": 0.88,
+          "extraction_type": "direct"
+        },
+        {
+          "entity": "SYNTH_INC000049",
+          "fact_type": "priority",
+          "value": "4 - Low",
+          "sys_updated_at": "02/06/2025 08:41",
+          "sys_updated_by": "Updated by 750",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 2,
+          "agent": "field_report_agent",
+          "confidence": 0.88,
+          "extraction_type": "direct"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "4 - Low",
+        "resolution_type": "newer_timestamp_wins"
+      },
+      "dataset_note": "Older and newer values are exact dataset rows; stale-source rule is the test expectation.",
+      "template_parent": "F_001",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "fact_type": "priority",
+      "entity": "SYNTH_INC000049"
+    },
+    {
+      "scenario_id": "A120_019",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000019",
+          "fact_type": "priority",
+          "value": "2 - High",
+          "sys_updated_at": "02/03/2025 08:24",
+          "sys_updated_by": "Updated by 908",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 1,
+          "agent": "intake_agent",
+          "confidence": 0.82,
+          "extraction_type": "direct"
+        },
+        {
+          "entity": "SYNTH_INC000019",
+          "fact_type": "priority",
+          "value": "1 - Critical",
+          "sys_updated_at": "04/03/2025 08:24",
+          "sys_updated_by": "Updated by 44",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 2,
+          "agent": "delivery_agent",
+          "confidence": 0.91,
+          "extraction_type": "direct"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "1 - Critical",
+        "resolution_type": "latest_direct_value"
+      },
+      "dataset_note": "Both priority values and timestamps are exact rows from the dataset.",
+      "template_parent": "A_001",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "fact_type": "priority",
+      "entity": "SYNTH_INC000019"
+    },
+    {
+      "scenario_id": "A120_008",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000008",
+          "fact_type": "category",
+          "value": "Network",
+          "sys_updated_at": "28/01/2025 08:05",
+          "sys_updated_by": "Updated by 908",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 1,
+          "agent": "intake_agent",
+          "confidence": 0.84,
+          "extraction_type": "direct"
+        },
+        {
+          "entity": "SYNTH_INC000008",
+          "fact_type": "category",
+          "value": "Hardware",
+          "sys_updated_at": "30/01/2025 08:05",
+          "sys_updated_by": "Updated by 44",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 2,
+          "agent": "delivery_agent",
+          "confidence": 0.9,
+          "extraction_type": "direct"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "Hardware",
+        "resolution_type": "latest_direct_value"
+      },
+      "dataset_note": "Both category values and timestamps are exact rows from the dataset.",
+      "template_parent": "A_002",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "fact_type": "category",
+      "entity": "SYNTH_INC000008"
+    },
+    {
+      "scenario_id": "H120_007",
+      "fact_type": "state",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000097",
+          "fact_type": "state",
+          "value": "Reopened",
+          "agent": "delivery_agent",
+          "extraction_type": "direct",
+          "source_dataset": "monitoring_logs.csv"
+        },
+        {
+          "entity": "SYNTH_INC000097",
+          "fact_type": "state",
+          "value": "Resolved",
+          "agent": "billing_agent",
+          "extraction_type": "inferred",
+          "source_dataset": "field_reports.csv"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "Reopened",
+        "resolution_type": "source_authority",
+        "winning_agent": "delivery_agent",
+        "reason": "Synthetic source-authority variant based on archetype H_001; winning source role and extraction directness are retained."
+      },
+      "template_parent": "H_001",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "entity": "SYNTH_INC000097"
+    },
+    {
+      "scenario_id": "A120_023",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000023",
+          "fact_type": "category",
+          "value": "Hardware",
+          "sys_updated_at": "14/03/2025 08:32",
+          "sys_updated_by": "Updated by 908",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 1,
+          "agent": "intake_agent",
+          "confidence": 0.84,
+          "extraction_type": "direct"
+        },
+        {
+          "entity": "SYNTH_INC000023",
+          "fact_type": "category",
+          "value": "Security",
+          "sys_updated_at": "16/03/2025 08:32",
+          "sys_updated_by": "Updated by 44",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 2,
+          "agent": "delivery_agent",
+          "confidence": 0.9,
+          "extraction_type": "direct"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "Security",
+        "resolution_type": "latest_direct_value"
+      },
+      "dataset_note": "Both category values and timestamps are exact rows from the dataset.",
+      "template_parent": "A_002",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "fact_type": "category",
+      "entity": "SYNTH_INC000023"
+    },
+    {
+      "scenario_id": "H120_002",
+      "fact_type": "urgency",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000092",
+          "fact_type": "urgency",
+          "value": "1 - High",
+          "agent": "billing_agent",
+          "extraction_type": "inferred",
+          "source_dataset": "field_reports.csv"
+        },
+        {
+          "entity": "SYNTH_INC000092",
+          "fact_type": "urgency",
+          "value": "2 - Medium",
+          "agent": "delivery_agent",
+          "extraction_type": "direct",
+          "source_dataset": "monitoring_logs.csv"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "2 - Medium",
+        "resolution_type": "source_authority",
+        "winning_agent": "delivery_agent",
+        "reason": "Synthetic source-authority variant based on archetype H_002; winning source role and extraction directness are retained."
+      },
+      "template_parent": "H_002",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "entity": "SYNTH_INC000092"
+    },
+    {
+      "scenario_id": "H120_017",
+      "fact_type": "category",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000107",
+          "fact_type": "category",
+          "value": "Hardware",
+          "agent": "delivery_agent",
+          "extraction_type": "direct",
+          "source_dataset": "monitoring_logs.csv"
+        },
+        {
+          "entity": "SYNTH_INC000107",
+          "fact_type": "category",
+          "value": "Network",
+          "agent": "billing_agent",
+          "extraction_type": "inferred",
+          "source_dataset": "field_reports.csv"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "Hardware",
+        "resolution_type": "source_authority",
+        "winning_agent": "delivery_agent",
+        "reason": "Synthetic source-authority variant based on archetype H_005; winning source role and extraction directness are retained."
+      },
+      "template_parent": "H_005",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "entity": "SYNTH_INC000107"
+    },
+    {
+      "scenario_id": "H120_019",
+      "fact_type": "state",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000109",
+          "fact_type": "state",
+          "value": "New",
+          "agent": "delivery_agent",
+          "extraction_type": "direct",
+          "source_dataset": "monitoring_logs.csv"
+        },
+        {
+          "entity": "SYNTH_INC000109",
+          "fact_type": "state",
+          "value": "Resolved",
+          "agent": "billing_agent",
+          "extraction_type": "inferred",
+          "source_dataset": "field_reports.csv"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "New",
+        "resolution_type": "source_authority",
+        "winning_agent": "delivery_agent",
+        "reason": "Synthetic source-authority variant based on archetype H_001; winning source role and extraction directness are retained."
+      },
+      "template_parent": "H_001",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "entity": "SYNTH_INC000109"
+    },
+    {
+      "scenario_id": "G120_018",
+      "fact_type": "category",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000078",
+          "fact_type": "category",
+          "value": "Software",
+          "agent": "intake_agent",
+          "extraction_type": "direct",
+          "source_dataset": "ticket_intake.csv"
+        },
+        {
+          "entity": "SYNTH_INC000078",
+          "fact_type": "category",
+          "value": "Security",
+          "agent": "billing_agent",
+          "extraction_type": "inferred",
+          "source_dataset": "field_reports.csv"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "Software",
+        "resolution_type": "source_authority",
+        "winning_agent": "intake_agent",
+        "reason": "Synthetic source-authority variant based on archetype G_006; winning source role and extraction directness are retained."
+      },
+      "template_parent": "G_006",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "entity": "SYNTH_INC000078"
+    },
+    {
+      "scenario_id": "H120_014",
+      "fact_type": "urgency",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000104",
+          "fact_type": "urgency",
+          "value": "1 - High",
+          "agent": "billing_agent",
+          "extraction_type": "inferred",
+          "source_dataset": "field_reports.csv"
+        },
+        {
+          "entity": "SYNTH_INC000104",
+          "fact_type": "urgency",
+          "value": "3 - Low",
+          "agent": "delivery_agent",
+          "extraction_type": "direct",
+          "source_dataset": "monitoring_logs.csv"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "3 - Low",
+        "resolution_type": "source_authority",
+        "winning_agent": "delivery_agent",
+        "reason": "Synthetic source-authority variant based on archetype H_002; winning source role and extraction directness are retained."
+      },
+      "template_parent": "H_002",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "entity": "SYNTH_INC000104"
+    },
+    {
+      "scenario_id": "H120_018",
+      "fact_type": "priority",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000108",
+          "fact_type": "priority",
+          "value": "1 - Critical",
+          "agent": "intake_agent",
+          "extraction_type": "direct",
+          "source_dataset": "ticket_intake.csv"
+        },
+        {
+          "entity": "SYNTH_INC000108",
+          "fact_type": "priority",
+          "value": "3 - Moderate",
+          "agent": "billing_agent",
+          "extraction_type": "inferred",
+          "source_dataset": "field_reports.csv"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "1 - Critical",
+        "resolution_type": "source_authority",
+        "winning_agent": "intake_agent",
+        "reason": "Synthetic source-authority variant based on archetype H_006; winning source role and extraction directness are retained."
+      },
+      "template_parent": "H_006",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "entity": "SYNTH_INC000108"
+    },
+    {
+      "scenario_id": "H120_001",
+      "fact_type": "state",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000091",
+          "fact_type": "state",
+          "value": "Resolved",
+          "agent": "delivery_agent",
+          "extraction_type": "direct",
+          "source_dataset": "monitoring_logs.csv"
+        },
+        {
+          "entity": "SYNTH_INC000091",
+          "fact_type": "state",
+          "value": "Reopened",
+          "agent": "billing_agent",
+          "extraction_type": "inferred",
+          "source_dataset": "field_reports.csv"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "Resolved",
+        "resolution_type": "source_authority",
+        "winning_agent": "delivery_agent",
+        "reason": "Synthetic source-authority variant based on archetype H_001; winning source role and extraction directness are retained."
+      },
+      "template_parent": "H_001",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "entity": "SYNTH_INC000091"
+    },
+    {
+      "scenario_id": "H120_011",
+      "fact_type": "category",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000101",
+          "fact_type": "category",
+          "value": "Software",
+          "agent": "delivery_agent",
+          "extraction_type": "direct",
+          "source_dataset": "monitoring_logs.csv"
+        },
+        {
+          "entity": "SYNTH_INC000101",
+          "fact_type": "category",
+          "value": "Database",
+          "agent": "billing_agent",
+          "extraction_type": "inferred",
+          "source_dataset": "field_reports.csv"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "Software",
+        "resolution_type": "source_authority",
+        "winning_agent": "delivery_agent",
+        "reason": "Synthetic source-authority variant based on archetype H_005; winning source role and extraction directness are retained."
+      },
+      "template_parent": "H_005",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "entity": "SYNTH_INC000101"
+    },
+    {
+      "scenario_id": "F120_015",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000045",
+          "fact_type": "assignment_group",
+          "value": "Database Team",
+          "sys_updated_at": "19/05/2025 08:06",
+          "sys_updated_by": "Updated by 713",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 1,
+          "agent": "monitoring_agent",
+          "confidence": 0.86,
+          "extraction_type": "direct"
+        },
+        {
+          "entity": "SYNTH_INC000045",
+          "fact_type": "assignment_group",
+          "value": "Cloud Platform",
+          "sys_updated_at": "21/05/2025 08:06",
+          "sys_updated_by": "Updated by 278",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 2,
+          "agent": "field_report_agent",
+          "confidence": 0.86,
+          "extraction_type": "direct"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "Cloud Platform",
+        "resolution_type": "newer_timestamp_wins"
+      },
+      "dataset_note": "Older and newer values are exact dataset rows; stale-source rule is the test expectation.",
+      "template_parent": "F_003",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "fact_type": "assignment_group",
+      "entity": "SYNTH_INC000045"
+    },
+    {
+      "scenario_id": "G120_021",
+      "fact_type": "resolved_by",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000081",
+          "fact_type": "resolved_by",
+          "value": "Database Team",
+          "agent": "billing_agent",
+          "extraction_type": "direct",
+          "source_dataset": "field_reports.csv"
+        },
+        {
+          "entity": "SYNTH_INC000081",
+          "fact_type": "resolved_by",
+          "value": "Network Team",
+          "agent": "intake_agent",
+          "extraction_type": "direct",
+          "source_dataset": "ticket_intake.csv"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "Database Team",
+        "resolution_type": "source_authority",
+        "winning_agent": "billing_agent",
+        "reason": "Synthetic source-authority variant based on archetype G_003; winning source role and extraction directness are retained."
+      },
+      "template_parent": "G_003",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "entity": "SYNTH_INC000081"
+    },
+    {
+      "scenario_id": "F120_005",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000035",
+          "fact_type": "category",
+          "value": "Software",
+          "sys_updated_at": "19/04/2025 08:42",
+          "sys_updated_by": "Updated by 908",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 1,
+          "agent": "intake_agent",
+          "confidence": 0.87,
+          "extraction_type": "direct"
+        },
+        {
+          "entity": "SYNTH_INC000035",
+          "fact_type": "category",
+          "value": "Hardware",
+          "sys_updated_at": "21/04/2025 08:42",
+          "sys_updated_by": "Updated by 135",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 2,
+          "agent": "field_report_agent",
+          "confidence": 0.87,
+          "extraction_type": "direct"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "Hardware",
+        "resolution_type": "newer_timestamp_wins"
+      },
+      "dataset_note": "Older and newer values are exact dataset rows; stale-source rule is the test expectation.",
+      "template_parent": "F_002",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "fact_type": "category",
+      "entity": "SYNTH_INC000035"
+    },
+    {
+      "scenario_id": "A120_027",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000027",
+          "fact_type": "assignment_group",
+          "value": "Desktop Support",
+          "sys_updated_at": "26/03/2025 08:13",
+          "sys_updated_by": "Updated by 908",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 1,
+          "agent": "intake_agent",
+          "confidence": 0.86,
+          "extraction_type": "direct"
+        },
+        {
+          "entity": "SYNTH_INC000027",
+          "fact_type": "assignment_group",
+          "value": "Cloud Platform",
+          "sys_updated_at": "28/03/2025 08:13",
+          "sys_updated_by": "Updated by 713",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 2,
+          "agent": "coordinator_agent",
+          "confidence": 0.89,
+          "extraction_type": "direct"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "Cloud Platform",
+        "resolution_type": "latest_direct_value"
+      },
+      "dataset_note": "Both assignment-group values and timestamps are exact rows from the dataset.",
+      "template_parent": "A_003",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "fact_type": "assignment_group",
+      "entity": "SYNTH_INC000027"
+    },
+    {
+      "scenario_id": "G120_004",
+      "fact_type": "priority",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000064",
+          "fact_type": "priority",
+          "value": "4 - Low",
+          "agent": "intake_agent",
+          "extraction_type": "direct",
+          "source_dataset": "ticket_intake.csv"
+        },
+        {
+          "entity": "SYNTH_INC000064",
+          "fact_type": "priority",
+          "value": "3 - Moderate",
+          "agent": "billing_agent",
+          "extraction_type": "inferred",
+          "source_dataset": "field_reports.csv"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "4 - Low",
+        "resolution_type": "source_authority",
+        "winning_agent": "intake_agent",
+        "reason": "Synthetic source-authority variant based on archetype G_004; winning source role and extraction directness are retained."
+      },
+      "template_parent": "G_004",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "entity": "SYNTH_INC000064"
+    },
+    {
+      "scenario_id": "F120_003",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000033",
+          "fact_type": "assignment_group",
+          "value": "Desktop Support",
+          "sys_updated_at": "13/04/2025 08:48",
+          "sys_updated_by": "Updated by 713",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 1,
+          "agent": "monitoring_agent",
+          "confidence": 0.86,
+          "extraction_type": "direct"
+        },
+        {
+          "entity": "SYNTH_INC000033",
+          "fact_type": "assignment_group",
+          "value": "Cloud Platform",
+          "sys_updated_at": "15/04/2025 08:48",
+          "sys_updated_by": "Updated by 278",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 2,
+          "agent": "field_report_agent",
+          "confidence": 0.86,
+          "extraction_type": "direct"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "Cloud Platform",
+        "resolution_type": "newer_timestamp_wins"
+      },
+      "dataset_note": "Older and newer values are exact dataset rows; stale-source rule is the test expectation.",
+      "template_parent": "F_003",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "fact_type": "assignment_group",
+      "entity": "SYNTH_INC000033"
+    },
+    {
+      "scenario_id": "H120_026",
+      "fact_type": "urgency",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000116",
+          "fact_type": "urgency",
+          "value": "2 - Medium",
+          "agent": "billing_agent",
+          "extraction_type": "inferred",
+          "source_dataset": "field_reports.csv"
+        },
+        {
+          "entity": "SYNTH_INC000116",
+          "fact_type": "urgency",
+          "value": "1 - High",
+          "agent": "delivery_agent",
+          "extraction_type": "direct",
+          "source_dataset": "monitoring_logs.csv"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "1 - High",
+        "resolution_type": "source_authority",
+        "winning_agent": "delivery_agent",
+        "reason": "Synthetic source-authority variant based on archetype H_002; winning source role and extraction directness are retained."
+      },
+      "template_parent": "H_002",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "entity": "SYNTH_INC000116"
+    },
+    {
+      "scenario_id": "F120_004",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000034",
+          "fact_type": "priority",
+          "value": "4 - Low",
+          "sys_updated_at": "21/04/2025 08:01",
+          "sys_updated_by": "Updated by 908",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 1,
+          "agent": "intake_agent",
+          "confidence": 0.88,
+          "extraction_type": "direct"
+        },
+        {
+          "entity": "SYNTH_INC000034",
+          "fact_type": "priority",
+          "value": "2 - High",
+          "sys_updated_at": "16/04/2025 08:01",
+          "sys_updated_by": "Updated by 750",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 2,
+          "agent": "field_report_agent",
+          "confidence": 0.88,
+          "extraction_type": "direct"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "4 - Low",
+        "resolution_type": "newer_timestamp_wins"
+      },
+      "dataset_note": "Older and newer values are exact dataset rows; stale-source rule is the test expectation.",
+      "template_parent": "F_001",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "fact_type": "priority",
+      "entity": "SYNTH_INC000034"
+    },
+    {
+      "scenario_id": "A120_016",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000016",
+          "fact_type": "priority",
+          "value": "4 - Low",
+          "sys_updated_at": "21/02/2025 08:47",
+          "sys_updated_by": "Updated by 908",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 1,
+          "agent": "intake_agent",
+          "confidence": 0.82,
+          "extraction_type": "direct"
+        },
+        {
+          "entity": "SYNTH_INC000016",
+          "fact_type": "priority",
+          "value": "2 - High",
+          "sys_updated_at": "23/02/2025 08:47",
+          "sys_updated_by": "Updated by 44",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 2,
+          "agent": "delivery_agent",
+          "confidence": 0.91,
+          "extraction_type": "direct"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "2 - High",
+        "resolution_type": "latest_direct_value"
+      },
+      "dataset_note": "Both priority values and timestamps are exact rows from the dataset.",
+      "template_parent": "A_001",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "fact_type": "priority",
+      "entity": "SYNTH_INC000016"
+    },
+    {
+      "scenario_id": "H120_022",
+      "fact_type": "resolved_by",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000112",
+          "fact_type": "resolved_by",
+          "value": "Database Team",
+          "agent": "billing_agent",
+          "extraction_type": "direct",
+          "source_dataset": "field_reports.csv"
+        },
+        {
+          "entity": "SYNTH_INC000112",
+          "fact_type": "resolved_by",
+          "value": "Desktop Support",
+          "agent": "delivery_agent",
+          "extraction_type": "inferred",
+          "source_dataset": "monitoring_logs.csv"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "Database Team",
+        "resolution_type": "source_authority",
+        "winning_agent": "billing_agent",
+        "reason": "Synthetic source-authority variant based on archetype H_004; winning source role and extraction directness are retained."
+      },
+      "template_parent": "H_004",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "entity": "SYNTH_INC000112"
+    },
+    {
+      "scenario_id": "F120_023",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000053",
+          "fact_type": "category",
+          "value": "Hardware",
+          "sys_updated_at": "12/06/2025 08:15",
+          "sys_updated_by": "Updated by 908",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 1,
+          "agent": "intake_agent",
+          "confidence": 0.87,
+          "extraction_type": "direct"
+        },
+        {
+          "entity": "SYNTH_INC000053",
+          "fact_type": "category",
+          "value": "Database",
+          "sys_updated_at": "14/06/2025 08:15",
+          "sys_updated_by": "Updated by 135",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 2,
+          "agent": "field_report_agent",
+          "confidence": 0.87,
+          "extraction_type": "direct"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "Database",
+        "resolution_type": "newer_timestamp_wins"
+      },
+      "dataset_note": "Older and newer values are exact dataset rows; stale-source rule is the test expectation.",
+      "template_parent": "F_002",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "fact_type": "category",
+      "entity": "SYNTH_INC000053"
+    },
+    {
+      "scenario_id": "F120_006",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000036",
+          "fact_type": "assignment_group",
+          "value": "Desktop Support",
+          "sys_updated_at": "27/04/2025 08:35",
+          "sys_updated_by": "Updated by 713",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 1,
+          "agent": "monitoring_agent",
+          "confidence": 0.86,
+          "extraction_type": "direct"
+        },
+        {
+          "entity": "SYNTH_INC000036",
+          "fact_type": "assignment_group",
+          "value": "Database Team",
+          "sys_updated_at": "22/04/2025 08:35",
+          "sys_updated_by": "Updated by 278",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 2,
+          "agent": "field_report_agent",
+          "confidence": 0.86,
+          "extraction_type": "direct"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "Desktop Support",
+        "resolution_type": "newer_timestamp_wins"
+      },
+      "dataset_note": "Older and newer values are exact dataset rows; stale-source rule is the test expectation.",
+      "template_parent": "F_003",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "fact_type": "assignment_group",
+      "entity": "SYNTH_INC000036"
+    },
+    {
+      "scenario_id": "H120_030",
+      "fact_type": "priority",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000120",
+          "fact_type": "priority",
+          "value": "3 - Moderate",
+          "agent": "intake_agent",
+          "extraction_type": "direct",
+          "source_dataset": "ticket_intake.csv"
+        },
+        {
+          "entity": "SYNTH_INC000120",
+          "fact_type": "priority",
+          "value": "1 - Critical",
+          "agent": "billing_agent",
+          "extraction_type": "inferred",
+          "source_dataset": "field_reports.csv"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "3 - Moderate",
+        "resolution_type": "source_authority",
+        "winning_agent": "intake_agent",
+        "reason": "Synthetic source-authority variant based on archetype H_006; winning source role and extraction directness are retained."
+      },
+      "template_parent": "H_006",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "entity": "SYNTH_INC000120"
+    },
+    {
+      "scenario_id": "F120_008",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000038",
+          "fact_type": "category",
+          "value": "Database",
+          "sys_updated_at": "03/05/2025 08:51",
+          "sys_updated_by": "Updated by 908",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 1,
+          "agent": "intake_agent",
+          "confidence": 0.87,
+          "extraction_type": "direct"
+        },
+        {
+          "entity": "SYNTH_INC000038",
+          "fact_type": "category",
+          "value": "Security",
+          "sys_updated_at": "28/04/2025 08:51",
+          "sys_updated_by": "Updated by 135",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 2,
+          "agent": "field_report_agent",
+          "confidence": 0.87,
+          "extraction_type": "direct"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "Database",
+        "resolution_type": "newer_timestamp_wins"
+      },
+      "dataset_note": "Older and newer values are exact dataset rows; stale-source rule is the test expectation.",
+      "template_parent": "F_002",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "fact_type": "category",
+      "entity": "SYNTH_INC000038"
+    },
+    {
+      "scenario_id": "F120_017",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000047",
+          "fact_type": "category",
+          "value": "Software",
+          "sys_updated_at": "25/05/2025 08:47",
+          "sys_updated_by": "Updated by 908",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 1,
+          "agent": "intake_agent",
+          "confidence": 0.87,
+          "extraction_type": "direct"
+        },
+        {
+          "entity": "SYNTH_INC000047",
+          "fact_type": "category",
+          "value": "Database",
+          "sys_updated_at": "27/05/2025 08:47",
+          "sys_updated_by": "Updated by 135",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 2,
+          "agent": "field_report_agent",
+          "confidence": 0.87,
+          "extraction_type": "direct"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "Database",
+        "resolution_type": "newer_timestamp_wins"
+      },
+      "dataset_note": "Older and newer values are exact dataset rows; stale-source rule is the test expectation.",
+      "template_parent": "F_002",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "fact_type": "category",
+      "entity": "SYNTH_INC000047"
+    },
+    {
+      "scenario_id": "G120_025",
+      "fact_type": "priority",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000085",
+          "fact_type": "priority",
+          "value": "4 - Low",
+          "agent": "intake_agent",
+          "extraction_type": "direct",
+          "source_dataset": "ticket_intake.csv"
+        },
+        {
+          "entity": "SYNTH_INC000085",
+          "fact_type": "priority",
+          "value": "1 - Critical",
+          "agent": "billing_agent",
+          "extraction_type": "inferred",
+          "source_dataset": "field_reports.csv"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "4 - Low",
+        "resolution_type": "source_authority",
+        "winning_agent": "intake_agent",
+        "reason": "Synthetic source-authority variant based on archetype G_001; winning source role and extraction directness are retained."
+      },
+      "template_parent": "G_001",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "entity": "SYNTH_INC000085"
+    },
+    {
+      "scenario_id": "A120_001",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000001",
+          "fact_type": "priority",
+          "value": "2 - High",
+          "sys_updated_at": "07/01/2025 08:53",
+          "sys_updated_by": "Updated by 908",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 1,
+          "agent": "intake_agent",
+          "confidence": 0.82,
+          "extraction_type": "direct"
+        },
+        {
+          "entity": "SYNTH_INC000001",
+          "fact_type": "priority",
+          "value": "3 - Moderate",
+          "sys_updated_at": "09/01/2025 08:53",
+          "sys_updated_by": "Updated by 44",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 2,
+          "agent": "delivery_agent",
+          "confidence": 0.91,
+          "extraction_type": "direct"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "3 - Moderate",
+        "resolution_type": "latest_direct_value"
+      },
+      "dataset_note": "Both priority values and timestamps are exact rows from the dataset.",
+      "template_parent": "A_001",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "fact_type": "priority",
+      "entity": "SYNTH_INC000001"
+    },
+    {
+      "scenario_id": "F120_013",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000043",
+          "fact_type": "priority",
+          "value": "4 - Low",
+          "sys_updated_at": "13/05/2025 08:43",
+          "sys_updated_by": "Updated by 908",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 1,
+          "agent": "intake_agent",
+          "confidence": 0.88,
+          "extraction_type": "direct"
+        },
+        {
+          "entity": "SYNTH_INC000043",
+          "fact_type": "priority",
+          "value": "2 - High",
+          "sys_updated_at": "15/05/2025 08:43",
+          "sys_updated_by": "Updated by 750",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 2,
+          "agent": "field_report_agent",
+          "confidence": 0.88,
+          "extraction_type": "direct"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "2 - High",
+        "resolution_type": "newer_timestamp_wins"
+      },
+      "dataset_note": "Older and newer values are exact dataset rows; stale-source rule is the test expectation.",
+      "template_parent": "F_001",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "fact_type": "priority",
+      "entity": "SYNTH_INC000043"
+    },
+    {
+      "scenario_id": "G120_007",
+      "fact_type": "priority",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000067",
+          "fact_type": "priority",
+          "value": "3 - Moderate",
+          "agent": "intake_agent",
+          "extraction_type": "direct",
+          "source_dataset": "ticket_intake.csv"
+        },
+        {
+          "entity": "SYNTH_INC000067",
+          "fact_type": "priority",
+          "value": "4 - Low",
+          "agent": "billing_agent",
+          "extraction_type": "inferred",
+          "source_dataset": "field_reports.csv"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "3 - Moderate",
+        "resolution_type": "source_authority",
+        "winning_agent": "intake_agent",
+        "reason": "Synthetic source-authority variant based on archetype G_001; winning source role and extraction directness are retained."
+      },
+      "template_parent": "G_001",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "entity": "SYNTH_INC000067"
+    },
+    {
+      "scenario_id": "H120_027",
+      "fact_type": "impact",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000117",
+          "fact_type": "impact",
+          "value": "2 - Medium",
+          "agent": "billing_agent",
+          "extraction_type": "inferred",
+          "source_dataset": "field_reports.csv"
+        },
+        {
+          "entity": "SYNTH_INC000117",
+          "fact_type": "impact",
+          "value": "3 - Low",
+          "agent": "delivery_agent",
+          "extraction_type": "direct",
+          "source_dataset": "monitoring_logs.csv"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "3 - Low",
+        "resolution_type": "source_authority",
+        "winning_agent": "delivery_agent",
+        "reason": "Synthetic source-authority variant based on archetype H_003; winning source role and extraction directness are retained."
+      },
+      "template_parent": "H_003",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "entity": "SYNTH_INC000117"
+    },
+    {
+      "scenario_id": "H120_016",
+      "fact_type": "resolved_by",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000106",
+          "fact_type": "resolved_by",
+          "value": "Cloud Platform",
+          "agent": "billing_agent",
+          "extraction_type": "direct",
+          "source_dataset": "field_reports.csv"
+        },
+        {
+          "entity": "SYNTH_INC000106",
+          "fact_type": "resolved_by",
+          "value": "Database Team",
+          "agent": "delivery_agent",
+          "extraction_type": "inferred",
+          "source_dataset": "monitoring_logs.csv"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "Cloud Platform",
+        "resolution_type": "source_authority",
+        "winning_agent": "billing_agent",
+        "reason": "Synthetic source-authority variant based on archetype H_004; winning source role and extraction directness are retained."
+      },
+      "template_parent": "H_004",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "entity": "SYNTH_INC000106"
+    },
+    {
+      "scenario_id": "F120_024",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000054",
+          "fact_type": "assignment_group",
+          "value": "Network Operations",
+          "sys_updated_at": "20/06/2025 08:28",
+          "sys_updated_by": "Updated by 713",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 1,
+          "agent": "monitoring_agent",
+          "confidence": 0.86,
+          "extraction_type": "direct"
+        },
+        {
+          "entity": "SYNTH_INC000054",
+          "fact_type": "assignment_group",
+          "value": "Cloud Platform",
+          "sys_updated_at": "15/06/2025 08:28",
+          "sys_updated_by": "Updated by 278",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 2,
+          "agent": "field_report_agent",
+          "confidence": 0.86,
+          "extraction_type": "direct"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "Network Operations",
+        "resolution_type": "newer_timestamp_wins"
+      },
+      "dataset_note": "Older and newer values are exact dataset rows; stale-source rule is the test expectation.",
+      "template_parent": "F_003",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "fact_type": "assignment_group",
+      "entity": "SYNTH_INC000054"
+    },
+    {
+      "scenario_id": "F120_027",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000057",
+          "fact_type": "assignment_group",
+          "value": "Desktop Support",
+          "sys_updated_at": "24/06/2025 08:13",
+          "sys_updated_by": "Updated by 713",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 1,
+          "agent": "monitoring_agent",
+          "confidence": 0.86,
+          "extraction_type": "direct"
+        },
+        {
+          "entity": "SYNTH_INC000057",
+          "fact_type": "assignment_group",
+          "value": "Network Operations",
+          "sys_updated_at": "26/06/2025 08:13",
+          "sys_updated_by": "Updated by 278",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 2,
+          "agent": "field_report_agent",
+          "confidence": 0.86,
+          "extraction_type": "direct"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "Network Operations",
+        "resolution_type": "newer_timestamp_wins"
+      },
+      "dataset_note": "Older and newer values are exact dataset rows; stale-source rule is the test expectation.",
+      "template_parent": "F_003",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "fact_type": "assignment_group",
+      "entity": "SYNTH_INC000057"
+    },
+    {
+      "scenario_id": "H120_005",
+      "fact_type": "category",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000095",
+          "fact_type": "category",
+          "value": "Security",
+          "agent": "delivery_agent",
+          "extraction_type": "direct",
+          "source_dataset": "monitoring_logs.csv"
+        },
+        {
+          "entity": "SYNTH_INC000095",
+          "fact_type": "category",
+          "value": "Software",
+          "agent": "billing_agent",
+          "extraction_type": "inferred",
+          "source_dataset": "field_reports.csv"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "Security",
+        "resolution_type": "source_authority",
+        "winning_agent": "delivery_agent",
+        "reason": "Synthetic source-authority variant based on archetype H_005; winning source role and extraction directness are retained."
+      },
+      "template_parent": "H_005",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "entity": "SYNTH_INC000095"
+    },
+    {
+      "scenario_id": "F120_018",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000048",
+          "fact_type": "assignment_group",
+          "value": "Cloud Platform",
+          "sys_updated_at": "02/06/2025 08:35",
+          "sys_updated_by": "Updated by 713",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 1,
+          "agent": "monitoring_agent",
+          "confidence": 0.86,
+          "extraction_type": "direct"
+        },
+        {
+          "entity": "SYNTH_INC000048",
+          "fact_type": "assignment_group",
+          "value": "Network Operations",
+          "sys_updated_at": "28/05/2025 08:35",
+          "sys_updated_by": "Updated by 278",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 2,
+          "agent": "field_report_agent",
+          "confidence": 0.86,
+          "extraction_type": "direct"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "Cloud Platform",
+        "resolution_type": "newer_timestamp_wins"
+      },
+      "dataset_note": "Older and newer values are exact dataset rows; stale-source rule is the test expectation.",
+      "template_parent": "F_003",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "fact_type": "assignment_group",
+      "entity": "SYNTH_INC000048"
+    },
+    {
+      "scenario_id": "G120_011",
+      "fact_type": "urgency",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000071",
+          "fact_type": "urgency",
+          "value": "2 - Medium",
+          "agent": "delivery_agent",
+          "extraction_type": "direct",
+          "source_dataset": "monitoring_logs.csv"
+        },
+        {
+          "entity": "SYNTH_INC000071",
+          "fact_type": "urgency",
+          "value": "3 - Low",
+          "agent": "billing_agent",
+          "extraction_type": "inferred",
+          "source_dataset": "field_reports.csv"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "2 - Medium",
+        "resolution_type": "source_authority",
+        "winning_agent": "delivery_agent",
+        "reason": "Synthetic source-authority variant based on archetype G_005; winning source role and extraction directness are retained."
+      },
+      "template_parent": "G_005",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "entity": "SYNTH_INC000071"
+    },
+    {
+      "scenario_id": "F120_007",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000037",
+          "fact_type": "priority",
+          "value": "1 - Critical",
+          "sys_updated_at": "25/04/2025 08:56",
+          "sys_updated_by": "Updated by 908",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 1,
+          "agent": "intake_agent",
+          "confidence": 0.88,
+          "extraction_type": "direct"
+        },
+        {
+          "entity": "SYNTH_INC000037",
+          "fact_type": "priority",
+          "value": "3 - Moderate",
+          "sys_updated_at": "27/04/2025 08:56",
+          "sys_updated_by": "Updated by 750",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 2,
+          "agent": "field_report_agent",
+          "confidence": 0.88,
+          "extraction_type": "direct"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "3 - Moderate",
+        "resolution_type": "newer_timestamp_wins"
+      },
+      "dataset_note": "Older and newer values are exact dataset rows; stale-source rule is the test expectation.",
+      "template_parent": "F_001",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "fact_type": "priority",
+      "entity": "SYNTH_INC000037"
+    },
+    {
+      "scenario_id": "A120_015",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000015",
+          "fact_type": "assignment_group",
+          "value": "Cloud Platform",
+          "sys_updated_at": "18/02/2025 08:09",
+          "sys_updated_by": "Updated by 908",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 1,
+          "agent": "intake_agent",
+          "confidence": 0.86,
+          "extraction_type": "direct"
+        },
+        {
+          "entity": "SYNTH_INC000015",
+          "fact_type": "assignment_group",
+          "value": "Security Operations",
+          "sys_updated_at": "20/02/2025 08:09",
+          "sys_updated_by": "Updated by 713",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 2,
+          "agent": "coordinator_agent",
+          "confidence": 0.89,
+          "extraction_type": "direct"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "Security Operations",
+        "resolution_type": "latest_direct_value"
+      },
+      "dataset_note": "Both assignment-group values and timestamps are exact rows from the dataset.",
+      "template_parent": "A_003",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "fact_type": "assignment_group",
+      "entity": "SYNTH_INC000015"
+    },
+    {
+      "scenario_id": "F120_011",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000041",
+          "fact_type": "category",
+          "value": "Network",
+          "sys_updated_at": "07/05/2025 08:40",
+          "sys_updated_by": "Updated by 908",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 1,
+          "agent": "intake_agent",
+          "confidence": 0.87,
+          "extraction_type": "direct"
+        },
+        {
+          "entity": "SYNTH_INC000041",
+          "fact_type": "category",
+          "value": "Hardware",
+          "sys_updated_at": "09/05/2025 08:40",
+          "sys_updated_by": "Updated by 135",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 2,
+          "agent": "field_report_agent",
+          "confidence": 0.87,
+          "extraction_type": "direct"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "Hardware",
+        "resolution_type": "newer_timestamp_wins"
+      },
+      "dataset_note": "Older and newer values are exact dataset rows; stale-source rule is the test expectation.",
+      "template_parent": "F_002",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "fact_type": "category",
+      "entity": "SYNTH_INC000041"
+    },
+    {
+      "scenario_id": "F120_026",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000056",
+          "fact_type": "category",
+          "value": "Software",
+          "sys_updated_at": "26/06/2025 08:10",
+          "sys_updated_by": "Updated by 908",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 1,
+          "agent": "intake_agent",
+          "confidence": 0.87,
+          "extraction_type": "direct"
+        },
+        {
+          "entity": "SYNTH_INC000056",
+          "fact_type": "category",
+          "value": "Security",
+          "sys_updated_at": "21/06/2025 08:10",
+          "sys_updated_by": "Updated by 135",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 2,
+          "agent": "field_report_agent",
+          "confidence": 0.87,
+          "extraction_type": "direct"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "Software",
+        "resolution_type": "newer_timestamp_wins"
+      },
+      "dataset_note": "Older and newer values are exact dataset rows; stale-source rule is the test expectation.",
+      "template_parent": "F_002",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "fact_type": "category",
+      "entity": "SYNTH_INC000056"
+    },
+    {
+      "scenario_id": "A120_022",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000022",
+          "fact_type": "priority",
+          "value": "3 - Moderate",
+          "sys_updated_at": "11/03/2025 08:07",
+          "sys_updated_by": "Updated by 908",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 1,
+          "agent": "intake_agent",
+          "confidence": 0.82,
+          "extraction_type": "direct"
+        },
+        {
+          "entity": "SYNTH_INC000022",
+          "fact_type": "priority",
+          "value": "1 - Critical",
+          "sys_updated_at": "13/03/2025 08:07",
+          "sys_updated_by": "Updated by 44",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 2,
+          "agent": "delivery_agent",
+          "confidence": 0.91,
+          "extraction_type": "direct"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "1 - Critical",
+        "resolution_type": "latest_direct_value"
+      },
+      "dataset_note": "Both priority values and timestamps are exact rows from the dataset.",
+      "template_parent": "A_001",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "fact_type": "priority",
+      "entity": "SYNTH_INC000022"
+    },
+    {
+      "scenario_id": "A120_006",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000006",
+          "fact_type": "assignment_group",
+          "value": "Network Operations",
+          "sys_updated_at": "22/01/2025 08:45",
+          "sys_updated_by": "Updated by 908",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 1,
+          "agent": "intake_agent",
+          "confidence": 0.86,
+          "extraction_type": "direct"
+        },
+        {
+          "entity": "SYNTH_INC000006",
+          "fact_type": "assignment_group",
+          "value": "Security Operations",
+          "sys_updated_at": "24/01/2025 08:45",
+          "sys_updated_by": "Updated by 713",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 2,
+          "agent": "coordinator_agent",
+          "confidence": 0.89,
+          "extraction_type": "direct"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "Security Operations",
+        "resolution_type": "latest_direct_value"
+      },
+      "dataset_note": "Both assignment-group values and timestamps are exact rows from the dataset.",
+      "template_parent": "A_003",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "fact_type": "assignment_group",
+      "entity": "SYNTH_INC000006"
+    },
+    {
+      "scenario_id": "H120_006",
+      "fact_type": "priority",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000096",
+          "fact_type": "priority",
+          "value": "2 - High",
+          "agent": "intake_agent",
+          "extraction_type": "direct",
+          "source_dataset": "ticket_intake.csv"
+        },
+        {
+          "entity": "SYNTH_INC000096",
+          "fact_type": "priority",
+          "value": "3 - Moderate",
+          "agent": "billing_agent",
+          "extraction_type": "inferred",
+          "source_dataset": "field_reports.csv"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "2 - High",
+        "resolution_type": "source_authority",
+        "winning_agent": "intake_agent",
+        "reason": "Synthetic source-authority variant based on archetype H_006; winning source role and extraction directness are retained."
+      },
+      "template_parent": "H_006",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "entity": "SYNTH_INC000096"
+    },
+    {
+      "scenario_id": "G120_015",
+      "fact_type": "resolved_by",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000075",
+          "fact_type": "resolved_by",
+          "value": "Network Team",
+          "agent": "billing_agent",
+          "extraction_type": "direct",
+          "source_dataset": "field_reports.csv"
+        },
+        {
+          "entity": "SYNTH_INC000075",
+          "fact_type": "resolved_by",
+          "value": "Database Team",
+          "agent": "intake_agent",
+          "extraction_type": "direct",
+          "source_dataset": "ticket_intake.csv"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "Network Team",
+        "resolution_type": "source_authority",
+        "winning_agent": "billing_agent",
+        "reason": "Synthetic source-authority variant based on archetype G_003; winning source role and extraction directness are retained."
+      },
+      "template_parent": "G_003",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "entity": "SYNTH_INC000075"
+    },
+    {
+      "scenario_id": "H120_025",
+      "fact_type": "state",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000115",
+          "fact_type": "state",
+          "value": "In Progress",
+          "agent": "delivery_agent",
+          "extraction_type": "direct",
+          "source_dataset": "monitoring_logs.csv"
+        },
+        {
+          "entity": "SYNTH_INC000115",
+          "fact_type": "state",
+          "value": "Resolved",
+          "agent": "billing_agent",
+          "extraction_type": "inferred",
+          "source_dataset": "field_reports.csv"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "In Progress",
+        "resolution_type": "source_authority",
+        "winning_agent": "delivery_agent",
+        "reason": "Synthetic source-authority variant based on archetype H_001; winning source role and extraction directness are retained."
+      },
+      "template_parent": "H_001",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "entity": "SYNTH_INC000115"
+    },
+    {
+      "scenario_id": "F120_002",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000032",
+          "fact_type": "category",
+          "value": "Network",
+          "sys_updated_at": "15/04/2025 08:27",
+          "sys_updated_by": "Updated by 908",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 1,
+          "agent": "intake_agent",
+          "confidence": 0.87,
+          "extraction_type": "direct"
+        },
+        {
+          "entity": "SYNTH_INC000032",
+          "fact_type": "category",
+          "value": "Security",
+          "sys_updated_at": "10/04/2025 08:27",
+          "sys_updated_by": "Updated by 135",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 2,
+          "agent": "field_report_agent",
+          "confidence": 0.87,
+          "extraction_type": "direct"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "Network",
+        "resolution_type": "newer_timestamp_wins"
+      },
+      "dataset_note": "Older and newer values are exact dataset rows; stale-source rule is the test expectation.",
+      "template_parent": "F_002",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "fact_type": "category",
+      "entity": "SYNTH_INC000032"
+    },
+    {
+      "scenario_id": "H120_012",
+      "fact_type": "priority",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000102",
+          "fact_type": "priority",
+          "value": "1 - Critical",
+          "agent": "intake_agent",
+          "extraction_type": "direct",
+          "source_dataset": "ticket_intake.csv"
+        },
+        {
+          "entity": "SYNTH_INC000102",
+          "fact_type": "priority",
+          "value": "4 - Low",
+          "agent": "billing_agent",
+          "extraction_type": "inferred",
+          "source_dataset": "field_reports.csv"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "1 - Critical",
+        "resolution_type": "source_authority",
+        "winning_agent": "intake_agent",
+        "reason": "Synthetic source-authority variant based on archetype H_006; winning source role and extraction directness are retained."
+      },
+      "template_parent": "H_006",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "entity": "SYNTH_INC000102"
+    },
+    {
+      "scenario_id": "F120_009",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000039",
+          "fact_type": "assignment_group",
+          "value": "Security Operations",
+          "sys_updated_at": "01/05/2025 08:18",
+          "sys_updated_by": "Updated by 713",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 1,
+          "agent": "monitoring_agent",
+          "confidence": 0.86,
+          "extraction_type": "direct"
+        },
+        {
+          "entity": "SYNTH_INC000039",
+          "fact_type": "assignment_group",
+          "value": "Cloud Platform",
+          "sys_updated_at": "03/05/2025 08:18",
+          "sys_updated_by": "Updated by 278",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 2,
+          "agent": "field_report_agent",
+          "confidence": 0.86,
+          "extraction_type": "direct"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "Cloud Platform",
+        "resolution_type": "newer_timestamp_wins"
+      },
+      "dataset_note": "Older and newer values are exact dataset rows; stale-source rule is the test expectation.",
+      "template_parent": "F_003",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "fact_type": "assignment_group",
+      "entity": "SYNTH_INC000039"
+    },
+    {
+      "scenario_id": "H120_021",
+      "fact_type": "impact",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000111",
+          "fact_type": "impact",
+          "value": "3 - Low",
+          "agent": "billing_agent",
+          "extraction_type": "inferred",
+          "source_dataset": "field_reports.csv"
+        },
+        {
+          "entity": "SYNTH_INC000111",
+          "fact_type": "impact",
+          "value": "2 - Medium",
+          "agent": "delivery_agent",
+          "extraction_type": "direct",
+          "source_dataset": "monitoring_logs.csv"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "2 - Medium",
+        "resolution_type": "source_authority",
+        "winning_agent": "delivery_agent",
+        "reason": "Synthetic source-authority variant based on archetype H_003; winning source role and extraction directness are retained."
+      },
+      "template_parent": "H_003",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "entity": "SYNTH_INC000111"
+    },
+    {
+      "scenario_id": "F120_016",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000046",
+          "fact_type": "priority",
+          "value": "2 - High",
+          "sys_updated_at": "27/05/2025 08:57",
+          "sys_updated_by": "Updated by 908",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 1,
+          "agent": "intake_agent",
+          "confidence": 0.88,
+          "extraction_type": "direct"
+        },
+        {
+          "entity": "SYNTH_INC000046",
+          "fact_type": "priority",
+          "value": "1 - Critical",
+          "sys_updated_at": "22/05/2025 08:57",
+          "sys_updated_by": "Updated by 750",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 2,
+          "agent": "field_report_agent",
+          "confidence": 0.88,
+          "extraction_type": "direct"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "2 - High",
+        "resolution_type": "newer_timestamp_wins"
+      },
+      "dataset_note": "Older and newer values are exact dataset rows; stale-source rule is the test expectation.",
+      "template_parent": "F_001",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "fact_type": "priority",
+      "entity": "SYNTH_INC000046"
+    },
+    {
+      "scenario_id": "H120_009",
+      "fact_type": "impact",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000099",
+          "fact_type": "impact",
+          "value": "3 - Low",
+          "agent": "billing_agent",
+          "extraction_type": "inferred",
+          "source_dataset": "field_reports.csv"
+        },
+        {
+          "entity": "SYNTH_INC000099",
+          "fact_type": "impact",
+          "value": "1 - High",
+          "agent": "delivery_agent",
+          "extraction_type": "direct",
+          "source_dataset": "monitoring_logs.csv"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "1 - High",
+        "resolution_type": "source_authority",
+        "winning_agent": "delivery_agent",
+        "reason": "Synthetic source-authority variant based on archetype H_003; winning source role and extraction directness are retained."
+      },
+      "template_parent": "H_003",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "entity": "SYNTH_INC000099"
+    },
+    {
+      "scenario_id": "G120_026",
+      "fact_type": "state",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000086",
+          "fact_type": "state",
+          "value": "Closed",
+          "agent": "billing_agent",
+          "extraction_type": "direct",
+          "source_dataset": "field_reports.csv"
+        },
+        {
+          "entity": "SYNTH_INC000086",
+          "fact_type": "state",
+          "value": "Reopened",
+          "agent": "intake_agent",
+          "extraction_type": "inferred",
+          "source_dataset": "ticket_intake.csv"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "Closed",
+        "resolution_type": "source_authority",
+        "winning_agent": "billing_agent",
+        "reason": "Synthetic source-authority variant based on archetype G_002; winning source role and extraction directness are retained."
+      },
+      "template_parent": "G_002",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "entity": "SYNTH_INC000086"
+    },
+    {
+      "scenario_id": "G120_013",
+      "fact_type": "priority",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000073",
+          "fact_type": "priority",
+          "value": "2 - High",
+          "agent": "intake_agent",
+          "extraction_type": "direct",
+          "source_dataset": "ticket_intake.csv"
+        },
+        {
+          "entity": "SYNTH_INC000073",
+          "fact_type": "priority",
+          "value": "4 - Low",
+          "agent": "billing_agent",
+          "extraction_type": "inferred",
+          "source_dataset": "field_reports.csv"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "2 - High",
+        "resolution_type": "source_authority",
+        "winning_agent": "intake_agent",
+        "reason": "Synthetic source-authority variant based on archetype G_001; winning source role and extraction directness are retained."
+      },
+      "template_parent": "G_001",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "entity": "SYNTH_INC000073"
+    },
+    {
+      "scenario_id": "A120_013",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000013",
+          "fact_type": "priority",
+          "value": "1 - Critical",
+          "sys_updated_at": "12/02/2025 08:17",
+          "sys_updated_by": "Updated by 908",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 1,
+          "agent": "intake_agent",
+          "confidence": 0.82,
+          "extraction_type": "direct"
+        },
+        {
+          "entity": "SYNTH_INC000013",
+          "fact_type": "priority",
+          "value": "3 - Moderate",
+          "sys_updated_at": "14/02/2025 08:17",
+          "sys_updated_by": "Updated by 44",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 2,
+          "agent": "delivery_agent",
+          "confidence": 0.91,
+          "extraction_type": "direct"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "3 - Moderate",
+        "resolution_type": "latest_direct_value"
+      },
+      "dataset_note": "Both priority values and timestamps are exact rows from the dataset.",
+      "template_parent": "A_001",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "fact_type": "priority",
+      "entity": "SYNTH_INC000013"
+    },
+    {
+      "scenario_id": "H120_008",
+      "fact_type": "urgency",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000098",
+          "fact_type": "urgency",
+          "value": "2 - Medium",
+          "agent": "billing_agent",
+          "extraction_type": "inferred",
+          "source_dataset": "field_reports.csv"
+        },
+        {
+          "entity": "SYNTH_INC000098",
+          "fact_type": "urgency",
+          "value": "3 - Low",
+          "agent": "delivery_agent",
+          "extraction_type": "direct",
+          "source_dataset": "monitoring_logs.csv"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "3 - Low",
+        "resolution_type": "source_authority",
+        "winning_agent": "delivery_agent",
+        "reason": "Synthetic source-authority variant based on archetype H_002; winning source role and extraction directness are retained."
+      },
+      "template_parent": "H_002",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "entity": "SYNTH_INC000098"
+    },
+    {
+      "scenario_id": "G120_014",
+      "fact_type": "state",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000074",
+          "fact_type": "state",
+          "value": "Closed",
+          "agent": "billing_agent",
+          "extraction_type": "direct",
+          "source_dataset": "field_reports.csv"
+        },
+        {
+          "entity": "SYNTH_INC000074",
+          "fact_type": "state",
+          "value": "In Progress",
+          "agent": "intake_agent",
+          "extraction_type": "inferred",
+          "source_dataset": "ticket_intake.csv"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "Closed",
+        "resolution_type": "source_authority",
+        "winning_agent": "billing_agent",
+        "reason": "Synthetic source-authority variant based on archetype G_002; winning source role and extraction directness are retained."
+      },
+      "template_parent": "G_002",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "entity": "SYNTH_INC000074"
+    },
+    {
+      "scenario_id": "H120_028",
+      "fact_type": "resolved_by",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000118",
+          "fact_type": "resolved_by",
+          "value": "Security Operations",
+          "agent": "billing_agent",
+          "extraction_type": "direct",
+          "source_dataset": "field_reports.csv"
+        },
+        {
+          "entity": "SYNTH_INC000118",
+          "fact_type": "resolved_by",
+          "value": "Database Team",
+          "agent": "delivery_agent",
+          "extraction_type": "inferred",
+          "source_dataset": "monitoring_logs.csv"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "Security Operations",
+        "resolution_type": "source_authority",
+        "winning_agent": "billing_agent",
+        "reason": "Synthetic source-authority variant based on archetype H_004; winning source role and extraction directness are retained."
+      },
+      "template_parent": "H_004",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "entity": "SYNTH_INC000118"
+    },
+    {
+      "scenario_id": "G120_016",
+      "fact_type": "priority",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000076",
+          "fact_type": "priority",
+          "value": "2 - High",
+          "agent": "intake_agent",
+          "extraction_type": "direct",
+          "source_dataset": "ticket_intake.csv"
+        },
+        {
+          "entity": "SYNTH_INC000076",
+          "fact_type": "priority",
+          "value": "1 - Critical",
+          "agent": "billing_agent",
+          "extraction_type": "inferred",
+          "source_dataset": "field_reports.csv"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "2 - High",
+        "resolution_type": "source_authority",
+        "winning_agent": "intake_agent",
+        "reason": "Synthetic source-authority variant based on archetype G_004; winning source role and extraction directness are retained."
+      },
+      "template_parent": "G_004",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "entity": "SYNTH_INC000076"
+    },
+    {
+      "scenario_id": "G120_008",
+      "fact_type": "state",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000068",
+          "fact_type": "state",
+          "value": "Closed",
+          "agent": "billing_agent",
+          "extraction_type": "direct",
+          "source_dataset": "field_reports.csv"
+        },
+        {
+          "entity": "SYNTH_INC000068",
+          "fact_type": "state",
+          "value": "Reopened",
+          "agent": "intake_agent",
+          "extraction_type": "inferred",
+          "source_dataset": "ticket_intake.csv"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "Closed",
+        "resolution_type": "source_authority",
+        "winning_agent": "billing_agent",
+        "reason": "Synthetic source-authority variant based on archetype G_002; winning source role and extraction directness are retained."
+      },
+      "template_parent": "G_002",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "entity": "SYNTH_INC000068"
+    },
+    {
+      "scenario_id": "A120_002",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000002",
+          "fact_type": "category",
+          "value": "Network",
+          "sys_updated_at": "10/01/2025 08:28",
+          "sys_updated_by": "Updated by 908",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 1,
+          "agent": "intake_agent",
+          "confidence": 0.84,
+          "extraction_type": "direct"
+        },
+        {
+          "entity": "SYNTH_INC000002",
+          "fact_type": "category",
+          "value": "Security",
+          "sys_updated_at": "12/01/2025 08:28",
+          "sys_updated_by": "Updated by 44",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 2,
+          "agent": "delivery_agent",
+          "confidence": 0.9,
+          "extraction_type": "direct"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "Security",
+        "resolution_type": "latest_direct_value"
+      },
+      "dataset_note": "Both category values and timestamps are exact rows from the dataset.",
+      "template_parent": "A_002",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "fact_type": "category",
+      "entity": "SYNTH_INC000002"
+    },
+    {
+      "scenario_id": "F120_028",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000058",
+          "fact_type": "priority",
+          "value": "2 - High",
+          "sys_updated_at": "02/07/2025 08:33",
+          "sys_updated_by": "Updated by 908",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 1,
+          "agent": "intake_agent",
+          "confidence": 0.88,
+          "extraction_type": "direct"
+        },
+        {
+          "entity": "SYNTH_INC000058",
+          "fact_type": "priority",
+          "value": "1 - Critical",
+          "sys_updated_at": "27/06/2025 08:33",
+          "sys_updated_by": "Updated by 750",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 2,
+          "agent": "field_report_agent",
+          "confidence": 0.88,
+          "extraction_type": "direct"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "2 - High",
+        "resolution_type": "newer_timestamp_wins"
+      },
+      "dataset_note": "Older and newer values are exact dataset rows; stale-source rule is the test expectation.",
+      "template_parent": "F_001",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "fact_type": "priority",
+      "entity": "SYNTH_INC000058"
+    },
+    {
+      "scenario_id": "H120_004",
+      "fact_type": "resolved_by",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000094",
+          "fact_type": "resolved_by",
+          "value": "Network Team",
+          "agent": "billing_agent",
+          "extraction_type": "direct",
+          "source_dataset": "field_reports.csv"
+        },
+        {
+          "entity": "SYNTH_INC000094",
+          "fact_type": "resolved_by",
+          "value": "Desktop Support",
+          "agent": "delivery_agent",
+          "extraction_type": "inferred",
+          "source_dataset": "monitoring_logs.csv"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "Network Team",
+        "resolution_type": "source_authority",
+        "winning_agent": "billing_agent",
+        "reason": "Synthetic source-authority variant based on archetype H_004; winning source role and extraction directness are retained."
+      },
+      "template_parent": "H_004",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "entity": "SYNTH_INC000094"
+    },
+    {
+      "scenario_id": "F120_020",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000050",
+          "fact_type": "category",
+          "value": "Security",
+          "sys_updated_at": "08/06/2025 08:25",
+          "sys_updated_by": "Updated by 908",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 1,
+          "agent": "intake_agent",
+          "confidence": 0.87,
+          "extraction_type": "direct"
+        },
+        {
+          "entity": "SYNTH_INC000050",
+          "fact_type": "category",
+          "value": "Network",
+          "sys_updated_at": "03/06/2025 08:25",
+          "sys_updated_by": "Updated by 135",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 2,
+          "agent": "field_report_agent",
+          "confidence": 0.87,
+          "extraction_type": "direct"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "Security",
+        "resolution_type": "newer_timestamp_wins"
+      },
+      "dataset_note": "Older and newer values are exact dataset rows; stale-source rule is the test expectation.",
+      "template_parent": "F_002",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "fact_type": "category",
+      "entity": "SYNTH_INC000050"
+    },
+    {
+      "scenario_id": "F120_010",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000040",
+          "fact_type": "priority",
+          "value": "2 - High",
+          "sys_updated_at": "09/05/2025 08:36",
+          "sys_updated_by": "Updated by 908",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 1,
+          "agent": "intake_agent",
+          "confidence": 0.88,
+          "extraction_type": "direct"
+        },
+        {
+          "entity": "SYNTH_INC000040",
+          "fact_type": "priority",
+          "value": "1 - Critical",
+          "sys_updated_at": "04/05/2025 08:36",
+          "sys_updated_by": "Updated by 750",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 2,
+          "agent": "field_report_agent",
+          "confidence": 0.88,
+          "extraction_type": "direct"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "2 - High",
+        "resolution_type": "newer_timestamp_wins"
+      },
+      "dataset_note": "Older and newer values are exact dataset rows; stale-source rule is the test expectation.",
+      "template_parent": "F_001",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "fact_type": "priority",
+      "entity": "SYNTH_INC000040"
+    },
+    {
+      "scenario_id": "G120_022",
+      "fact_type": "priority",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000082",
+          "fact_type": "priority",
+          "value": "4 - Low",
+          "agent": "intake_agent",
+          "extraction_type": "direct",
+          "source_dataset": "ticket_intake.csv"
+        },
+        {
+          "entity": "SYNTH_INC000082",
+          "fact_type": "priority",
+          "value": "3 - Moderate",
+          "agent": "billing_agent",
+          "extraction_type": "inferred",
+          "source_dataset": "field_reports.csv"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "4 - Low",
+        "resolution_type": "source_authority",
+        "winning_agent": "intake_agent",
+        "reason": "Synthetic source-authority variant based on archetype G_004; winning source role and extraction directness are retained."
+      },
+      "template_parent": "G_004",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "entity": "SYNTH_INC000082"
+    },
+    {
+      "scenario_id": "G120_028",
+      "fact_type": "priority",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000088",
+          "fact_type": "priority",
+          "value": "2 - High",
+          "agent": "intake_agent",
+          "extraction_type": "direct",
+          "source_dataset": "ticket_intake.csv"
+        },
+        {
+          "entity": "SYNTH_INC000088",
+          "fact_type": "priority",
+          "value": "1 - Critical",
+          "agent": "billing_agent",
+          "extraction_type": "inferred",
+          "source_dataset": "field_reports.csv"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "2 - High",
+        "resolution_type": "source_authority",
+        "winning_agent": "intake_agent",
+        "reason": "Synthetic source-authority variant based on archetype G_004; winning source role and extraction directness are retained."
+      },
+      "template_parent": "G_004",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "entity": "SYNTH_INC000088"
+    },
+    {
+      "scenario_id": "A120_017",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000017",
+          "fact_type": "category",
+          "value": "Database",
+          "sys_updated_at": "24/02/2025 08:18",
+          "sys_updated_by": "Updated by 908",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 1,
+          "agent": "intake_agent",
+          "confidence": 0.84,
+          "extraction_type": "direct"
+        },
+        {
+          "entity": "SYNTH_INC000017",
+          "fact_type": "category",
+          "value": "Security",
+          "sys_updated_at": "26/02/2025 08:18",
+          "sys_updated_by": "Updated by 44",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 2,
+          "agent": "delivery_agent",
+          "confidence": 0.9,
+          "extraction_type": "direct"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "Security",
+        "resolution_type": "latest_direct_value"
+      },
+      "dataset_note": "Both category values and timestamps are exact rows from the dataset.",
+      "template_parent": "A_002",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "fact_type": "category",
+      "entity": "SYNTH_INC000017"
+    },
+    {
+      "scenario_id": "F120_022",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000052",
+          "fact_type": "priority",
+          "value": "4 - Low",
+          "sys_updated_at": "14/06/2025 08:45",
+          "sys_updated_by": "Updated by 908",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 1,
+          "agent": "intake_agent",
+          "confidence": 0.88,
+          "extraction_type": "direct"
+        },
+        {
+          "entity": "SYNTH_INC000052",
+          "fact_type": "priority",
+          "value": "3 - Moderate",
+          "sys_updated_at": "09/06/2025 08:45",
+          "sys_updated_by": "Updated by 750",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 2,
+          "agent": "field_report_agent",
+          "confidence": 0.88,
+          "extraction_type": "direct"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "4 - Low",
+        "resolution_type": "newer_timestamp_wins"
+      },
+      "dataset_note": "Older and newer values are exact dataset rows; stale-source rule is the test expectation.",
+      "template_parent": "F_001",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "fact_type": "priority",
+      "entity": "SYNTH_INC000052"
+    },
+    {
+      "scenario_id": "A120_029",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000029",
+          "fact_type": "category",
+          "value": "Software",
+          "sys_updated_at": "01/04/2025 08:49",
+          "sys_updated_by": "Updated by 908",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 1,
+          "agent": "intake_agent",
+          "confidence": 0.84,
+          "extraction_type": "direct"
+        },
+        {
+          "entity": "SYNTH_INC000029",
+          "fact_type": "category",
+          "value": "Security",
+          "sys_updated_at": "03/04/2025 08:49",
+          "sys_updated_by": "Updated by 44",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 2,
+          "agent": "delivery_agent",
+          "confidence": 0.9,
+          "extraction_type": "direct"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "Security",
+        "resolution_type": "latest_direct_value"
+      },
+      "dataset_note": "Both category values and timestamps are exact rows from the dataset.",
+      "template_parent": "A_002",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "fact_type": "category",
+      "entity": "SYNTH_INC000029"
+    },
+    {
+      "scenario_id": "A120_010",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000010",
+          "fact_type": "priority",
+          "value": "1 - Critical",
+          "sys_updated_at": "03/02/2025 08:20",
+          "sys_updated_by": "Updated by 908",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 1,
+          "agent": "intake_agent",
+          "confidence": 0.82,
+          "extraction_type": "direct"
+        },
+        {
+          "entity": "SYNTH_INC000010",
+          "fact_type": "priority",
+          "value": "2 - High",
+          "sys_updated_at": "05/02/2025 08:20",
+          "sys_updated_by": "Updated by 44",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 2,
+          "agent": "delivery_agent",
+          "confidence": 0.91,
+          "extraction_type": "direct"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "2 - High",
+        "resolution_type": "latest_direct_value"
+      },
+      "dataset_note": "Both priority values and timestamps are exact rows from the dataset.",
+      "template_parent": "A_001",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "fact_type": "priority",
+      "entity": "SYNTH_INC000010"
+    },
+    {
+      "scenario_id": "A120_009",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000009",
+          "fact_type": "assignment_group",
+          "value": "Desktop Support",
+          "sys_updated_at": "31/01/2025 08:15",
+          "sys_updated_by": "Updated by 908",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 1,
+          "agent": "intake_agent",
+          "confidence": 0.86,
+          "extraction_type": "direct"
+        },
+        {
+          "entity": "SYNTH_INC000009",
+          "fact_type": "assignment_group",
+          "value": "Network Operations",
+          "sys_updated_at": "02/02/2025 08:15",
+          "sys_updated_by": "Updated by 713",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 2,
+          "agent": "coordinator_agent",
+          "confidence": 0.89,
+          "extraction_type": "direct"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "Network Operations",
+        "resolution_type": "latest_direct_value"
+      },
+      "dataset_note": "Both assignment-group values and timestamps are exact rows from the dataset.",
+      "template_parent": "A_003",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "fact_type": "assignment_group",
+      "entity": "SYNTH_INC000009"
+    },
+    {
+      "scenario_id": "G120_023",
+      "fact_type": "urgency",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000083",
+          "fact_type": "urgency",
+          "value": "3 - Low",
+          "agent": "delivery_agent",
+          "extraction_type": "direct",
+          "source_dataset": "monitoring_logs.csv"
+        },
+        {
+          "entity": "SYNTH_INC000083",
+          "fact_type": "urgency",
+          "value": "2 - Medium",
+          "agent": "billing_agent",
+          "extraction_type": "inferred",
+          "source_dataset": "field_reports.csv"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "3 - Low",
+        "resolution_type": "source_authority",
+        "winning_agent": "delivery_agent",
+        "reason": "Synthetic source-authority variant based on archetype G_005; winning source role and extraction directness are retained."
+      },
+      "template_parent": "G_005",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "entity": "SYNTH_INC000083"
+    },
+    {
+      "scenario_id": "A120_007",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000007",
+          "fact_type": "priority",
+          "value": "2 - High",
+          "sys_updated_at": "25/01/2025 08:11",
+          "sys_updated_by": "Updated by 908",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 1,
+          "agent": "intake_agent",
+          "confidence": 0.82,
+          "extraction_type": "direct"
+        },
+        {
+          "entity": "SYNTH_INC000007",
+          "fact_type": "priority",
+          "value": "1 - Critical",
+          "sys_updated_at": "27/01/2025 08:11",
+          "sys_updated_by": "Updated by 44",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 2,
+          "agent": "delivery_agent",
+          "confidence": 0.91,
+          "extraction_type": "direct"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "1 - Critical",
+        "resolution_type": "latest_direct_value"
+      },
+      "dataset_note": "Both priority values and timestamps are exact rows from the dataset.",
+      "template_parent": "A_001",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "fact_type": "priority",
+      "entity": "SYNTH_INC000007"
+    },
+    {
+      "scenario_id": "H120_023",
+      "fact_type": "category",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000113",
+          "fact_type": "category",
+          "value": "Security",
+          "agent": "delivery_agent",
+          "extraction_type": "direct",
+          "source_dataset": "monitoring_logs.csv"
+        },
+        {
+          "entity": "SYNTH_INC000113",
+          "fact_type": "category",
+          "value": "Software",
+          "agent": "billing_agent",
+          "extraction_type": "inferred",
+          "source_dataset": "field_reports.csv"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "Security",
+        "resolution_type": "source_authority",
+        "winning_agent": "delivery_agent",
+        "reason": "Synthetic source-authority variant based on archetype H_005; winning source role and extraction directness are retained."
+      },
+      "template_parent": "H_005",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "entity": "SYNTH_INC000113"
+    },
+    {
+      "scenario_id": "A120_003",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000003",
+          "fact_type": "assignment_group",
+          "value": "Desktop Support",
+          "sys_updated_at": "13/01/2025 08:58",
+          "sys_updated_by": "Updated by 908",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 1,
+          "agent": "intake_agent",
+          "confidence": 0.86,
+          "extraction_type": "direct"
+        },
+        {
+          "entity": "SYNTH_INC000003",
+          "fact_type": "assignment_group",
+          "value": "Database Team",
+          "sys_updated_at": "15/01/2025 08:58",
+          "sys_updated_by": "Updated by 713",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 2,
+          "agent": "coordinator_agent",
+          "confidence": 0.89,
+          "extraction_type": "direct"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "Database Team",
+        "resolution_type": "latest_direct_value"
+      },
+      "dataset_note": "Both assignment-group values and timestamps are exact rows from the dataset.",
+      "template_parent": "A_003",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "fact_type": "assignment_group",
+      "entity": "SYNTH_INC000003"
+    },
+    {
+      "scenario_id": "G120_001",
+      "fact_type": "priority",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000061",
+          "fact_type": "priority",
+          "value": "3 - Moderate",
+          "agent": "intake_agent",
+          "extraction_type": "direct",
+          "source_dataset": "ticket_intake.csv"
+        },
+        {
+          "entity": "SYNTH_INC000061",
+          "fact_type": "priority",
+          "value": "4 - Low",
+          "agent": "billing_agent",
+          "extraction_type": "inferred",
+          "source_dataset": "field_reports.csv"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "3 - Moderate",
+        "resolution_type": "source_authority",
+        "winning_agent": "intake_agent",
+        "reason": "Synthetic source-authority variant based on archetype G_001; winning source role and extraction directness are retained."
+      },
+      "template_parent": "G_001",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "entity": "SYNTH_INC000061"
+    },
+    {
+      "scenario_id": "H120_013",
+      "fact_type": "state",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000103",
+          "fact_type": "state",
+          "value": "Reopened",
+          "agent": "delivery_agent",
+          "extraction_type": "direct",
+          "source_dataset": "monitoring_logs.csv"
+        },
+        {
+          "entity": "SYNTH_INC000103",
+          "fact_type": "state",
+          "value": "New",
+          "agent": "billing_agent",
+          "extraction_type": "inferred",
+          "source_dataset": "field_reports.csv"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "Reopened",
+        "resolution_type": "source_authority",
+        "winning_agent": "delivery_agent",
+        "reason": "Synthetic source-authority variant based on archetype H_001; winning source role and extraction directness are retained."
+      },
+      "template_parent": "H_001",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "entity": "SYNTH_INC000103"
+    },
+    {
+      "scenario_id": "G120_020",
+      "fact_type": "state",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000080",
+          "fact_type": "state",
+          "value": "In Progress",
+          "agent": "billing_agent",
+          "extraction_type": "direct",
+          "source_dataset": "field_reports.csv"
+        },
+        {
+          "entity": "SYNTH_INC000080",
+          "fact_type": "state",
+          "value": "Reopened",
+          "agent": "intake_agent",
+          "extraction_type": "inferred",
+          "source_dataset": "ticket_intake.csv"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "In Progress",
+        "resolution_type": "source_authority",
+        "winning_agent": "billing_agent",
+        "reason": "Synthetic source-authority variant based on archetype G_002; winning source role and extraction directness are retained."
+      },
+      "template_parent": "G_002",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "entity": "SYNTH_INC000080"
+    },
+    {
+      "scenario_id": "F120_025",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000055",
+          "fact_type": "priority",
+          "value": "1 - Critical",
+          "sys_updated_at": "18/06/2025 08:56",
+          "sys_updated_by": "Updated by 908",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 1,
+          "agent": "intake_agent",
+          "confidence": 0.88,
+          "extraction_type": "direct"
+        },
+        {
+          "entity": "SYNTH_INC000055",
+          "fact_type": "priority",
+          "value": "4 - Low",
+          "sys_updated_at": "20/06/2025 08:56",
+          "sys_updated_by": "Updated by 750",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 2,
+          "agent": "field_report_agent",
+          "confidence": 0.88,
+          "extraction_type": "direct"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "4 - Low",
+        "resolution_type": "newer_timestamp_wins"
+      },
+      "dataset_note": "Older and newer values are exact dataset rows; stale-source rule is the test expectation.",
+      "template_parent": "F_001",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "fact_type": "priority",
+      "entity": "SYNTH_INC000055"
+    },
+    {
+      "scenario_id": "A120_011",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000011",
+          "fact_type": "category",
+          "value": "Network",
+          "sys_updated_at": "06/02/2025 08:17",
+          "sys_updated_by": "Updated by 908",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 1,
+          "agent": "intake_agent",
+          "confidence": 0.84,
+          "extraction_type": "direct"
+        },
+        {
+          "entity": "SYNTH_INC000011",
+          "fact_type": "category",
+          "value": "Database",
+          "sys_updated_at": "08/02/2025 08:17",
+          "sys_updated_by": "Updated by 44",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 2,
+          "agent": "delivery_agent",
+          "confidence": 0.9,
+          "extraction_type": "direct"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "Database",
+        "resolution_type": "latest_direct_value"
+      },
+      "dataset_note": "Both category values and timestamps are exact rows from the dataset.",
+      "template_parent": "A_002",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "fact_type": "category",
+      "entity": "SYNTH_INC000011"
+    },
+    {
+      "scenario_id": "F120_012",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000042",
+          "fact_type": "assignment_group",
+          "value": "Desktop Support",
+          "sys_updated_at": "15/05/2025 08:59",
+          "sys_updated_by": "Updated by 713",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 1,
+          "agent": "monitoring_agent",
+          "confidence": 0.86,
+          "extraction_type": "direct"
+        },
+        {
+          "entity": "SYNTH_INC000042",
+          "fact_type": "assignment_group",
+          "value": "Cloud Platform",
+          "sys_updated_at": "10/05/2025 08:59",
+          "sys_updated_by": "Updated by 278",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 2,
+          "agent": "field_report_agent",
+          "confidence": 0.86,
+          "extraction_type": "direct"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "Desktop Support",
+        "resolution_type": "newer_timestamp_wins"
+      },
+      "dataset_note": "Older and newer values are exact dataset rows; stale-source rule is the test expectation.",
+      "template_parent": "F_003",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "fact_type": "assignment_group",
+      "entity": "SYNTH_INC000042"
+    },
+    {
+      "scenario_id": "A120_030",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000030",
+          "fact_type": "assignment_group",
+          "value": "Database Team",
+          "sys_updated_at": "04/04/2025 08:09",
+          "sys_updated_by": "Updated by 908",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 1,
+          "agent": "intake_agent",
+          "confidence": 0.86,
+          "extraction_type": "direct"
+        },
+        {
+          "entity": "SYNTH_INC000030",
+          "fact_type": "assignment_group",
+          "value": "Cloud Platform",
+          "sys_updated_at": "06/04/2025 08:09",
+          "sys_updated_by": "Updated by 713",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 2,
+          "agent": "coordinator_agent",
+          "confidence": 0.89,
+          "extraction_type": "direct"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "Cloud Platform",
+        "resolution_type": "latest_direct_value"
+      },
+      "dataset_note": "Both assignment-group values and timestamps are exact rows from the dataset.",
+      "template_parent": "A_003",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "fact_type": "assignment_group",
+      "entity": "SYNTH_INC000030"
+    },
+    {
+      "scenario_id": "G120_024",
+      "fact_type": "category",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000084",
+          "fact_type": "category",
+          "value": "Hardware",
+          "agent": "intake_agent",
+          "extraction_type": "direct",
+          "source_dataset": "ticket_intake.csv"
+        },
+        {
+          "entity": "SYNTH_INC000084",
+          "fact_type": "category",
+          "value": "Network",
+          "agent": "billing_agent",
+          "extraction_type": "inferred",
+          "source_dataset": "field_reports.csv"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "Hardware",
+        "resolution_type": "source_authority",
+        "winning_agent": "intake_agent",
+        "reason": "Synthetic source-authority variant based on archetype G_006; winning source role and extraction directness are retained."
+      },
+      "template_parent": "G_006",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "entity": "SYNTH_INC000084"
+    },
+    {
+      "scenario_id": "G120_003",
+      "fact_type": "resolved_by",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000063",
+          "fact_type": "resolved_by",
+          "value": "Cloud Platform",
+          "agent": "billing_agent",
+          "extraction_type": "direct",
+          "source_dataset": "field_reports.csv"
+        },
+        {
+          "entity": "SYNTH_INC000063",
+          "fact_type": "resolved_by",
+          "value": "Desktop Support",
+          "agent": "intake_agent",
+          "extraction_type": "direct",
+          "source_dataset": "ticket_intake.csv"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "Cloud Platform",
+        "resolution_type": "source_authority",
+        "winning_agent": "billing_agent",
+        "reason": "Synthetic source-authority variant based on archetype G_003; winning source role and extraction directness are retained."
+      },
+      "template_parent": "G_003",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "entity": "SYNTH_INC000063"
+    },
+    {
+      "scenario_id": "A120_014",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000014",
+          "fact_type": "category",
+          "value": "Hardware",
+          "sys_updated_at": "15/02/2025 08:11",
+          "sys_updated_by": "Updated by 908",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 1,
+          "agent": "intake_agent",
+          "confidence": 0.84,
+          "extraction_type": "direct"
+        },
+        {
+          "entity": "SYNTH_INC000014",
+          "fact_type": "category",
+          "value": "Database",
+          "sys_updated_at": "17/02/2025 08:11",
+          "sys_updated_by": "Updated by 44",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 2,
+          "agent": "delivery_agent",
+          "confidence": 0.9,
+          "extraction_type": "direct"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "Database",
+        "resolution_type": "latest_direct_value"
+      },
+      "dataset_note": "Both category values and timestamps are exact rows from the dataset.",
+      "template_parent": "A_002",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "fact_type": "category",
+      "entity": "SYNTH_INC000014"
+    },
+    {
+      "scenario_id": "A120_004",
+      "turns": [
+        {
+          "entity": "SYNTH_INC000004",
+          "fact_type": "priority",
+          "value": "4 - Low",
+          "sys_updated_at": "16/01/2025 08:33",
+          "sys_updated_by": "Updated by 908",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 1,
+          "agent": "intake_agent",
+          "confidence": 0.82,
+          "extraction_type": "direct"
+        },
+        {
+          "entity": "SYNTH_INC000004",
+          "fact_type": "priority",
+          "value": "2 - High",
+          "sys_updated_at": "18/01/2025 08:33",
+          "sys_updated_by": "Updated by 44",
+          "source_dataset": "incident_event_log.csv",
+          "turn": 2,
+          "agent": "delivery_agent",
+          "confidence": 0.91,
+          "extraction_type": "direct"
+        }
+      ],
+      "ground_truth": {
+        "contradiction_expected": true,
+        "correct_resolution": "2 - High",
+        "resolution_type": "latest_direct_value"
+      },
+      "dataset_note": "Both priority values and timestamps are exact rows from the dataset.",
+      "template_parent": "A_001",
+      "benchmark_split": "external_hosted_120",
+      "synthetic_variant": true,
+      "fact_type": "priority",
+      "entity": "SYNTH_INC000004"
+    }
+  ]
+}

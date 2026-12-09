@@ -39,6 +39,9 @@ import sys
 
 from datetime import datetime, timezone
 from pathlib import Path
+from dotenv import load_dotenv
+
+load_dotenv(Path(__file__).with_name(".env"))
 
 
 # ---------------------------------------------------------
@@ -57,14 +60,9 @@ sys.path.insert(
 )
 
 
-SCENARIOS_DIR = (
-    ROOT / "dataset" / "scenarios"
-)
+SCENARIOS_DIR = Path(os.getenv("BENCHMARK_SCENARIOS_DIR", str(ROOT / "dataset" / "scenarios"))).resolve()
 
-OUTPUT = (
-    MEMORY_SERVICE_DIR
-    / "verimem_benchmark_results.json"
-)
+OUTPUT = Path(os.getenv("VERIMEM_BENCHMARK_OUTPUT", str(MEMORY_SERVICE_DIR / "verimem_benchmark_results.json"))).resolve()
 
 
 # ---------------------------------------------------------

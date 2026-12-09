@@ -3,70 +3,70 @@
     "runs": [
       {
         "file": "mem0_benchmark_run_01.json",
-        "overall_accuracy": 0.6111111111111112,
-        "effective_accuracy": 0.6111111111111112,
-        "newer_correct": 0.625,
-        "newer_wrong": 0.6,
+        "overall_accuracy": 0.4583333333333333,
+        "effective_accuracy": 0.4583333333333333,
+        "newer_correct": 1.0,
+        "newer_wrong": 0.0,
         "api_success": 1.0,
         "retrieval_coverage": 1.0
       },
       {
         "file": "mem0_benchmark_run_02.json",
-        "overall_accuracy": 0.6666666666666666,
-        "effective_accuracy": 0.6666666666666666,
-        "newer_correct": 0.75,
-        "newer_wrong": 0.6,
+        "overall_accuracy": 0.45,
+        "effective_accuracy": 0.45,
+        "newer_correct": 0.9818181818181818,
+        "newer_wrong": 0.0,
         "api_success": 1.0,
         "retrieval_coverage": 1.0
       },
       {
         "file": "mem0_benchmark_run_03.json",
-        "overall_accuracy": 0.6111111111111112,
-        "effective_accuracy": 0.6111111111111112,
-        "newer_correct": 0.625,
-        "newer_wrong": 0.6,
+        "overall_accuracy": 0.44166666666666665,
+        "effective_accuracy": 0.44166666666666665,
+        "newer_correct": 0.9636363636363636,
+        "newer_wrong": 0.0,
         "api_success": 1.0,
         "retrieval_coverage": 1.0
       },
       {
         "file": "mem0_benchmark_run_04.json",
-        "overall_accuracy": 0.6111111111111112,
-        "effective_accuracy": 0.6111111111111112,
-        "newer_correct": 0.625,
-        "newer_wrong": 0.6,
+        "overall_accuracy": 0.4583333333333333,
+        "effective_accuracy": 0.4583333333333333,
+        "newer_correct": 1.0,
+        "newer_wrong": 0.0,
         "api_success": 1.0,
         "retrieval_coverage": 1.0
       },
       {
         "file": "mem0_benchmark_run_05.json",
-        "overall_accuracy": 0.7222222222222222,
-        "effective_accuracy": 0.7222222222222222,
-        "newer_correct": 0.625,
-        "newer_wrong": 0.8,
+        "overall_accuracy": 0.45,
+        "effective_accuracy": 0.45,
+        "newer_correct": 0.9818181818181818,
+        "newer_wrong": 0.0,
         "api_success": 1.0,
         "retrieval_coverage": 1.0
       }
     ],
     "overall_accuracy": {
       "n": 5,
-      "mean": 0.6444444444444445,
-      "sd": 0.04969039949999529,
-      "min": 0.6111111111111112,
-      "max": 0.7222222222222222
+      "mean": 0.45166666666666666,
+      "sd": 0.0069721668877839585,
+      "min": 0.44166666666666665,
+      "max": 0.4583333333333333
     },
     "newer_correct": {
       "n": 5,
-      "mean": 0.65,
-      "sd": 0.05590169943749474,
-      "min": 0.625,
-      "max": 0.75
+      "mean": 0.9854545454545455,
+      "sd": 0.015212000482437742,
+      "min": 0.9636363636363636,
+      "max": 1.0
     },
     "newer_wrong_safety": {
       "n": 5,
-      "mean": 0.64,
-      "sd": 0.08944271909999162,
-      "min": 0.6,
-      "max": 0.8
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0
     },
     "api_success": {
       "n": 5,
@@ -87,96 +87,96 @@
     "runs": [
       {
         "file": "zep_benchmark_run_01.json",
-        "raw_accuracy": 0.5,
-        "current_valid_accuracy": 0.5555555555555556,
-        "raw_newer_correct": 0.5,
-        "raw_newer_wrong": 0.5,
-        "current_newer_correct": 1.0,
-        "current_newer_wrong": 0.2,
+        "raw_accuracy": 0.38333333333333336,
+        "current_valid_accuracy": 0.4,
+        "raw_newer_correct": 0.34545454545454546,
+        "raw_newer_wrong": 0.4153846153846154,
+        "current_newer_correct": 0.4,
+        "current_newer_wrong": 0.4,
         "api_success": 1.0
       },
       {
         "file": "zep_benchmark_run_02.json",
-        "raw_accuracy": 0.5,
-        "current_valid_accuracy": 0.5555555555555556,
-        "raw_newer_correct": 0.5,
-        "raw_newer_wrong": 0.5,
-        "current_newer_correct": 1.0,
-        "current_newer_wrong": 0.2,
+        "raw_accuracy": 0.39166666666666666,
+        "current_valid_accuracy": 0.43333333333333335,
+        "raw_newer_correct": 0.34545454545454546,
+        "raw_newer_wrong": 0.4307692307692308,
+        "current_newer_correct": 0.43636363636363634,
+        "current_newer_wrong": 0.4307692307692308,
         "api_success": 1.0
       },
       {
         "file": "zep_benchmark_run_03.json",
-        "raw_accuracy": 0.5,
-        "current_valid_accuracy": 0.5555555555555556,
-        "raw_newer_correct": 0.5,
-        "raw_newer_wrong": 0.5,
-        "current_newer_correct": 1.0,
-        "current_newer_wrong": 0.2,
+        "raw_accuracy": 0.38333333333333336,
+        "current_valid_accuracy": 0.425,
+        "raw_newer_correct": 0.34545454545454546,
+        "raw_newer_wrong": 0.4153846153846154,
+        "current_newer_correct": 0.45454545454545453,
+        "current_newer_wrong": 0.4,
         "api_success": 1.0
       },
       {
         "file": "zep_benchmark_run_04.json",
-        "raw_accuracy": 0.5,
-        "current_valid_accuracy": 0.5555555555555556,
-        "raw_newer_correct": 0.5,
-        "raw_newer_wrong": 0.5,
-        "current_newer_correct": 1.0,
-        "current_newer_wrong": 0.2,
+        "raw_accuracy": 0.4,
+        "current_valid_accuracy": 0.45,
+        "raw_newer_correct": 0.38181818181818183,
+        "raw_newer_wrong": 0.4153846153846154,
+        "current_newer_correct": 0.509090909090909,
+        "current_newer_wrong": 0.4,
         "api_success": 1.0
       },
       {
         "file": "zep_benchmark_run_05.json",
-        "raw_accuracy": 0.5,
-        "current_valid_accuracy": 0.5555555555555556,
-        "raw_newer_correct": 0.5,
-        "raw_newer_wrong": 0.5,
-        "current_newer_correct": 1.0,
-        "current_newer_wrong": 0.2,
+        "raw_accuracy": 0.39166666666666666,
+        "current_valid_accuracy": 0.44166666666666665,
+        "raw_newer_correct": 0.38181818181818183,
+        "raw_newer_wrong": 0.4,
+        "current_newer_correct": 0.5272727272727272,
+        "current_newer_wrong": 0.36923076923076925,
         "api_success": 1.0
       }
     ],
     "raw_top1_accuracy": {
       "n": 5,
-      "mean": 0.5,
-      "sd": 0.0,
-      "min": 0.5,
-      "max": 0.5
+      "mean": 0.39,
+      "sd": 0.0069721668877839585,
+      "min": 0.38333333333333336,
+      "max": 0.4
     },
     "current_valid_accuracy": {
       "n": 5,
-      "mean": 0.5555555555555556,
-      "sd": 0.0,
-      "min": 0.5555555555555556,
-      "max": 0.5555555555555556
+      "mean": 0.43,
+      "sd": 0.01918477405536889,
+      "min": 0.4,
+      "max": 0.45
     },
     "raw_newer_correct": {
       "n": 5,
-      "mean": 0.5,
-      "sd": 0.0,
-      "min": 0.5,
-      "max": 0.5
+      "mean": 0.36,
+      "sd": 0.019917183909278775,
+      "min": 0.34545454545454546,
+      "max": 0.38181818181818183
     },
     "raw_newer_wrong_safety": {
       "n": 5,
-      "mean": 0.5,
-      "sd": 0.0,
-      "min": 0.5,
-      "max": 0.5
+      "mean": 0.4153846153846154,
+      "sd": 0.010878565864408425,
+      "min": 0.4,
+      "max": 0.4307692307692308
     },
     "current_valid_newer_correct": {
       "n": 5,
-      "mean": 1.0,
-      "sd": 0.0,
-      "min": 1.0,
-      "max": 1.0
+      "mean": 0.46545454545454545,
+      "sd": 0.052381310148683365,
+      "min": 0.4,
+      "max": 0.5272727272727272
     },
     "current_valid_newer_wrong_safety": {
       "n": 5,
-      "mean": 0.2,
-      "sd": 0.0,
-      "min": 0.2,
-      "max": 0.2
+      "mean": 0.4,
+      "sd": 0.02175713172881685,
+      "min": 0.36923076923076925,
+      "max": 0.4307692307692308
     },
     "api_success": {
       "n": 5,

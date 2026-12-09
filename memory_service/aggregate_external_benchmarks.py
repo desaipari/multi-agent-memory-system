@@ -1,11 +1,14 @@
 import csv
 import json
 import statistics
+import os
 from pathlib import Path
+from dotenv import load_dotenv
+load_dotenv(Path(__file__).with_name(".env"))
 
 
 BASE_DIR = Path(__file__).resolve().parent
-RUNS_DIR = BASE_DIR / "benchmark_runs"
+RUNS_DIR = Path(os.getenv("BENCHMARK_OUTPUT_DIR", str(BASE_DIR / "benchmark_runs"))).resolve()
 
 OUTPUT_JSON = BASE_DIR / "external_benchmark_summary.json"
 OUTPUT_CSV = BASE_DIR / "external_benchmark_summary.csv"

@@ -18,6 +18,9 @@ import time
 import uuid
 import statistics
 from pathlib import Path
+from dotenv import load_dotenv
+
+load_dotenv(Path(__file__).with_name(".env"))
 
 import requests
 
@@ -31,11 +34,9 @@ except ImportError:
 
 ROOT = Path(__file__).resolve().parents[1]
 
-SCENARIOS_DIR = (
-    ROOT / "dataset" / "scenarios"
-)
+SCENARIOS_DIR = Path(os.getenv("BENCHMARK_SCENARIOS_DIR", str(ROOT / "dataset" / "scenarios"))).resolve()
 
-RESULTS_DIR = Path(__file__).with_name("benchmark_runs")
+RESULTS_DIR = Path(os.getenv("BENCHMARK_OUTPUT_DIR", str(Path(__file__).with_name("benchmark_runs")))).resolve()
 RESULTS_DIR.mkdir(exist_ok=True)
 
 
